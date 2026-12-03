@@ -10,6 +10,7 @@ const NAV: (NavItem & { permission?: Permission })[] = [
   { href: "/dashboard", label: "Dashboard" },
   { href: "/outcomes", label: "Outcomes & PIs", permission: "curriculum.view" },
   { href: "/curriculum", label: "Curriculum map", permission: "curriculum.view" },
+  { href: "/admin/programs", label: "Programs", permission: "programs.manage" },
   { href: "/admin/users", label: "Users", permission: "users.manage" },
   { href: "/admin/settings", label: "Settings", permission: "settings.manage" },
   { href: "/audit", label: "Audit log", permission: "audit.view" },
@@ -36,7 +37,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
           )}
           <div className="min-w-0">
             <div className="text-sm font-semibold">OBE Assess</div>
-            <div className="truncate text-xs text-neutral-500">{s.programCode} · {s.college}</div>
+            <div className="truncate text-xs text-neutral-500">{s.college}</div>
           </div>
         </div>
         <div className="px-2 pb-2 md:flex-1">

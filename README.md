@@ -1,9 +1,9 @@
 # OBE Assess
 
-Student Outcome (SO) assessment, course outcome (CO) assessment and Continuous Quality Improvement (CQI) for an IT program.
-Institution, college, program, logo and document codes are settings, so other campuses and programs can use it.
+Student Outcome (SO) assessment, course outcome (CO) assessment and Continuous Quality Improvement (CQI) for the programs of a college (BSIT, BSCS, BSEMC, ...).
+Institution, college, logo and document codes are settings; programs are added by the Admin, each with its own SOs, PIs and curriculum map.
 
-Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 2 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map).
+Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 2 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs).
 
 ## Stack
 
@@ -17,7 +17,7 @@ Needs Node.js 22 or newer.
 ```bash
 npm install
 cp .env.example .env.local      # then fill in AUTH_SECRET, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD
-npm run db:seed                 # creates tables, settings, the admin (plus sample users if SEED_SAMPLE_PASSWORD is set), SOs and PIs
+npm run db:seed                 # creates tables, settings, the BSIT program, the admin (plus sample users if SEED_SAMPLE_PASSWORD is set), SOs and PIs
 npm run dev                     # http://localhost:3000
 ```
 
@@ -41,11 +41,12 @@ PGlite allows one process at a time: stop `npm run dev` before running `db:migra
 |---|---|---|
 | Faculty (teacher) | Sign in, change own password, view SOs, PIs and the curriculum map, export the map | Enter and import ratings for their own sections, CO scores, CQI drafts |
 | SO Committee Chair | Same as Faculty | SO assessment plan, reports, CQI forms |
-| Program Chair | Edit SOs and PIs; edit, import and export the curriculum map | Sections and faculty assignment |
+| Program Chair | For their own programs: edit SOs and PIs; edit, import and export the curriculum map | Sections and faculty assignment |
 | Dean | View SOs, PIs and the map; audit log | Views and approves everything in the college |
-| Admin | Users (create, roles, deactivate, reset password), institution settings, audit log, SOs, PIs and the curriculum map | Terms, programs, templates |
+| Admin | Programs, users (roles, programs, deactivate, reset password), institution settings, audit log, SOs, PIs and the curriculum map of every program | Terms, templates |
 
-A user can have several roles (for example Program Chair + Faculty).
+A user can have several roles (for example Program Chair + Faculty) and work in several programs.
+Program Chairs edit only the programs assigned to them under Users; Admin and Dean cover every program. Everyone can view every program's SOs and map.
 **The Admin never sees student ratings** (RA 10173; MASTER_PROMPT Section 9). The rule is in `src/lib/roles.ts` and tested in `src/lib/roles.test.ts`.
 Every page and server action checks access on the server (`src/lib/session.ts`); pages a user may not open return 404.
 
@@ -61,6 +62,11 @@ Every page and server action checks access on the server (`src/lib/session.ts`);
 - `reference_forms/`, exports, spreadsheets and Step 0 outputs are in `.gitignore`. Seeds and tests use fake names only.
 - Google Drive folders that contain real student names should not be shared by public link.
 - The audit log records sign-ins and account and setting changes, never passwords or ratings.
+
+## Programs
+
+The Admin adds programs under **Programs** (code, name, department). Each program has its own Student Outcomes, PIs, curriculum map and names under the map; pages switch programs with the tabs at the top. A course shared by two programs (e.g. a GE course) appears in each program's map.
+A new program can start by importing its curriculum map DOCX: the SO columns in the file are created with a placeholder statement, to fill in under Outcomes & PIs.
 
 ## Outcomes and curriculum map (Step 2)
 

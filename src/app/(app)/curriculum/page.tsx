@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getDb } from "@/db";
 import { getCurriculum } from "@/server/curriculum";
-import { getSettings } from "@/server/settings";
+import { pickProgram } from "@/server/programs";
 import { requirePermission } from "@/lib/session";
-import { can } from "@/lib/roles";
+import { can, canInProgram } from "@/lib/roles";
 import { ActionForm } from "@/components/action-form";
+import { NoPrograms, ProgramTabs } from "@/components/program-tabs";
 import { buttonClass, Card, PageHeader, Textarea } from "@/components/ui";
 import { saveGridAction, saveNamesAction } from "./actions";
 
@@ -17,11 +18,14 @@ const LINKS = [
   ["labManualUrl", "Lab manual"],
 ] as const;
 
-export default async function CurriculumPage() {
+export default async function CurriculumPage({ searchParams }: PageProps<"/curriculum">) {
   const user = await requirePermission("curriculum.view");
-  const edit = can(user.roles, "curriculum.manage");
   const db = getDb();
-  const [{ sos, courses }, settings] = await Promise.all([getCurriculum(db), getSettings(db)]);
+  const { all, program } = await pickProgram(db, (await searchParams).program, user.programIds);
+  if (!program) return <NoPrograms admin={can(user.roles, "programs.manage")} />;
+  const edit = canInProgram(user, "curriculum.manage", program.id);
+  const q = `?program=${encodeURIComponent(program.code)}`;
+  const { sos, courses } = await getCurriculum(db, program.id);
 
   const groups: { name: string; courses: typeof courses }[] = [];
   for (const c of courses) {
@@ -101,20 +105,21 @@ export default async function CurriculumPage() {
 
   return (
     <>
+      <ProgramTabs programs={all} current={program.id} path="/curriculum" />
       <PageHeader
-        title="Curriculum map"
+        title={`${program.code} curriculum map`}
         description="I = Introductory, E = Enabling, D = Demonstrative. Hover an SO heading to read it."
         actions={
           <div className="flex flex-wrap gap-2">
-            <a href="/curriculum/export" className={buttonClass("secondary")}>
+            <a href={`/curriculum/export${q}`} className={buttonClass("secondary")}>
               Export DOCX
             </a>
             {edit && (
               <>
-                <Link href="/curriculum/import" className={buttonClass("secondary")}>
+                <Link href={`/curriculum/import${q}`} className={buttonClass("secondary")}>
                   Import DOCX
                 </Link>
-                <Link href="/curriculum/courses/new" className={buttonClass()}>
+                <Link href={`/curriculum/courses/new${q}`} className={buttonClass()}>
                   Add course
                 </Link>
               </>
@@ -127,7 +132,7 @@ export default async function CurriculumPage() {
           <p className="text-sm text-neutral-500">No courses yet. {edit ? "Import the curriculum map DOCX or add courses one at a time." : ""}</p>
         </Card>
       ) : edit ? (
-        <ActionForm action={saveGridAction} submitLabel="Save map" className="space-y-4">
+        <ActionForm action={saveGridAction.bind(null, program.id)} submitLabel="Save map" className="space-y-4">
           {grid}
         </ActionForm>
       ) : (
@@ -136,10 +141,10 @@ export default async function CurriculumPage() {
 
       {edit && (
         <Card title="Names under the map" description="One per line, as they appear under the table. Printed in the export only when switched on." className="mt-6">
-          <ActionForm action={saveNamesAction} submitLabel="Save names" variant="secondary">
-            <Textarea name="names" rows={4} defaultValue={settings.mapNames.join("\n")} aria-label="Names" />
+          <ActionForm action={saveNamesAction.bind(null, program.id)} submitLabel="Save names" variant="secondary">
+            <Textarea name="names" rows={4} defaultValue={program.mapNames.join("\n")} aria-label="Names" />
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" name="print" defaultChecked={settings.printMapNames} className="accent-neutral-900" />
+              <input type="checkbox" name="print" defaultChecked={program.printMapNames} className="accent-neutral-900" />
               Print these names on the exported map
             </label>
           </ActionForm>

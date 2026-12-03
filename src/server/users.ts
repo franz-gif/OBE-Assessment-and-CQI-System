@@ -5,6 +5,7 @@ import type { DB } from "@/db";
 import { users } from "@/db/schema";
 import { ROLES, type Role } from "@/lib/roles";
 import { writeAudit } from "./audit";
+import { setUserPrograms } from "./programs";
 
 export type Result<T = undefined> = { ok: true; value: T } | { ok: false; error: string };
 
@@ -17,6 +18,7 @@ export const userInput = z.object({
   email: z.string().trim().toLowerCase().pipe(z.email("Enter a valid email address.")),
   name: z.string().trim().min(2, "Enter the full name.").max(120),
   roles: z.array(z.enum(ROLES)).min(1, "Choose at least one role."),
+  programIds: z.array(z.coerce.number().int().positive()).default([]),
 });
 
 export const newUserInput = userInput.extend({ password });
@@ -51,14 +53,15 @@ export async function getUser(db: DB, id: string) {
 export async function createUser(db: DB, actorId: string | null, raw: unknown): Promise<Result<{ id: string }>> {
   const p = newUserInput.safeParse(raw);
   if (!p.success) return { ok: false, error: firstError(p.error) };
-  const { email, name, roles } = p.data;
+  const { email, name, roles, programIds } = p.data;
   if (await db.query.users.findFirst({ where: eq(users.email, email) }))
     return { ok: false, error: "A user with this email already exists." };
   const [u] = await db
     .insert(users)
     .values({ email, name, roles, passwordHash: await hashPassword(p.data.password), mustChangePassword: true })
     .returning({ id: users.id });
-  await writeAudit(db, { actorId, action: "user.create", entity: "user", entityId: u.id, meta: { email, roles } });
+  const programs = await setUserPrograms(db, u.id, programIds);
+  await writeAudit(db, { actorId, action: "user.create", entity: "user", entityId: u.id, meta: { email, roles, programs } });
   return { ok: true, value: { id: u.id } };
 }
 
@@ -66,16 +69,19 @@ export async function updateUser(
   db: DB,
   actorId: string,
   id: string,
-  raw: { name: unknown; roles: unknown; active: unknown },
+  raw: { name: unknown; roles: unknown; active: unknown; programIds?: unknown },
 ): Promise<Result> {
-  const p = userInput.pick({ name: true, roles: true }).extend({ active: z.boolean() }).safeParse(raw);
+  // programIds left out means "unchanged".
+  const p = userInput.pick({ name: true, roles: true }).extend({ active: z.boolean(), programIds: userInput.shape.programIds.removeDefault().optional() }).safeParse(raw);
   if (!p.success) return { ok: false, error: firstError(p.error) };
   const before = await getUser(db, id);
   if (!before) return { ok: false, error: "User not found." };
   // An admin cannot lock themself out.
   if (id === actorId && (!p.data.active || !p.data.roles.includes("admin")))
     return { ok: false, error: "You cannot remove your own Admin role or deactivate your own account." };
-  await db.update(users).set(p.data).where(eq(users.id, id));
+  const { programIds, ...fields } = p.data;
+  await db.update(users).set(fields).where(eq(users.id, id));
+  const programs = programIds && (await setUserPrograms(db, id, programIds));
   await writeAudit(db, {
     actorId,
     action: "user.update",
@@ -83,7 +89,7 @@ export async function updateUser(
     entityId: id,
     meta: {
       before: { name: before.name, roles: before.roles, active: before.active },
-      after: p.data,
+      after: { ...fields, ...(programs && { programs }) },
     },
   });
   return { ok: true, value: undefined };

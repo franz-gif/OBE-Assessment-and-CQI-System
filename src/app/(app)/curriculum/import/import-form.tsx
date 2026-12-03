@@ -5,8 +5,9 @@ import Link from "next/link";
 import { Button, buttonClass, Card, Input } from "@/components/ui";
 import { importAction } from "../actions";
 
-export function ImportForm() {
-  const [state, action, pending] = useActionState(importAction, undefined);
+export function ImportForm({ programId, programCode }: { programId: number; programCode: string }) {
+  const [state, action, pending] = useActionState(importAction.bind(null, programId), undefined);
+  const back = `/curriculum?program=${encodeURIComponent(programCode)}`;
   const p = state?.preview;
 
   return (
@@ -19,7 +20,7 @@ export function ImportForm() {
       {state?.message && (
         <Card>
           <p role="status" className="text-sm">{state.message}</p>
-          <Link href="/curriculum" className={buttonClass("secondary", "mt-4")}>Back to the map</Link>
+          <Link href={back} className={buttonClass("secondary", "mt-4")}>Back to the map</Link>
         </Card>
       )}
 
@@ -35,7 +36,7 @@ export function ImportForm() {
 
       {p && (
         <>
-          <Card title={`Found ${p.courses.length} courses and SO ${p.soNumbers.join(", ")}`} description="Courses are matched by code. Their marks and links are replaced by the file's. Courses missing from the file are left as they are.">
+          <Card title={`Found ${p.courses.length} courses and SO ${p.soNumbers.join(", ")}`} description="Courses are matched by code within this program. Their marks and links are replaced by the file's. Courses missing from the file are left as they are.">
             {p.warnings.length > 0 && (
               <ul className="mb-4 list-disc rounded-md border border-amber-200 bg-amber-50 py-2 pr-3 pl-7 text-sm text-amber-900">
                 {p.warnings.map((w, i) => (
@@ -74,7 +75,7 @@ export function ImportForm() {
           <form action={action} className="flex gap-2">
             <input type="hidden" name="confirmed" value={JSON.stringify({ courses: p.courses, names: p.names })} />
             <Button disabled={pending}>{pending ? "Importing…" : "Import"}</Button>
-            <Link href="/curriculum" className={buttonClass("secondary")}>Cancel</Link>
+            <Link href={back} className={buttonClass("secondary")}>Cancel</Link>
           </form>
         </>
       )}

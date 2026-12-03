@@ -9,6 +9,8 @@ import { ActionForm } from "@/components/action-form";
 import { Card, Field, Input, PageHeader } from "@/components/ui";
 import { resetPasswordAction, updateUserAction } from "../actions";
 import { RoleCheckboxes } from "../role-checkboxes";
+import { ProgramCheckboxes } from "../program-checkboxes";
+import { getProgramIds, listPrograms } from "@/server/programs";
 
 export const metadata: Metadata = { title: "Edit user" };
 
@@ -16,8 +18,10 @@ export default async function EditUserPage({ params, searchParams }: PageProps<"
   const admin = await requirePermission("users.manage");
   const { id } = await params;
   const { created } = await searchParams;
-  const u = await getUser(getDb(), id);
+  const db = getDb();
+  const u = await getUser(db, id);
   if (!u) notFound();
+  const [programs, mine] = await Promise.all([listPrograms(db), getProgramIds(db, u.id)]);
   const self = u.id === admin.id;
 
   return (
@@ -36,6 +40,7 @@ export default async function EditUserPage({ params, searchParams }: PageProps<"
               <Input name="name" defaultValue={u.name} required />
             </Field>
             <RoleCheckboxes selected={u.roles as Role[]} />
+            <ProgramCheckboxes programs={programs.filter((p) => p.active || mine.includes(p.id))} selected={mine} />
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" name="active" defaultChecked={u.active} disabled={self} className="accent-neutral-900" />
               Active (inactive users cannot sign in)

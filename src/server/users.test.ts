@@ -2,6 +2,7 @@ import { beforeEach, describe, expect, it } from "vitest";
 import { testDb } from "@/test/db";
 import type { DB } from "@/db";
 import { listAudit } from "./audit";
+import { getProgramIds, saveProgram } from "./programs";
 import { changeOwnPassword, createUser, getUser, resetPassword, updateUser, verifyLogin } from "./users";
 
 let db: DB;
@@ -74,5 +75,17 @@ describe("users", () => {
 
   it("getUser ignores ids that are not UUIDs", async () => {
     expect(await getUser(db, "1 OR 1=1")).toBeUndefined();
+  });
+
+  it("assigns programs on create and update, and leaves them alone when not given", async () => {
+    const pr = await saveProgram(db, adminId, null, { code: "BSCS", name: "BS Computer Science", department: "", active: true });
+    if (!pr.ok) throw new Error(pr.error);
+    const r = await createUser(db, adminId, { email: "c@example.edu", name: "C Chair", roles: ["program_chair"], password: "long-enough-1", programIds: [pr.value.id, 999] });
+    if (!r.ok) throw new Error(r.error);
+    expect(await getProgramIds(db, r.value.id)).toEqual([pr.value.id]);
+    expect((await updateUser(db, adminId, r.value.id, { name: "C Chair", roles: ["program_chair"], active: true })).ok).toBe(true);
+    expect(await getProgramIds(db, r.value.id)).toEqual([pr.value.id]);
+    expect((await updateUser(db, adminId, r.value.id, { name: "C Chair", roles: ["program_chair"], active: true, programIds: [] })).ok).toBe(true);
+    expect(await getProgramIds(db, r.value.id)).toEqual([]);
   });
 });

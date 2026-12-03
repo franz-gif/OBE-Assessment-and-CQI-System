@@ -15,6 +15,13 @@
       "when": 1796280567263,
       "tag": "0001_outcomes_curriculum",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796285066628,
+      "tag": "0002_programs",
+      "breakpoints": true
     }
   ]
 }

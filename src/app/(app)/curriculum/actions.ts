@@ -6,20 +6,24 @@ import { getDb } from "@/db";
 import { applyCurriculumImport, deleteCourse, saveCourse, saveMapLevels, saveMapNames } from "@/server/curriculum";
 import { parseCurriculumMapDocx, type ParsedMap } from "@/server/curriculum-import";
 import { DOCX_MAX_BYTES } from "@/server/docx-read";
-import { requirePermission } from "@/lib/session";
+import { requireProgramPermission } from "@/lib/session";
 import type { FormState } from "@/components/action-form";
 
 const done = () => revalidatePath("/curriculum", "layout");
+const manage = (programId: number) => requireProgramPermission("curriculum.manage", programId);
+const mapUrl = (code: string) => `/curriculum?program=${encodeURIComponent(code)}`;
 
-export async function saveGridAction(_: FormState, data: FormData): Promise<FormState> {
-  const u = await requirePermission("curriculum.manage");
+// programId comes from the browser (bound argument): access is checked for it, and the services refuse any
+// course, SO or cell that is not in that program.
+export async function saveGridAction(programId: number, _: FormState, data: FormData): Promise<FormState> {
+  const u = await manage(programId);
   const cells = [...data.entries()]
     .filter(([k]) => k.startsWith("cell:"))
     .map(([k, v]) => {
       const [, courseId, soId] = k.split(":");
       return { courseId: Number(courseId), soId: Number(soId), level: String(v) };
     });
-  const r = await saveMapLevels(getDb(), u.id, cells);
+  const r = await saveMapLevels(getDb(), u.id, programId, cells);
   if (!r.ok) return { error: r.error };
   done();
   return { message: r.value.changed ? `Saved ${r.value.changed} change${r.value.changed === 1 ? "" : "s"}.` : "No changes." };
@@ -34,28 +38,28 @@ const courseFields = (d: FormData) => ({
   labManualUrl: String(d.get("labManualUrl") ?? ""),
 });
 
-export async function saveCourseAction(id: number | null, _: FormState, data: FormData): Promise<FormState> {
-  const u = await requirePermission("curriculum.manage");
-  const r = await saveCourse(getDb(), u.id, id, courseFields(data));
+export async function saveCourseAction(programId: number, programCode: string, id: number | null, _: FormState, data: FormData): Promise<FormState> {
+  const u = await manage(programId);
+  const r = await saveCourse(getDb(), u.id, programId, id, courseFields(data));
   if (!r.ok) return { error: r.error };
   done();
-  if (id === null) redirect("/curriculum");
+  if (id === null) redirect(mapUrl(programCode));
   return { message: "Saved." };
 }
 
-export async function deleteCourseAction(id: number, _: FormState, data: FormData): Promise<FormState> {
-  const u = await requirePermission("curriculum.manage");
+export async function deleteCourseAction(programId: number, programCode: string, id: number, _: FormState, data: FormData): Promise<FormState> {
+  const u = await manage(programId);
   if (data.get("confirm") !== "on") return { error: "Tick the box to confirm." };
-  const r = await deleteCourse(getDb(), u.id, id);
+  const r = await deleteCourse(getDb(), u.id, programId, id);
   if (!r.ok) return { error: r.error };
   done();
-  redirect("/curriculum");
+  redirect(mapUrl(programCode));
 }
 
-export async function saveNamesAction(_: FormState, data: FormData): Promise<FormState> {
-  const u = await requirePermission("curriculum.manage");
+export async function saveNamesAction(programId: number, _: FormState, data: FormData): Promise<FormState> {
+  const u = await manage(programId);
   const names = String(data.get("names") ?? "").split(/\r?\n/);
-  const r = await saveMapNames(getDb(), u.id, names, data.get("print") === "on");
+  const r = await saveMapNames(getDb(), u.id, programId, names, data.get("print") === "on");
   if (!r.ok) return { error: r.error };
   done();
   return { message: "Saved." };
@@ -64,8 +68,8 @@ export async function saveNamesAction(_: FormState, data: FormData): Promise<For
 export type ImportState = { error?: string; preview?: ParsedMap; message?: string } | undefined;
 
 /** Step 1 reads the file and returns what it found; nothing is saved. Step 2 applies the previewed data. */
-export async function importAction(_: ImportState, data: FormData): Promise<ImportState> {
-  const u = await requirePermission("curriculum.manage");
+export async function importAction(programId: number, _: ImportState, data: FormData): Promise<ImportState> {
+  const u = await manage(programId);
   const confirmed = data.get("confirmed");
   if (typeof confirmed === "string") {
     let parsed: unknown;
@@ -75,13 +79,14 @@ export async function importAction(_: ImportState, data: FormData): Promise<Impo
       return { error: "The preview was damaged. Upload the file again." };
     }
     // The payload came back from the browser, so applyCurriculumImport validates it again.
-    const r = await applyCurriculumImport(getDb(), u.id, parsed);
+    const r = await applyCurriculumImport(getDb(), u.id, programId, parsed);
     if (!r.ok) return { error: r.error };
     done();
-    const { created, updated, untouched } = r.value;
+    const { created, updated, untouched, newSos } = r.value;
     return {
       message:
         `Imported: ${created} new, ${updated} updated.` +
+        (newSos.length ? ` Created SO ${newSos.join(", ")}: enter their statements under Outcomes & PIs.` : "") +
         (untouched.length ? ` Not in the file and left unchanged: ${untouched.join(", ")}.` : ""),
     };
   }

@@ -1,17 +1,19 @@
 import type { Metadata } from "next";
 import { getDb } from "@/db";
 import { listOutcomes } from "@/server/outcomes";
+import { pickProgram } from "@/server/programs";
 import { requirePermission } from "@/lib/session";
-import { can } from "@/lib/roles";
+import { can, canInProgram } from "@/lib/roles";
 import { ActionForm } from "@/components/action-form";
+import { NoPrograms, ProgramTabs } from "@/components/program-tabs";
 import { Badge, Card, Input, PageHeader, Textarea } from "@/components/ui";
-import { savePiAction, updateSoAction } from "./actions";
+import { addSoAction, savePiAction, updateSoAction } from "./actions";
 
 export const metadata: Metadata = { title: "Outcomes & PIs" };
 
 type Pi = Awaited<ReturnType<typeof listOutcomes>>[number]["pis"][number];
 
-function PiRow({ pi, edit }: { pi: Pi; edit: boolean }) {
+function PiRow({ pi, edit, programId }: { pi: Pi; edit: boolean; programId: number }) {
   if (!edit)
     return (
       <li className="flex gap-3 py-2 text-sm">
@@ -24,7 +26,7 @@ function PiRow({ pi, edit }: { pi: Pi; edit: boolean }) {
     );
   return (
     <li className="py-2">
-      <ActionForm action={savePiAction.bind(null, { id: pi.id })} submitLabel="Save" variant="secondary" className="grid gap-2 md:grid-cols-[5rem_1fr_auto_auto] md:items-start">
+      <ActionForm action={savePiAction.bind(null, programId, { id: pi.id })} submitLabel="Save" variant="secondary" className="grid gap-2 md:grid-cols-[5rem_1fr_auto_auto] md:items-start">
         <Input name="code" defaultValue={pi.code ?? ""} placeholder="Code" aria-label="Code" />
         <div className="space-y-1">
           <Input name="statement" defaultValue={pi.statement} aria-label="Statement" required />
@@ -38,15 +40,20 @@ function PiRow({ pi, edit }: { pi: Pi; edit: boolean }) {
   );
 }
 
-export default async function OutcomesPage() {
+export default async function OutcomesPage({ searchParams }: PageProps<"/outcomes">) {
   const user = await requirePermission("curriculum.view");
-  const edit = can(user.roles, "curriculum.manage");
-  const sos = await listOutcomes(getDb());
+  const db = getDb();
+  const { all, program } = await pickProgram(db, (await searchParams).program, user.programIds);
+  if (!program) return <NoPrograms admin={can(user.roles, "programs.manage")} />;
+  const edit = canInProgram(user, "curriculum.manage", program.id);
+  const sos = await listOutcomes(db, program.id);
+  const nextNumber = Math.max(0, ...sos.map((s) => s.number)) + 1;
 
   return (
     <>
+      <ProgramTabs programs={all} current={program.id} path="/outcomes" />
       <PageHeader
-        title="Student Outcomes and performance indicators"
+        title={`${program.code} Student Outcomes and performance indicators`}
         description={
           edit
             ? "Inactive indicators are kept so earlier reports still show the indicators they used."
@@ -54,6 +61,13 @@ export default async function OutcomesPage() {
         }
       />
       <div className="space-y-4">
+        {sos.length === 0 && (
+          <Card>
+            <p className="text-sm text-neutral-500">
+              No Student Outcomes for {program.code} yet.{edit ? " Add them below, or import the curriculum map: its SO columns are created for you." : ""}
+            </p>
+          </Card>
+        )}
         {sos.map((so) => {
           const active = so.pis.filter((p) => p.active);
           const old = so.pis.filter((p) => !p.active);
@@ -64,7 +78,7 @@ export default async function OutcomesPage() {
                 <span className="text-xs text-neutral-500">{active.length} active indicators</span>
               </div>
               {edit ? (
-                <ActionForm action={updateSoAction.bind(null, so.id)} submitLabel="Save statement" variant="secondary" className="space-y-2">
+                <ActionForm action={updateSoAction.bind(null, program.id, so.id)} submitLabel="Save statement" variant="secondary" className="space-y-2">
                   <Textarea name="statement" defaultValue={so.statement} rows={2} aria-label={`SO ${so.number} statement`} required />
                 </ActionForm>
               ) : (
@@ -74,7 +88,7 @@ export default async function OutcomesPage() {
               <h3 className="mt-5 text-xs font-medium uppercase tracking-wide text-neutral-500">Performance indicators</h3>
               <ul className="divide-y divide-neutral-100">
                 {active.map((pi) => (
-                  <PiRow key={pi.id} pi={pi} edit={edit} />
+                  <PiRow key={pi.id} pi={pi} edit={edit} programId={program.id} />
                 ))}
               </ul>
 
@@ -83,7 +97,7 @@ export default async function OutcomesPage() {
                   <summary className="cursor-pointer text-sm text-neutral-600">Older indicators ({old.length})</summary>
                   <ul className="divide-y divide-neutral-100">
                     {old.map((pi) => (
-                      <PiRow key={pi.id} pi={pi} edit={edit} />
+                      <PiRow key={pi.id} pi={pi} edit={edit} programId={program.id} />
                     ))}
                   </ul>
                 </details>
@@ -92,7 +106,7 @@ export default async function OutcomesPage() {
               {edit && (
                 <details className="mt-3">
                   <summary className="cursor-pointer text-sm font-medium">Add an indicator</summary>
-                  <ActionForm action={savePiAction.bind(null, { soId: so.id })} submitLabel="Add" variant="secondary" className="mt-2 grid gap-2 md:grid-cols-[5rem_1fr_auto]">
+                  <ActionForm action={savePiAction.bind(null, program.id, { soId: so.id })} submitLabel="Add" variant="secondary" className="mt-2 grid gap-2 md:grid-cols-[5rem_1fr_auto]">
                     <Input name="code" placeholder="Code" aria-label="Code" />
                     <Input name="statement" placeholder="Statement" aria-label="Statement" required />
                   </ActionForm>
@@ -101,6 +115,14 @@ export default async function OutcomesPage() {
             </Card>
           );
         })}
+        {edit && (
+          <Card title="Add a Student Outcome">
+            <ActionForm action={addSoAction.bind(null, program.id)} submitLabel="Add SO" variant="secondary" className="grid gap-2 md:grid-cols-[6rem_1fr_auto] md:items-start">
+              <Input name="number" type="number" min={1} max={30} defaultValue={nextNumber} aria-label="SO number" required />
+              <Textarea name="statement" rows={2} placeholder="Statement" aria-label="Statement" required />
+            </ActionForm>
+          </Card>
+        )}
       </div>
     </>
   );

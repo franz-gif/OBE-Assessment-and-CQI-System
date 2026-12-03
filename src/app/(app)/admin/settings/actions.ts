@@ -24,9 +24,6 @@ export async function saveSettingsAction(_: FormState, data: FormData): Promise<
       institutionName: str(data, "institutionName"),
       campus: str(data, "campus"),
       college: str(data, "college"),
-      department: str(data, "department"),
-      programName: str(data, "programName"),
-      programCode: str(data, "programCode"),
       documentCodes: {
         soReport: str(data, "soReport"),
         cqiForm: str(data, "cqiForm"),

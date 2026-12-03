@@ -9,13 +9,8 @@ export const DEFAULT_SETTINGS = {
   institutionName: "Technological Institute of the Philippines",
   campus: "Manila",
   college: "College of Computer Studies",
-  department: "Information Technology",
-  programName: "Bachelor of Science in Information Technology",
-  programCode: "BSIT",
   logo: null as string | null,
   documentCodes: { cqiForm: "TIP-QA-016", cqiRevision: "1 / 2023 Jan 23" } as DocumentCodes,
-  mapNames: [] as string[],
-  printMapNames: false,
 };
 
 export type Settings = typeof DEFAULT_SETTINGS;
@@ -31,9 +26,6 @@ export const settingsInput = z.object({
   institutionName: text(200).min(2, "Enter the institution name."),
   campus: text(120),
   college: text(200).min(2, "Enter the college."),
-  department: text(200),
-  programName: text(200).min(2, "Enter the program name."),
-  programCode: text(30).min(2, "Enter the program code."),
   documentCodes: z.object({
     soReport: text(60).optional(),
     cqiForm: text(60).optional(),

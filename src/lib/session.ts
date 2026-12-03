@@ -4,9 +4,10 @@ import { notFound, redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
 import { getDb } from "@/db";
 import { getUser } from "@/server/users";
-import { can, type Permission, type Role } from "@/lib/roles";
+import { getProgramIds } from "@/server/programs";
+import { can, canInProgram, type Permission, type Role } from "@/lib/roles";
 
-export type CurrentUser = { id: string; name: string; email: string; roles: Role[]; mustChangePassword: boolean };
+export type CurrentUser = { id: string; name: string; email: string; roles: Role[]; programIds: number[]; mustChangePassword: boolean };
 
 /** The signed-in user, read fresh from the database so role changes and deactivation apply at once. */
 export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
@@ -15,7 +16,8 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   if (!id) return null;
   const u = await getUser(getDb(), id);
   if (!u || !u.active) return null;
-  return { id: u.id, name: u.name, email: u.email, roles: u.roles as Role[], mustChangePassword: u.mustChangePassword };
+  const programIds = await getProgramIds(getDb(), u.id);
+  return { id: u.id, name: u.name, email: u.email, roles: u.roles as Role[], programIds, mustChangePassword: u.mustChangePassword };
 });
 
 /** Every page and server action starts with this or requirePermission. */
@@ -30,5 +32,12 @@ export async function requireUser(opts?: { allowPasswordChange?: boolean }): Pro
 export async function requirePermission(p: Permission): Promise<CurrentUser> {
   const u = await requireUser();
   if (!can(u.roles, p)) notFound();
+  return u;
+}
+
+/** Like requirePermission, for per-program permissions (e.g. a Program Chair editing another program's map gets 404). */
+export async function requireProgramPermission(p: Permission, programId: number): Promise<CurrentUser> {
+  const u = await requireUser();
+  if (!canInProgram(u, p, programId)) notFound();
   return u;
 }

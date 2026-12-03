@@ -14,7 +14,7 @@ export default async function SettingsPage() {
   const dc = s.documentCodes;
   return (
     <>
-      <PageHeader title="Institution settings" description="Printed on every report. Change these to use the system for another campus or program." />
+      <PageHeader title="Institution settings" description="Printed on every report. Change these to use the system for another campus. Programs are managed under Programs." />
       <ActionForm action={saveSettingsAction} submitLabel="Save settings" className="space-y-4">
         <div className="grid gap-4 md:grid-cols-2">
           <Card title="Institution">
@@ -27,19 +27,6 @@ export default async function SettingsPage() {
               </Field>
               <Field label="College">
                 <Input name="college" defaultValue={s.college} required />
-              </Field>
-              <Field label="Department">
-                <Input name="department" defaultValue={s.department} />
-              </Field>
-            </div>
-          </Card>
-          <Card title="Program">
-            <div className="space-y-4">
-              <Field label="Program name">
-                <Input name="programName" defaultValue={s.programName} required />
-              </Field>
-              <Field label="Program code">
-                <Input name="programCode" defaultValue={s.programCode} required />
               </Field>
             </div>
           </Card>

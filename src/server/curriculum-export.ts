@@ -15,6 +15,7 @@ import {
 } from "docx";
 import type { Curriculum } from "./curriculum";
 import type { Settings } from "./settings";
+import type { Program } from "./programs";
 
 // Layout of the reference "Mapping of the BSIT Curriculum..." DOCX (MASTER_PROMPT 3.3, verified in Step 0):
 // Letter portrait, 1 in margins, Arial Narrow; Year Level cells merged down with an orange fill.
@@ -43,7 +44,7 @@ const link = (url: string | null) =>
     children: url ? [new ExternalHyperlink({ link: url, children: [new TextRun({ text: "Link", font: FONT, size: 20, style: "Hyperlink" })] })] : [],
   });
 
-export async function buildCurriculumMapDocx(s: Settings, cur: Curriculum): Promise<Buffer> {
+export async function buildCurriculumMapDocx(s: Settings, prog: Program, cur: Curriculum): Promise<Buffer> {
   const soNums = cur.sos.map((x) => x.number);
   const W = { year: 1300, course: 2800, link: 893 };
   const soW = Math.floor((TOTAL - W.year - W.course - 3 * W.link) / Math.max(soNums.length, 1));
@@ -103,8 +104,8 @@ export async function buildCurriculumMapDocx(s: Settings, cur: Curriculum): Prom
         properties: { page: { size: { width: 12240, height: 15840 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } },
         children: [
           para(top, 12, { bold: true, center: true }),
-          para(s.department || s.programName, 12, { bold: true, center: true }),
-          para(`Mapping of the ${s.programCode} Curriculum to the Attainment of Student Outcomes and`, 12, { bold: true, center: true }),
+          para(prog.department || prog.name, 12, { bold: true, center: true }),
+          para(`Mapping of the ${prog.code} Curriculum to the Attainment of Student Outcomes and`, 12, { bold: true, center: true }),
           para("WLAP/Syllabi Links", 12, { bold: true, center: true }),
           new Paragraph({ children: [] }),
           new Table({ rows, width: { size: TOTAL, type: WidthType.DXA }, columnWidths: widths }),
@@ -112,7 +113,7 @@ export async function buildCurriculumMapDocx(s: Settings, cur: Curriculum): Prom
           para("Legend:  I - Introductory", 14, { bold: true }),
           para("            E - Enabling", 14, { bold: true }),
           para("            D - Demonstrative", 14, { bold: true }),
-          ...(s.printMapNames && s.mapNames.length ? [new Paragraph({ children: [] }), ...s.mapNames.map((n) => para(n, 12, { bold: true }))] : []),
+          ...(prog.printMapNames && prog.mapNames.length ? [new Paragraph({ children: [] }), ...prog.mapNames.map((n) => para(n, 12, { bold: true }))] : []),
         ],
       },
     ],

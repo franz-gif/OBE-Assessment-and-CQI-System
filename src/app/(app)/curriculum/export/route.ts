@@ -1,15 +1,20 @@
+import { notFound } from "next/navigation";
+import type { NextRequest } from "next/server";
 import { getDb } from "@/db";
 import { getCurriculum } from "@/server/curriculum";
 import { buildCurriculumMapDocx } from "@/server/curriculum-export";
+import { pickProgram } from "@/server/programs";
 import { getSettings } from "@/server/settings";
 import { requirePermission } from "@/lib/session";
 
-export async function GET() {
-  await requirePermission("curriculum.view");
+export async function GET(req: NextRequest) {
+  const user = await requirePermission("curriculum.view");
   const db = getDb();
-  const [settings, cur] = await Promise.all([getSettings(db), getCurriculum(db)]);
-  const buf = await buildCurriculumMapDocx(settings, cur);
-  const name = `${settings.programCode} Curriculum Map.docx`.replace(/[^\w .-]/g, "");
+  const { program } = await pickProgram(db, req.nextUrl.searchParams.get("program") ?? undefined, user.programIds);
+  if (!program) notFound();
+  const [settings, cur] = await Promise.all([getSettings(db), getCurriculum(db, program.id)]);
+  const buf = await buildCurriculumMapDocx(settings, program, cur);
+  const name = `${program.code} Curriculum Map.docx`.replace(/[^\w .-]/g, "");
   return new Response(new Uint8Array(buf), {
     headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",

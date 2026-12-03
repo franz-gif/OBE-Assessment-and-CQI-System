@@ -15,6 +15,7 @@ export async function createUserAction(_: FormState, data: FormData): Promise<Fo
     email: str(data, "email"),
     name: str(data, "name"),
     roles: data.getAll("roles"),
+    programIds: data.getAll("programIds"),
     password: str(data, "password"),
   });
   if (!r.ok) return { error: r.error };
@@ -27,6 +28,7 @@ export async function updateUserAction(id: string, _: FormState, data: FormData)
   const r = await updateUser(getDb(), admin.id, id, {
     name: str(data, "name"),
     roles: data.getAll("roles"),
+    programIds: data.getAll("programIds"),
     active: data.get("active") === "on",
   });
   if (!r.ok) return { error: r.error };

@@ -3,7 +3,7 @@
 //   SEED_SAMPLE_PASSWORD                    optional: also create the fake sample users with this password
 import { eq } from "drizzle-orm";
 import { getDb } from "./index";
-import { courses, institutionSettings, users } from "./schema";
+import { courses, institutionSettings, programs, users } from "./schema";
 import { runMigrations } from "./migrate";
 import { createUser } from "../server/users";
 import { DEFAULT_SETTINGS } from "../server/settings";
@@ -13,6 +13,7 @@ import { OUTCOMES } from "./seed-data/outcomes";
 import { seedOutcomes } from "../server/outcomes";
 import { parseCurriculumMapDocx } from "../server/curriculum-import";
 import { applyCurriculumImport } from "../server/curriculum";
+import { DEFAULT_PROGRAM, setUserPrograms } from "../server/programs";
 
 const SAMPLE_USERS: { email: string; name: string; roles: Role[] }[] = [
   { email: "faculty1@example.edu", name: "Sample Faculty One", roles: ["faculty"] },
@@ -31,11 +32,15 @@ async function main() {
   const db = getDb();
 
   await db.insert(institutionSettings).values({ id: 1, ...DEFAULT_SETTINGS }).onConflictDoNothing();
+  // The first program (BSIT); other programs are added by the Admin under Programs.
+  await db.insert(programs).values(DEFAULT_PROGRAM).onConflictDoNothing();
+  const program = (await db.query.programs.findFirst({ where: eq(programs.code, DEFAULT_PROGRAM.code) }))!;
 
   const seed = async (u: { email: string; name: string; roles: Role[] }, password: string) => {
     if (await db.query.users.findFirst({ where: eq(users.email, u.email) })) return console.log(`exists  ${u.email}`);
     const r = await createUser(db, null, { ...u, password });
     if (!r.ok) throw new Error(`${u.email}: ${r.error}`);
+    if (!u.roles.includes("admin")) await setUserPrograms(db, r.value.id, [program.id]);
     console.log(`created ${u.email} (${u.roles.join(", ")})`);
   };
 
@@ -43,16 +48,16 @@ async function main() {
   const samplePw = process.env.SEED_SAMPLE_PASSWORD;
   if (samplePw) for (const u of SAMPLE_USERS) await seed(u, samplePw);
 
-  console.log((await seedOutcomes(db, OUTCOMES)) ? "created SOs and PIs" : "exists  SOs and PIs");
+  console.log((await seedOutcomes(db, program.id, OUTCOMES)) ? "created SOs and PIs" : "exists  SOs and PIs");
 
   // The real curriculum map is imported only from a local copy (reference_forms/ is never committed).
   const dir = "reference_forms/curriculum_map";
   const file = existsSync(dir) && readdirSync(dir).find((f) => f.toLowerCase().endsWith(".docx"));
-  if (file && !(await db.select({ id: courses.id }).from(courses).limit(1)).length) {
+  if (file && !(await db.select({ id: courses.id }).from(courses).where(eq(courses.programId, program.id)).limit(1)).length) {
     const admin = await db.query.users.findFirst({ where: eq(users.email, adminEmail) });
     const parsed = await parseCurriculumMapDocx(new Uint8Array(readFileSync(`${dir}/${file}`)));
     if (!parsed.ok) throw new Error(`${file}: ${parsed.error}`);
-    const r = await applyCurriculumImport(db, admin!.id, parsed.value);
+    const r = await applyCurriculumImport(db, admin!.id, program.id, parsed.value);
     if (!r.ok) throw new Error(`${file}: ${r.error}`);
     console.log(`imported curriculum map from ${file}: ${r.value.created} courses`);
   }

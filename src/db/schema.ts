@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { boolean, integer, jsonb, pgEnum, pgTable, text, timestamp, uuid, bigserial, index, serial, primaryKey } from "drizzle-orm/pg-core";
+import { boolean, integer, jsonb, pgEnum, pgTable, text, timestamp, uuid, bigserial, index, serial, primaryKey, unique } from "drizzle-orm/pg-core";
 import { ROLES } from "../lib/roles";
 
 export const roleEnum = pgEnum("role", ROLES);
@@ -23,23 +23,39 @@ export type DocumentCodes = {
   curriculumMap?: string;
 };
 
-// One row (id = 1). Names, codes and logo are settings so other campuses and programs can reuse the system.
+// One row (id = 1). Names, codes and logo are settings so other campuses can reuse the system.
 export const institutionSettings = pgTable("institution_settings", {
   id: integer("id").primaryKey().default(1),
   institutionName: text("institution_name").notNull(),
   campus: text("campus").notNull().default(""),
   college: text("college").notNull(),
-  department: text("department").notNull().default(""),
-  programName: text("program_name").notNull(),
-  programCode: text("program_code").notNull(),
   logo: text("logo"), // data URL (PNG/JPEG, size-limited); Vercel has no persistent disk
   documentCodes: jsonb("document_codes").$type<DocumentCodes>().notNull().default({}),
-  // Names printed under the curriculum map (imported from the map DOCX); printing is off unless switched on.
-  mapNames: text("map_names").array().notNull().default(sql`'{}'::text[]`),
-  printMapNames: boolean("print_map_names").notNull().default(false),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   updatedBy: uuid("updated_by").references(() => users.id),
 });
+
+// Each program (BSIT, BSCS, ...) has its own SOs, PIs, curriculum map and, later, sections and reports.
+export const programs = pgTable("programs", {
+  id: serial("id").primaryKey(),
+  code: text("code").notNull().unique(), // "BSIT"
+  name: text("name").notNull(),
+  department: text("department").notNull().default(""),
+  active: boolean("active").notNull().default(true),
+  // Names printed under the curriculum map (imported from the map DOCX); printing is off unless switched on.
+  mapNames: text("map_names").array().notNull().default(sql`'{}'::text[]`),
+  printMapNames: boolean("print_map_names").notNull().default(false),
+});
+
+// The programs a user works in. Program Chairs and SO Chairs act only in these; Admin and Dean cover every program.
+export const userPrograms = pgTable(
+  "user_programs",
+  {
+    userId: uuid("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    programId: integer("program_id").notNull().references(() => programs.id, { onDelete: "cascade" }),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.programId] })],
+);
 
 export const auditLog = pgTable(
   "audit_log",
@@ -55,11 +71,16 @@ export const auditLog = pgTable(
   (t) => [index("audit_log_at_idx").on(t.at)],
 );
 
-export const studentOutcomes = pgTable("student_outcomes", {
-  id: serial("id").primaryKey(),
-  number: integer("number").notNull().unique(),
-  statement: text("statement").notNull(),
-});
+export const studentOutcomes = pgTable(
+  "student_outcomes",
+  {
+    id: serial("id").primaryKey(),
+    programId: integer("program_id").notNull().references(() => programs.id, { onDelete: "cascade" }),
+    number: integer("number").notNull(),
+    statement: text("statement").notNull(),
+  },
+  (t) => [unique("student_outcomes_program_number").on(t.programId, t.number)],
+);
 
 // PI sets change between terms (SO 4, SO 6), so old indicators are kept inactive instead of deleted:
 // old reports and plans still point at them.
@@ -80,16 +101,22 @@ export const performanceIndicators = pgTable(
 export const MAP_LEVELS = ["I", "E", "D"] as const;
 export const mapLevelEnum = pgEnum("map_level", MAP_LEVELS);
 
-export const courses = pgTable("courses", {
-  id: serial("id").primaryKey(),
-  code: text("code").notNull().unique(), // normalized: "CIT 403"
-  title: text("title").notNull(),
-  yearGroup: text("year_group").notNull(), // "1st Year, 1st Sem", "Elective Track 2", ...
-  sort: integer("sort").notNull().default(0),
-  syllabusUrl: text("syllabus_url"),
-  wlapUrl: text("wlap_url"),
-  labManualUrl: text("lab_manual_url"),
-});
+// A course belongs to one program's map; a shared course (e.g. a GE course) appears once in each program.
+export const courses = pgTable(
+  "courses",
+  {
+    id: serial("id").primaryKey(),
+    programId: integer("program_id").notNull().references(() => programs.id, { onDelete: "cascade" }),
+    code: text("code").notNull(), // normalized: "CIT 403"
+    title: text("title").notNull(),
+    yearGroup: text("year_group").notNull(), // "1st Year, 1st Sem", "Elective Track 2", ...
+    sort: integer("sort").notNull().default(0),
+    syllabusUrl: text("syllabus_url"),
+    wlapUrl: text("wlap_url"),
+    labManualUrl: text("lab_manual_url"),
+  },
+  (t) => [unique("courses_program_code").on(t.programId, t.code)],
+);
 
 export const curriculumMap = pgTable(
   "curriculum_map",
