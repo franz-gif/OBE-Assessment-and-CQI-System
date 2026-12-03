@@ -1,0 +1,34 @@
+import "server-only";
+import { cache } from "react";
+import { notFound, redirect } from "next/navigation";
+import { auth } from "@/lib/auth";
+import { getDb } from "@/db";
+import { getUser } from "@/server/users";
+import { can, type Permission, type Role } from "@/lib/roles";
+
+export type CurrentUser = { id: string; name: string; email: string; roles: Role[]; mustChangePassword: boolean };
+
+/** The signed-in user, read fresh from the database so role changes and deactivation apply at once. */
+export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
+  const session = await auth();
+  const id = session?.user?.id;
+  if (!id) return null;
+  const u = await getUser(getDb(), id);
+  if (!u || !u.active) return null;
+  return { id: u.id, name: u.name, email: u.email, roles: u.roles as Role[], mustChangePassword: u.mustChangePassword };
+});
+
+/** Every page and server action starts with this or requirePermission. */
+export async function requireUser(opts?: { allowPasswordChange?: boolean }): Promise<CurrentUser> {
+  const u = await getCurrentUser();
+  if (!u) redirect("/login");
+  if (u.mustChangePassword && !opts?.allowPasswordChange) redirect("/account?first=1");
+  return u;
+}
+
+/** Users without the permission get 404, so they cannot tell the page exists (MASTER_PROMPT Section 9). */
+export async function requirePermission(p: Permission): Promise<CurrentUser> {
+  const u = await requireUser();
+  if (!can(u.roles, p)) notFound();
+  return u;
+}

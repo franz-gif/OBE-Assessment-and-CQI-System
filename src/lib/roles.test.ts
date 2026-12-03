@@ -1,0 +1,33 @@
+import { describe, expect, it } from "vitest";
+import { can, PERMISSION_NAMES, ROLES, type Permission, type Role } from "./roles";
+
+// The full matrix, written out so any policy change has to change this test too.
+const EXPECTED: Record<Role, Permission[]> = {
+  faculty: ["ratings.view"],
+  so_chair: ["ratings.view"],
+  program_chair: ["ratings.view"],
+  dean: ["audit.view", "ratings.view"],
+  admin: ["users.manage", "settings.manage", "audit.view"],
+};
+
+describe("access policy", () => {
+  for (const role of ROLES) {
+    it(`${role} has exactly its permissions`, () => {
+      const got = PERMISSION_NAMES.filter((p) => can([role], p)).sort();
+      expect(got).toEqual([...EXPECTED[role]].sort());
+    });
+  }
+
+  it("admin can never see student ratings (RA 10173)", () => {
+    expect(can(["admin"], "ratings.view")).toBe(false);
+  });
+
+  it("multiple roles combine", () => {
+    expect(can(["faculty", "admin"], "users.manage")).toBe(true);
+    expect(can(["faculty", "admin"], "ratings.view")).toBe(true);
+  });
+
+  it("no roles means no access", () => {
+    for (const p of PERMISSION_NAMES) expect(can([], p)).toBe(false);
+  });
+});
