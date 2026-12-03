@@ -14,6 +14,9 @@ const PERMISSIONS = {
   "users.manage": ["admin"],
   "settings.manage": ["admin"],
   "audit.view": ["admin", "dean"],
+  // SOs, PIs and the curriculum map hold no student data, so Admin may also manage them.
+  "curriculum.view": ["faculty", "so_chair", "program_chair", "dean", "admin"],
+  "curriculum.manage": ["program_chair", "admin"],
   // Student ratings: never admin (RA 10173, MASTER_PROMPT Section 9). Faculty are limited to their own sections from Step 4.
   "ratings.view": ["faculty", "so_chair", "program_chair", "dean"],
 } as const satisfies Record<string, readonly Role[]>;

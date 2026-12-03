@@ -3,11 +3,16 @@
 //   SEED_SAMPLE_PASSWORD                    optional: also create the fake sample users with this password
 import { eq } from "drizzle-orm";
 import { getDb } from "./index";
-import { institutionSettings, users } from "./schema";
+import { courses, institutionSettings, users } from "./schema";
 import { runMigrations } from "./migrate";
 import { createUser } from "../server/users";
 import { DEFAULT_SETTINGS } from "../server/settings";
 import type { Role } from "../lib/roles";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { OUTCOMES } from "./seed-data/outcomes";
+import { seedOutcomes } from "../server/outcomes";
+import { parseCurriculumMapDocx } from "../server/curriculum-import";
+import { applyCurriculumImport } from "../server/curriculum";
 
 const SAMPLE_USERS: { email: string; name: string; roles: Role[] }[] = [
   { email: "faculty1@example.edu", name: "Sample Faculty One", roles: ["faculty"] },
@@ -37,6 +42,20 @@ async function main() {
   await seed({ email: adminEmail, name: "System Administrator", roles: ["admin"] }, adminPassword);
   const samplePw = process.env.SEED_SAMPLE_PASSWORD;
   if (samplePw) for (const u of SAMPLE_USERS) await seed(u, samplePw);
+
+  console.log((await seedOutcomes(db, OUTCOMES)) ? "created SOs and PIs" : "exists  SOs and PIs");
+
+  // The real curriculum map is imported only from a local copy (reference_forms/ is never committed).
+  const dir = "reference_forms/curriculum_map";
+  const file = existsSync(dir) && readdirSync(dir).find((f) => f.toLowerCase().endsWith(".docx"));
+  if (file && !(await db.select({ id: courses.id }).from(courses).limit(1)).length) {
+    const admin = await db.query.users.findFirst({ where: eq(users.email, adminEmail) });
+    const parsed = await parseCurriculumMapDocx(new Uint8Array(readFileSync(`${dir}/${file}`)));
+    if (!parsed.ok) throw new Error(`${file}: ${parsed.error}`);
+    const r = await applyCurriculumImport(db, admin!.id, parsed.value);
+    if (!r.ok) throw new Error(`${file}: ${r.error}`);
+    console.log(`imported curriculum map from ${file}: ${r.value.created} courses`);
+  }
   console.log("Seed complete. New accounts must change their password at first sign-in.");
 }
 

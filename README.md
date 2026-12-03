@@ -3,7 +3,7 @@
 Student Outcome (SO) assessment, course outcome (CO) assessment and Continuous Quality Improvement (CQI) for an IT program.
 Institution, college, program, logo and document codes are settings, so other campuses and programs can use it.
 
-Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 1 done** (setup, sign-in, roles, users, settings, audit log).
+Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 2 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map).
 
 ## Stack
 
@@ -17,7 +17,7 @@ Needs Node.js 22 or newer.
 ```bash
 npm install
 cp .env.example .env.local      # then fill in AUTH_SECRET, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD
-npm run db:seed                 # creates tables, institution settings and the admin (plus sample users if SEED_SAMPLE_PASSWORD is set)
+npm run db:seed                 # creates tables, settings, the admin (plus sample users if SEED_SAMPLE_PASSWORD is set), SOs and PIs
 npm run dev                     # http://localhost:3000
 ```
 
@@ -33,17 +33,17 @@ PGlite allows one process at a time: stop `npm run dev` before running `db:migra
 | `npm run build` | Production build |
 | `npm run db:generate` | New SQL migration in `drizzle/` after changing `src/db/schema.ts` |
 | `npm run db:migrate` | Apply migrations |
-| `npm run db:seed` | Migrate, then create settings and the first admin |
+| `npm run db:seed` | Migrate, then create settings, the first admin, SOs and PIs, and import the curriculum map if a copy is in `reference_forms/curriculum_map/` |
 
 ## Roles
 
-| Role | Can do now (Step 1) | Later steps |
+| Role | Can do now | Later steps |
 |---|---|---|
-| Faculty (teacher) | Sign in, dashboard, change own password | Enter and import ratings for their own sections, CO scores, CQI drafts |
+| Faculty (teacher) | Sign in, change own password, view SOs, PIs and the curriculum map, export the map | Enter and import ratings for their own sections, CO scores, CQI drafts |
 | SO Committee Chair | Same as Faculty | SO assessment plan, reports, CQI forms |
-| Program Chair | Same as Faculty | SOs, PIs, curriculum map, sections and faculty assignment |
-| Dean | Audit log | Views and approves everything in the college |
-| Admin | Users (create, roles, deactivate, reset password), institution settings, audit log | Terms, programs, templates |
+| Program Chair | Edit SOs and PIs; edit, import and export the curriculum map | Sections and faculty assignment |
+| Dean | View SOs, PIs and the map; audit log | Views and approves everything in the college |
+| Admin | Users (create, roles, deactivate, reset password), institution settings, audit log, SOs, PIs and the curriculum map | Terms, programs, templates |
 
 A user can have several roles (for example Program Chair + Faculty).
 **The Admin never sees student ratings** (RA 10173; MASTER_PROMPT Section 9). The rule is in `src/lib/roles.ts` and tested in `src/lib/roles.test.ts`.
@@ -62,8 +62,16 @@ Every page and server action checks access on the server (`src/lib/session.ts`);
 - Google Drive folders that contain real student names should not be shared by public link.
 - The audit log records sign-ins and account and setting changes, never passwords or ratings.
 
-## Known limits (Step 1)
+## Outcomes and curriculum map (Step 2)
+
+- **Outcomes & PIs**: SO statements and their performance indicators. Turning an indicator off keeps it under "Older indicators", so earlier reports still show the indicators they used. The 2nd Sem 2025-2026 sets are active; the 1st Sem sets for SO 4 and SO 6 are kept inactive.
+- **Curriculum map**: I/E/D for each course and SO, grouped by year level, with syllabus, WLAP and lab manual links (web links only).
+- **Import DOCX**: reads the map table (merged cells included), shows what it found, and saves only after you confirm. Courses are matched by code; courses missing from the file are left as they are. Files must be DOCX, 10 MB or less, without macros.
+- **Export DOCX**: the map in the program's format, with the institution header from Settings. The names under the map are stored but printed only when switched on.
+
+## Known limits
 
 - No lockout or rate limit after failed sign-ins yet (`shortcut:` comment in `src/server/users.ts`).
 - Google sign-in (optional in the plan) is not set up.
-- Playwright end-to-end tests are not set up yet; Step 1 was checked by hand in the browser.
+- Playwright end-to-end tests are not set up yet; Steps 1 and 2 were checked by hand in the browser.
+- Course order inside a year group follows the imported file; new courses go to the end of their group (no drag to reorder).

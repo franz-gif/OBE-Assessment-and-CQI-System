@@ -28,6 +28,10 @@ export function Input({ className, ...p }: ComponentProps<"input">) {
   return <input className={cx(inputClass, className)} {...p} />;
 }
 
+export function Textarea({ className, ...p }: ComponentProps<"textarea">) {
+  return <textarea className={cx(inputClass, "h-auto py-2", className)} {...p} />;
+}
+
 export function Field({ label, hint, children }: { label: string; hint?: string; children: ReactNode }) {
   return (
     <label className="block space-y-1.5">

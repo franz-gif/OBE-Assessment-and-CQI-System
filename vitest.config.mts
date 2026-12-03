@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const dir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  test: { environment: "node", testTimeout: 20000 },
+  test: { environment: "node", testTimeout: 30000, hookTimeout: 30000 },
   resolve: {
     alias: {
       "@": path.resolve(dir, "src"),

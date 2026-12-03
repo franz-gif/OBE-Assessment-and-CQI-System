@@ -14,6 +14,8 @@ export const DEFAULT_SETTINGS = {
   programCode: "BSIT",
   logo: null as string | null,
   documentCodes: { cqiForm: "TIP-QA-016", cqiRevision: "1 / 2023 Jan 23" } as DocumentCodes,
+  mapNames: [] as string[],
+  printMapNames: false,
 };
 
 export type Settings = typeof DEFAULT_SETTINGS;

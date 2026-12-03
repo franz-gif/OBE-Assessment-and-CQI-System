@@ -3,11 +3,11 @@ import { can, PERMISSION_NAMES, ROLES, type Permission, type Role } from "./role
 
 // The full matrix, written out so any policy change has to change this test too.
 const EXPECTED: Record<Role, Permission[]> = {
-  faculty: ["ratings.view"],
-  so_chair: ["ratings.view"],
-  program_chair: ["ratings.view"],
-  dean: ["audit.view", "ratings.view"],
-  admin: ["users.manage", "settings.manage", "audit.view"],
+  faculty: ["ratings.view", "curriculum.view"],
+  so_chair: ["ratings.view", "curriculum.view"],
+  program_chair: ["ratings.view", "curriculum.view", "curriculum.manage"],
+  dean: ["audit.view", "ratings.view", "curriculum.view"],
+  admin: ["users.manage", "settings.manage", "audit.view", "curriculum.view", "curriculum.manage"],
 };
 
 describe("access policy", () => {

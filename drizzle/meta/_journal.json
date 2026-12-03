@@ -8,6 +8,13 @@
       "when": 1796276474478,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796280567263,
+      "tag": "0001_outcomes_curriculum",
+      "breakpoints": true
     }
   ]
 }

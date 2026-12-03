@@ -8,6 +8,8 @@ import { logout } from "../login/actions";
 
 const NAV: (NavItem & { permission?: Permission })[] = [
   { href: "/dashboard", label: "Dashboard" },
+  { href: "/outcomes", label: "Outcomes & PIs", permission: "curriculum.view" },
+  { href: "/curriculum", label: "Curriculum map", permission: "curriculum.view" },
   { href: "/admin/users", label: "Users", permission: "users.manage" },
   { href: "/admin/settings", label: "Settings", permission: "settings.manage" },
   { href: "/audit", label: "Audit log", permission: "audit.view" },
