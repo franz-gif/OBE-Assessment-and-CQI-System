@@ -61,6 +61,18 @@ export async function updateOutcome(db: DB, actorId: string, programId: number, 
   return { ok: true, value: undefined };
 }
 
+/** Descriptors for ratings 1-6; all blank resets the PI to the plain scale labels. */
+export async function saveRubric(db: DB, actorId: string, programId: number, piId: number, raw: unknown): Promise<Result> {
+  const p = z.array(z.string().trim().max(600)).length(6).safeParse(raw);
+  if (!p.success) return { ok: false, error: "Enter a descriptor for each rating (each at most 600 characters)." };
+  const pi = await db.query.performanceIndicators.findFirst({ where: eq(performanceIndicators.id, piId) });
+  if (!pi || !(await db.query.studentOutcomes.findFirst({ where: soIn(programId, pi.soId) }))) return { ok: false, error: "Performance indicator not found." };
+  const rubric = p.data.every((d) => !d) ? null : p.data;
+  await db.update(performanceIndicators).set({ rubric }).where(eq(performanceIndicators.id, piId));
+  await writeAudit(db, { actorId, action: "pi.rubric", entity: "performance_indicator", entityId: String(piId), meta: { rubric } });
+  return { ok: true, value: undefined };
+}
+
 export const piInput = z.object({
   code: z.string().trim().max(20).transform((c) => c || null),
   statement,

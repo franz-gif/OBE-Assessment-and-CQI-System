@@ -3,7 +3,7 @@
 Student Outcome (SO) assessment, course outcome (CO) assessment and Continuous Quality Improvement (CQI) for the programs of a college (BSIT, BSCS, BSEMC, ...).
 Institution, college, logo and document codes are settings; programs are added by the Admin, each with its own SOs, PIs and curriculum map.
 
-Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 2 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs).
+Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 3 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics).
 
 ## Stack
 
@@ -17,7 +17,7 @@ Needs Node.js 22 or newer.
 ```bash
 npm install
 cp .env.example .env.local      # then fill in AUTH_SECRET, SEED_ADMIN_EMAIL, SEED_ADMIN_PASSWORD
-npm run db:seed                 # creates tables, settings, the BSIT program, the admin (plus sample users if SEED_SAMPLE_PASSWORD is set), SOs and PIs
+npm run db:seed                 # creates tables, settings, the CCS programs (BSIT, BSCS, BSEMC, BSDSA), the admin (plus sample users if SEED_SAMPLE_PASSWORD is set), SOs and PIs
 npm run dev                     # http://localhost:3000
 ```
 
@@ -39,14 +39,14 @@ PGlite allows one process at a time: stop `npm run dev` before running `db:migra
 
 | Role | Can do now | Later steps |
 |---|---|---|
-| Faculty (teacher) | Sign in, change own password, view SOs, PIs and the curriculum map, export the map | Enter and import ratings for their own sections, CO scores, CQI drafts |
-| SO Committee Chair | Same as Faculty | SO assessment plan, reports, CQI forms |
-| Program Chair | For their own programs: edit SOs and PIs; edit, import and export the curriculum map | Sections and faculty assignment |
-| Dean | View SOs, PIs and the map; audit log | Views and approves everything in the college |
-| Admin | Programs, users (roles, programs, deactivate, reset password), institution settings, audit log, SOs, PIs and the curriculum map of every program | Terms, templates |
+| Faculty (teacher) | View SOs, PIs, the map, sections and SO plans; see and import the class lists of their own sections | Enter and import ratings for their own sections, CO scores, CQI drafts |
+| SO Committee Chair | SO assessment plans and class lists of their programs | Reports, CQI forms |
+| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists | Reviews reports and CQI |
+| Dean | Everything a Program Chair can do, for every program; terms; audit log | Views and approves everything in the college |
+| Admin | Programs, terms, users, institution settings, audit log; SOs, PIs, map, sections and SO plans of every program. **No class lists or ratings** | Templates |
 
 A user can have several roles (for example Program Chair + Faculty) and work in several programs.
-Program Chairs edit only the programs assigned to them under Users; Admin and Dean cover every program. Everyone can view every program's SOs and map.
+Program Chairs edit only the programs assigned to them under Users; the Dean and the Admin edit every program. Everyone can view every program's SOs and map.
 **The Admin never sees student ratings** (RA 10173; MASTER_PROMPT Section 9). The rule is in `src/lib/roles.ts` and tested in `src/lib/roles.test.ts`.
 Every page and server action checks access on the server (`src/lib/session.ts`); pages a user may not open return 404.
 
@@ -74,6 +74,13 @@ A new program can start by importing its curriculum map DOCX: the SO columns in 
 - **Curriculum map**: I/E/D for each course and SO, grouped by year level, with syllabus, WLAP and lab manual links (web links only).
 - **Import DOCX**: reads the map table (merged cells included), shows what it found, and saves only after you confirm. Courses are matched by code; courses missing from the file are left as they are. Files must be DOCX, 10 MB or less, without macros.
 - **Export DOCX**: the map in the program's format, with the institution header from Settings. The names under the map are stored but printed only when switched on.
+
+## Terms, sections and SO plans (Step 3)
+
+- **Terms** (Admin, Dean): college-wide, e.g. "2nd Semester, SY 2026-2027"; one is the current term.
+- **Sections**: per program and term, with the assigned faculty. Class lists (student number and name only) are imported from Excel (.xlsx) or CSV with a preview, or added one at a time. The file is read and not kept. Class lists are visible only to the section's faculty, the program's SO Chair and Program Chair, and the Dean (`canSeeStudents` in `src/lib/roles.ts`, tested per role).
+- **SO assessment plan** per SO and term: sources (a course, or the same course twice for per-section sources), level of importance X, included sections with the reason for any exclusion, the PI set and weights W per source, target and expected mean levels (default 80%), and up to four signatories. Weights accept fractions (`1/3` is stored exactly). The page warns when X or W do not add up to 1.
+- **Rubrics**: each PI can have a descriptor per rating 1-6 (under Outcomes & PIs).
 
 ## Known limits
 

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getDb } from "@/db";
 import { listUsers } from "@/server/users";
+import { mySections } from "@/server/sections";
+import { pickTerm, termLabel } from "@/server/terms";
 import { requireUser } from "@/lib/session";
 import { can, ROLE_LABELS, ROLES } from "@/lib/roles";
 import { Badge, Card, PageHeader, buttonClass } from "@/components/ui";
@@ -11,7 +13,10 @@ export const metadata: Metadata = { title: "Dashboard" };
 export default async function Dashboard() {
   const user = await requireUser();
   const isAdmin = can(user.roles, "users.manage");
-  const users = isAdmin ? await listUsers(getDb()) : [];
+  const db = getDb();
+  const users = isAdmin ? await listUsers(db) : [];
+  const { term } = await pickTerm(db, undefined);
+  const mine = term ? await mySections(db, user.id, term.id) : [];
 
   return (
     <>
@@ -28,9 +33,23 @@ export default async function Dashboard() {
       </div>
 
       <div className="grid gap-4 md:grid-cols-2">
-        {can(user.roles, "ratings.view") && (
-          <Card title="My sections" description="Sections you handle this term, with their rating sheets.">
-            <p className="text-sm text-neutral-600">No sections are assigned to you yet. The Program Chair assigns sections each term.</p>
+        {(can(user.roles, "ratings.view") || mine.length > 0) && (
+          <Card title="My sections" description={term ? termLabel(term) : "No current term yet."}>
+            {mine.length ? (
+              <ul className="divide-y divide-neutral-100 text-sm">
+                {mine.map((s) => (
+                  <li key={s.id} className="flex items-center justify-between py-2">
+                    <Link href={`/sections/${s.id}`} className="hover:underline">
+                      <span className="font-medium">{s.courseCode}</span> – {s.name}
+                      <span className="block text-xs text-neutral-500">{s.courseTitle}</span>
+                    </Link>
+                    <span className="text-xs tabular-nums text-neutral-500">{s.size} students</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-neutral-600">No sections are assigned to you this term. The Program Chair assigns sections each term.</p>
+            )}
           </Card>
         )}
 

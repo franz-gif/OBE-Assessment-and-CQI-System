@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { getDb } from "@/db";
-import { addOutcome, savePi, updateOutcome } from "@/server/outcomes";
+import { addOutcome, savePi, saveRubric, updateOutcome } from "@/server/outcomes";
 import { requireProgramPermission } from "@/lib/session";
 import type { FormState } from "@/components/action-form";
 
@@ -35,4 +35,12 @@ export async function savePiAction(programId: number, target: { id: number } | {
   if (!r.ok) return { error: r.error };
   revalidatePath("/outcomes");
   return { message: "id" in target ? "Saved." : "Indicator added." };
+}
+
+export async function saveRubricAction(programId: number, piId: number, _: FormState, data: FormData): Promise<FormState> {
+  const u = await requireProgramPermission("curriculum.manage", programId);
+  const r = await saveRubric(getDb(), u.id, programId, piId, [1, 2, 3, 4, 5, 6].map((n) => String(data.get(`r${n}`) ?? "")));
+  if (!r.ok) return { error: r.error };
+  revalidatePath("/outcomes");
+  return { message: "Rubric saved." };
 }

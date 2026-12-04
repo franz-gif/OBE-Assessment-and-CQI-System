@@ -1,7 +1,7 @@
 import { and, asc, eq, inArray } from "drizzle-orm";
 import { z } from "zod";
 import type { DB } from "@/db";
-import { courses, curriculumMap, MAP_LEVELS, programs, studentOutcomes } from "@/db/schema";
+import { courses, curriculumMap, MAP_LEVELS, planSources, programs, sections, studentOutcomes } from "@/db/schema";
 import { writeAudit } from "./audit";
 import type { Result } from "./users";
 import type { MapLevel } from "./curriculum-import";
@@ -174,6 +174,10 @@ export async function saveCourse(db: DB, actorId: string, programId: number, id:
 export async function deleteCourse(db: DB, actorId: string, programId: number, id: number): Promise<Result> {
   const before = await db.query.courses.findFirst({ where: courseIn(programId, id) });
   if (!before) return { ok: false, error: "Course not found." };
+  if (await db.query.sections.findFirst({ where: eq(sections.courseId, id) }))
+    return { ok: false, error: `${before.code} has sections. Delete its sections first.` };
+  if (await db.query.planSources.findFirst({ where: eq(planSources.courseId, id) }))
+    return { ok: false, error: `${before.code} is a source in an SO assessment plan. Remove it from the plan first.` };
   await db.delete(courses).where(eq(courses.id, id));
   await writeAudit(db, { actorId, action: "course.delete", entity: "course", entityId: String(id), meta: { code: before.code, title: before.title } });
   return { ok: true, value: undefined };

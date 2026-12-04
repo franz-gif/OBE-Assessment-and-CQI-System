@@ -5,7 +5,8 @@ import { auth } from "@/lib/auth";
 import { getDb } from "@/db";
 import { getUser } from "@/server/users";
 import { getProgramIds } from "@/server/programs";
-import { can, canInProgram, type Permission, type Role } from "@/lib/roles";
+import { getSection } from "@/server/sections";
+import { can, canInProgram, canSeeStudents, type Permission, type Role } from "@/lib/roles";
 
 export type CurrentUser = { id: string; name: string; email: string; roles: Role[]; programIds: number[]; mustChangePassword: boolean };
 
@@ -40,4 +41,12 @@ export async function requireProgramPermission(p: Permission, programId: number)
   const u = await requireUser();
   if (!canInProgram(u, p, programId)) notFound();
   return u;
+}
+
+/** Every page and action that shows or changes a section's students goes through this (MASTER_PROMPT Section 9). */
+export async function requireStudentAccess(sectionId: number) {
+  const user = await requireUser();
+  const section = await getSection(getDb(), sectionId);
+  if (!section || !canSeeStudents(user, section)) notFound();
+  return { user, section };
 }

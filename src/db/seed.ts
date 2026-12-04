@@ -13,7 +13,7 @@ import { OUTCOMES } from "./seed-data/outcomes";
 import { seedOutcomes } from "../server/outcomes";
 import { parseCurriculumMapDocx } from "../server/curriculum-import";
 import { applyCurriculumImport } from "../server/curriculum";
-import { DEFAULT_PROGRAM, setUserPrograms } from "../server/programs";
+import { DEFAULT_PROGRAM, OTHER_PROGRAMS, setUserPrograms } from "../server/programs";
 
 const SAMPLE_USERS: { email: string; name: string; roles: Role[] }[] = [
   { email: "faculty1@example.edu", name: "Sample Faculty One", roles: ["faculty"] },
@@ -32,8 +32,8 @@ async function main() {
   const db = getDb();
 
   await db.insert(institutionSettings).values({ id: 1, ...DEFAULT_SETTINGS }).onConflictDoNothing();
-  // The first program (BSIT); other programs are added by the Admin under Programs.
-  await db.insert(programs).values(DEFAULT_PROGRAM).onConflictDoNothing();
+  // BSIT plus the other CCS programs; more can be added by the Admin under Programs.
+  await db.insert(programs).values([DEFAULT_PROGRAM, ...OTHER_PROGRAMS]).onConflictDoNothing();
   const program = (await db.query.programs.findFirst({ where: eq(programs.code, DEFAULT_PROGRAM.code) }))!;
 
   const seed = async (u: { email: string; name: string; roles: Role[] }, password: string) => {

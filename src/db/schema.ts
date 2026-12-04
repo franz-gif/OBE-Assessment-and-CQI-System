@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { boolean, integer, jsonb, pgEnum, pgTable, text, timestamp, uuid, bigserial, index, serial, primaryKey, unique } from "drizzle-orm/pg-core";
+import { boolean, doublePrecision, integer, jsonb, pgEnum, pgTable, text, timestamp, uuid, bigserial, index, serial, primaryKey, unique } from "drizzle-orm/pg-core";
 import { ROLES } from "../lib/roles";
 
 export const roleEnum = pgEnum("role", ROLES);
@@ -94,6 +94,8 @@ export const performanceIndicators = pgTable(
     sort: integer("sort").notNull().default(0),
     active: boolean("active").notNull().default(true),
     note: text("note").notNull().default(""), // e.g. "Used in 1st Sem SY 2025-2026"
+    // Descriptors for ratings 1-6 (index 0 = rating 1); null means the plain scale labels.
+    rubric: text("rubric").array(),
   },
   (t) => [index("pi_so_idx").on(t.soId)],
 );
@@ -126,4 +128,101 @@ export const curriculumMap = pgTable(
     level: mapLevelEnum("level").notNull(),
   },
   (t) => [primaryKey({ columns: [t.courseId, t.soId] })],
+);
+
+// ---- Step 3: terms, sections, rosters, SO assessment plans ----
+
+export const SEMESTERS = ["1st Semester", "2nd Semester", "Summer"] as const;
+export const semesterEnum = pgEnum("semester", SEMESTERS);
+
+// Terms are college-wide; sections and plans belong to a program through their course or SO.
+export const terms = pgTable(
+  "terms",
+  {
+    id: serial("id").primaryKey(),
+    semester: semesterEnum("semester").notNull(),
+    schoolYear: text("school_year").notNull(), // "2025-2026"
+    isCurrent: boolean("is_current").notNull().default(false),
+  },
+  (t) => [unique("terms_semester_year").on(t.semester, t.schoolYear)],
+);
+
+export const sections = pgTable(
+  "sections",
+  {
+    id: serial("id").primaryKey(),
+    termId: integer("term_id").notNull().references(() => terms.id, { onDelete: "restrict" }),
+    // restrict: a course with sections (and, later, ratings) cannot be deleted from the map.
+    courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "restrict" }),
+    name: text("name").notNull(), // as the school names it: "Section 1", "S1", "IT41S1"
+    facultyId: uuid("faculty_id").references(() => users.id, { onDelete: "set null" }),
+  },
+  (t) => [unique("sections_term_course_name").on(t.termId, t.courseId, t.name), index("sections_faculty_idx").on(t.facultyId)],
+);
+
+// Minimum personal data (RA 10173): student number and name only.
+export const students = pgTable("students", {
+  id: serial("id").primaryKey(),
+  studentNo: text("student_no").notNull().unique(),
+  name: text("name").notNull(), // "SURNAME, FIRST M."
+});
+
+export const enrollments = pgTable(
+  "enrollments",
+  {
+    sectionId: integer("section_id").notNull().references(() => sections.id, { onDelete: "cascade" }),
+    studentId: integer("student_id").notNull().references(() => students.id, { onDelete: "cascade" }),
+    sort: integer("sort").notNull().default(0), // roster order
+  },
+  (t) => [primaryKey({ columns: [t.sectionId, t.studentId] })],
+);
+
+export type Signatory = { label: string; name: string; title: string };
+
+// One plan per SO per term (the SO fixes the program).
+export const soPlans = pgTable(
+  "so_plans",
+  {
+    id: serial("id").primaryKey(),
+    termId: integer("term_id").notNull().references(() => terms.id, { onDelete: "restrict" }),
+    soId: integer("so_id").notNull().references(() => studentOutcomes.id, { onDelete: "restrict" }),
+    targetPct: doublePrecision("target_pct").notNull().default(80),
+    expectedMeanPct: doublePrecision("expected_mean_pct").notNull().default(80),
+    targetSource: text("target_source").notNull().default(""), // e.g. "IT Assessment Plan, SY 2025-2026"
+    signatories: jsonb("signatories").$type<Signatory[]>().notNull().default([]),
+  },
+  (t) => [unique("so_plans_term_so").on(t.termId, t.soId)],
+);
+
+// A source of assessment: a course, or one section of it (2nd Sem SO 4), with its level of importance X.
+export const planSources = pgTable("plan_sources", {
+  id: serial("id").primaryKey(),
+  planId: integer("plan_id").notNull().references(() => soPlans.id, { onDelete: "cascade" }),
+  courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "restrict" }),
+  label: text("label").notNull().default(""), // optional override, e.g. "CBS 404A – Section 1"
+  x: doublePrecision("x").notNull(),
+  sort: integer("sort").notNull().default(0),
+});
+
+export const planSourceSections = pgTable(
+  "plan_source_sections",
+  {
+    sourceId: integer("source_id").notNull().references(() => planSources.id, { onDelete: "cascade" }),
+    sectionId: integer("section_id").notNull().references(() => sections.id, { onDelete: "cascade" }),
+    included: boolean("included").notNull().default(true),
+    excludedReason: text("excluded_reason").notNull().default(""), // printed in the report's CQI actions
+  },
+  (t) => [primaryKey({ columns: [t.sourceId, t.sectionId] })],
+);
+
+// The PI set and weights W per source (sources may use different PI sets: 2nd Sem SO 6).
+export const planSourcePis = pgTable(
+  "plan_source_pis",
+  {
+    sourceId: integer("source_id").notNull().references(() => planSources.id, { onDelete: "cascade" }),
+    piId: integer("pi_id").notNull().references(() => performanceIndicators.id, { onDelete: "restrict" }),
+    weight: doublePrecision("weight").notNull(), // exact (1/3 stays 1/3; the report prints 0.33)
+    sort: integer("sort").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.sourceId, t.piId] })],
 );

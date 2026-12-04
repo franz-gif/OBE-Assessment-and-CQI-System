@@ -11,6 +11,13 @@ export const DEFAULT_PROGRAM = {
   department: "Information Technology",
 };
 
+// The other CCS programs; their SOs and maps are entered or imported by their Program Chairs.
+export const OTHER_PROGRAMS = [
+  { code: "BSCS", name: "Bachelor of Science in Computer Science", department: "Computer Science" },
+  { code: "BSEMC", name: "Bachelor of Science in Entertainment and Multimedia Computing", department: "Entertainment and Multimedia Computing" },
+  { code: "BSDSA", name: "Bachelor of Science in Data Science and Analytics", department: "Data Science and Analytics" },
+];
+
 export type Program = typeof programs.$inferSelect;
 
 export async function listPrograms(db: DB, opts: { activeOnly?: boolean } = {}) {

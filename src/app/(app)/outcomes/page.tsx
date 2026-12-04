@@ -7,20 +7,50 @@ import { can, canInProgram } from "@/lib/roles";
 import { ActionForm } from "@/components/action-form";
 import { NoPrograms, ProgramTabs } from "@/components/program-tabs";
 import { Badge, Card, Input, PageHeader, Textarea } from "@/components/ui";
-import { addSoAction, savePiAction, updateSoAction } from "./actions";
+import { addSoAction, savePiAction, saveRubricAction, updateSoAction } from "./actions";
+import { SCALE_LABELS } from "@/lib/scale";
 
 export const metadata: Metadata = { title: "Outcomes & PIs" };
 
 type Pi = Awaited<ReturnType<typeof listOutcomes>>[number]["pis"][number];
+
+function Rubric({ pi, edit, programId }: { pi: Pi; edit: boolean; programId: number }) {
+  const d = (i: number) => pi.rubric?.[i] ?? "";
+  return (
+    <details className="mt-1">
+      <summary className="cursor-pointer text-xs text-neutral-500">Rubric (ratings 1-6){pi.rubric ? "" : " · scale labels only"}</summary>
+      {edit ? (
+        <ActionForm action={saveRubricAction.bind(null, programId, pi.id)} submitLabel="Save rubric" variant="secondary" className="mt-2 space-y-2">
+          {SCALE_LABELS.map((label, i) => (
+            <label key={label} className="grid gap-2 text-sm md:grid-cols-[9rem_1fr]">
+              <span className="pt-2 text-xs text-neutral-600">{i + 1} – {label}</span>
+              <Textarea name={`r${i + 1}`} rows={1} defaultValue={d(i)} placeholder={`What a ${label} (${i + 1}) performance looks like`} maxLength={600} />
+            </label>
+          ))}
+        </ActionForm>
+      ) : (
+        <dl className="mt-2 space-y-1 text-xs">
+          {SCALE_LABELS.map((label, i) => (
+            <div key={label} className="grid grid-cols-[8rem_1fr] gap-2">
+              <dt className="text-neutral-500">{i + 1} – {label}</dt>
+              <dd>{d(i) || "—"}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </details>
+  );
+}
 
 function PiRow({ pi, edit, programId }: { pi: Pi; edit: boolean; programId: number }) {
   if (!edit)
     return (
       <li className="flex gap-3 py-2 text-sm">
         <span className="w-14 shrink-0 font-mono text-xs text-neutral-500">{pi.code ?? "—"}</span>
-        <span>
+        <span className="min-w-0 flex-1">
           {pi.statement}
           {pi.note && <span className="block text-xs text-neutral-500">{pi.note}</span>}
+          <Rubric pi={pi} edit={false} programId={programId} />
         </span>
       </li>
     );
@@ -36,6 +66,9 @@ function PiRow({ pi, edit, programId }: { pi: Pi; edit: boolean; programId: numb
           <input type="checkbox" name="active" defaultChecked={pi.active} className="accent-neutral-900" /> Active
         </label>
       </ActionForm>
+      <div className="md:pl-[5.5rem]">
+        <Rubric pi={pi} edit programId={programId} />
+      </div>
     </li>
   );
 }
