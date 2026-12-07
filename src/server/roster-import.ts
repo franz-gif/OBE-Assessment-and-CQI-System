@@ -135,15 +135,21 @@ export function rosterFromRows(rows: string[][]): Result<ParsedRoster> {
   };
 }
 
-/** Reads an uploaded roster: .xlsx (first sheet) or .csv. */
-export async function parseRoster(bytes: Uint8Array, fileName: string): Promise<Result<ParsedRoster>> {
-  if (/\.xlsx$/i.test(fileName)) {
-    const r = await readXlsx(bytes);
-    return r.ok ? rosterFromRows(r.value) : r;
-  }
+/** Reads an uploaded table: .xlsx (first sheet, values only) or .csv, after the upload safety checks. */
+export async function readTable(bytes: Uint8Array, fileName: string): Promise<Result<string[][]>> {
+  if (/\.xlsx$/i.test(fileName)) return readXlsx(bytes);
   if (/\.csv$/i.test(fileName)) {
     if (bytes[0] === 0x50 && bytes[1] === 0x4b) return { ok: false, error: "This file is not a CSV file." };
-    return rosterFromRows(readCsv(new TextDecoder("utf-8").decode(bytes)));
+    return { ok: true, value: readCsv(new TextDecoder("utf-8").decode(bytes)) };
   }
   return { ok: false, error: "Upload an Excel (.xlsx) or CSV (.csv) file. Old .xls files: save them as .xlsx first." };
 }
+
+/** Reads an uploaded roster: .xlsx (first sheet) or .csv. */
+export async function parseRoster(bytes: Uint8Array, fileName: string): Promise<Result<ParsedRoster>> {
+  const t = await readTable(bytes, fileName);
+  return t.ok ? rosterFromRows(t.value) : t;
+}
+
+/** Index of the student-number column in a header row, or -1. */
+export const studentNoColumn = (head: string[]) => head.findIndex((h) => HEAD.no(String(h ?? "").trim()));

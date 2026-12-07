@@ -151,6 +151,7 @@ function SourceCard({ s, index, plan, edit, programId }: { s: Plan["sources"][nu
                   <input type="hidden" name="sectionIds" value={x.id} />
                   <label className="flex items-center gap-2 text-sm">
                     <input type="checkbox" name={`sec${x.id}`} defaultChecked={x.included} className="accent-neutral-900" /> {x.name}
+                    {x.submitted && <Badge tone="muted">Submitted</Badge>}
                   </label>
                   <Input name={`sec${x.id}_reason`} defaultValue={x.excludedReason} placeholder="If excluded: the reason (printed in the CQI actions)" aria-label={`Reason ${x.name} is excluded`} maxLength={300} />
                 </div>

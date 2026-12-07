@@ -3,7 +3,7 @@
 Student Outcome (SO) assessment, course outcome (CO) assessment and Continuous Quality Improvement (CQI) for the programs of a college (BSIT, BSCS, BSEMC, ...).
 Institution, college, logo and document codes are settings; programs are added by the Admin, each with its own SOs, PIs and curriculum map.
 
-Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 3 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics).
+Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 4 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit).
 
 ## Stack
 
@@ -39,9 +39,9 @@ PGlite allows one process at a time: stop `npm run dev` before running `db:migra
 
 | Role | Can do now | Later steps |
 |---|---|---|
-| Faculty (teacher) | View SOs, PIs, the map, sections and SO plans; see and import the class lists of their own sections | Enter and import ratings for their own sections, CO scores, CQI drafts |
-| SO Committee Chair | SO assessment plans and class lists of their programs | Reports, CQI forms |
-| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists | Reviews reports and CQI |
+| Faculty (teacher) | View SOs, PIs, the map, sections and SO plans; class lists and ratings of their own sections (enter, download/upload sheet, submit) | CO scores, CQI drafts |
+| SO Committee Chair | SO assessment plans; class lists and ratings of their programs | Reports, CQI forms |
+| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists and ratings | Reviews reports and CQI |
 | Dean | Everything a Program Chair can do, for every program; terms; audit log | Views and approves everything in the college |
 | Admin | Programs, terms, users, institution settings, audit log; SOs, PIs, map, sections and SO plans of every program. **No class lists or ratings** | Templates |
 
@@ -82,9 +82,17 @@ A new program can start by importing its curriculum map DOCX: the SO columns in 
 - **SO assessment plan** per SO and term: sources (a course, or the same course twice for per-section sources), level of importance X, included sections with the reason for any exclusion, the PI set and weights W per source, target and expected mean levels (default 80%), and up to four signatories. Weights accept fractions (`1/3` is stored exactly). The page warns when X or W do not add up to 1.
 - **Rubrics**: each PI can have a descriptor per rating 1-6 (under Outcomes & PIs).
 
+## Ratings (Step 4)
+
+- A section is rated on the PIs of every SO plan source of its course in its term that does not exclude it (Sections → a section → Ratings).
+- Ratings are 1-6 with **at most one decimal** (the Step 0 reports contain values like 4.5; `RATING_DECIMALS` in `src/lib/scale.ts`). A blank cell means "not rated". One invalid value and nothing is saved; what was typed stays on screen.
+- **Offline**: download the rating sheet (.xlsx with the class list, one column per PI and 1-6 data validation), fill it, upload it. Columns are matched to PIs automatically and can be changed; rows are matched by student number. Every problem is listed by row before anything is imported; blank cells leave ratings unchanged. The file is read and not kept.
+- **Submit** locks the section's ratings until it is reopened. SO plans show "ratings submitted k/n sections" and a Submitted mark per section.
+- Same visibility as class lists: the Admin gets 404. Audit entries hold counts only, never values.
+
 ## Known limits
 
 - No lockout or rate limit after failed sign-ins yet (`shortcut:` comment in `src/server/users.ts`).
 - Google sign-in (optional in the plan) is not set up.
-- Playwright end-to-end tests are not set up yet; Steps 1 and 2 were checked by hand in the browser.
+- Playwright end-to-end tests are not set up yet; Steps 1 to 4 were checked by hand in the browser.
 - Course order inside a year group follows the imported file; new courses go to the end of their group (no drag to reorder).

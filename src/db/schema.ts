@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { boolean, doublePrecision, integer, jsonb, pgEnum, pgTable, text, timestamp, uuid, bigserial, index, serial, primaryKey, unique } from "drizzle-orm/pg-core";
+import { boolean, doublePrecision, integer, jsonb, pgEnum, pgTable, text, timestamp, uuid, bigserial, index, serial, primaryKey, unique, foreignKey } from "drizzle-orm/pg-core";
 import { ROLES } from "../lib/roles";
 
 export const roleEnum = pgEnum("role", ROLES);
@@ -156,6 +156,9 @@ export const sections = pgTable(
     courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "restrict" }),
     name: text("name").notNull(), // as the school names it: "Section 1", "S1", "IT41S1"
     facultyId: uuid("faculty_id").references(() => users.id, { onDelete: "set null" }),
+    // Set when the faculty submits the ratings; ratings are then read-only until reopened.
+    submittedAt: timestamp("submitted_at", { withTimezone: true }),
+    submittedBy: uuid("submitted_by").references(() => users.id, { onDelete: "set null" }),
   },
   (t) => [unique("sections_term_course_name").on(t.termId, t.courseId, t.name), index("sections_faculty_idx").on(t.facultyId)],
 );
@@ -225,4 +228,24 @@ export const planSourcePis = pgTable(
     sort: integer("sort").notNull().default(0),
   },
   (t) => [primaryKey({ columns: [t.sourceId, t.piId] })],
+);
+
+// ---- Step 4: ratings ----
+
+// One rating per student per PI per section, 1-6 with at most one decimal. A missing row = not rated (excluded from n).
+// Removing a student from the section (the enrollment) removes their ratings in that section.
+export const ratings = pgTable(
+  "ratings",
+  {
+    sectionId: integer("section_id").notNull(),
+    studentId: integer("student_id").notNull(),
+    piId: integer("pi_id").notNull().references(() => performanceIndicators.id, { onDelete: "restrict" }),
+    value: doublePrecision("value").notNull(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    updatedBy: uuid("updated_by").references(() => users.id, { onDelete: "set null" }),
+  },
+  (t) => [
+    primaryKey({ columns: [t.sectionId, t.studentId, t.piId] }),
+    foreignKey({ columns: [t.sectionId, t.studentId], foreignColumns: [enrollments.sectionId, enrollments.studentId] }).onDelete("cascade"),
+  ],
 );

@@ -37,7 +37,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/plans">) {
         </Card>
       )}
       <div className="space-y-3">
-        {rows.map(({ so, plan, sources }) => (
+        {rows.map(({ so, plan, sources, sections, submitted }) => (
           <Card key={so.id}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div className="min-w-0 flex-1">
@@ -46,6 +46,7 @@ export default async function PlansPage({ searchParams }: PageProps<"/plans">) {
                   {plan ? (
                     <span className="text-xs text-neutral-500">
                       Target {plan.targetPct}% · {sources.length ? sources.join(", ") : "no sources yet"}
+                      {sections > 0 && ` · ratings submitted ${submitted}/${sections} sections`}
                     </span>
                   ) : (
                     <Badge tone="muted">Not planned</Badge>

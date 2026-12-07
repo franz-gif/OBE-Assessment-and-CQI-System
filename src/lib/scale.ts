@@ -2,6 +2,19 @@
 export const SCALE_LABELS = ["Very Poor", "Poor", "Unsatisfactory", "Satisfactory", "Good", "Excellent"] as const;
 export const SCALE_MAX = 6;
 export const SATISFACTORY = 4;
+// The Step 0 reports contain ratings like 4.5, so one decimal place is allowed. Set to 0 for whole numbers only.
+export const RATING_DECIMALS = 1;
+
+/** A typed or imported rating: "" is "not rated" (null); otherwise 1-6 with at most RATING_DECIMALS decimals. */
+export function parseRating(raw: string): { value: number | null } | { error: string } {
+  const s = raw.trim().replace(",", ".");
+  if (s === "") return { value: null };
+  const v = Number(s);
+  const decimals = s.includes(".") ? s.split(".")[1].replace(/0+$/, "").length : 0;
+  if (!/^\d+(\.\d+)?$/.test(s) || v < 1 || v > SCALE_MAX || decimals > RATING_DECIMALS)
+    return { error: `"${raw.trim()}" is not a rating from 1 to ${SCALE_MAX}${RATING_DECIMALS ? ` (at most ${RATING_DECIMALS} decimal)` : ""}.` };
+  return { value: v };
+}
 
 /**
  * Reads a weight or level of importance: "0.25", "25%", or a fraction such as "1/3". Fractions stay exact,

@@ -42,7 +42,8 @@ export default async function SectionPage({ params }: PageProps<"/sections/[id]"
             title="Class list"
             description="Student number and name only (RA 10173). Import from Excel or CSV, or add students one at a time."
           >
-            <div className="mb-4">
+            <div className="mb-4 flex flex-wrap gap-2">
+              <Link href={`/sections/${s.id}/ratings`} className={buttonClass()}>Ratings{s.submittedAt ? " (submitted)" : ""}</Link>
               <Link href={`/sections/${s.id}/import`} className={buttonClass("secondary")}>Import class list</Link>
             </div>
             {roster.length > 0 && (

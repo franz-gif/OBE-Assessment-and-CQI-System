@@ -35,15 +35,27 @@ export async function planOverview(db: DB, programId: number, termId: number) {
     : [];
   const srcs = plans.length
     ? await db
-        .select({ planId: planSources.planId, code: courses.code })
+        .select({ id: planSources.id, planId: planSources.planId, courseId: planSources.courseId, code: courses.code })
         .from(planSources)
         .innerJoin(courses, eq(courses.id, planSources.courseId))
         .where(inArray(planSources.planId, plans.map((p) => p.id)))
         .orderBy(asc(planSources.sort))
     : [];
+  const termSections = srcs.length
+    ? await db.select({ id: sections.id, courseId: sections.courseId, submittedAt: sections.submittedAt }).from(sections).where(eq(sections.termId, termId))
+    : [];
+  const excluded = srcs.length
+    ? await db.select().from(planSourceSections).where(and(inArray(planSourceSections.sourceId, srcs.map((s) => s.id)), eq(planSourceSections.included, false)))
+    : [];
   return sos.map((so) => {
     const plan = plans.find((p) => p.soId === so.id);
-    return { so, plan, sources: plan ? srcs.filter((s) => s.planId === plan.id).map((s) => s.code) : [] };
+    const mine = plan ? srcs.filter((s) => s.planId === plan.id) : [];
+    // Submission status: the included sections of all sources (a section counted once).
+    const included = new Map<number, boolean>();
+    for (const s of mine)
+      for (const sec of termSections.filter((x) => x.courseId === s.courseId))
+        if (!excluded.some((e) => e.sourceId === s.id && e.sectionId === sec.id)) included.set(sec.id, !!sec.submittedAt);
+    return { so, plan, sources: mine.map((s) => s.code), sections: included.size, submitted: [...included.values()].filter(Boolean).length };
   });
 }
 
@@ -110,7 +122,7 @@ export async function getPlan(db: DB, programId: number, planId: number) {
   const piRows = ids.length ? await db.select().from(planSourcePis).where(inArray(planSourcePis.sourceId, ids)) : [];
   const levels = await db.select().from(curriculumMap).where(eq(curriculumMap.soId, so.id));
   const termSections = await db
-    .select({ id: sections.id, name: sections.name, courseId: sections.courseId })
+    .select({ id: sections.id, name: sections.name, courseId: sections.courseId, submitted: sections.submittedAt })
     .from(sections)
     .where(eq(sections.termId, plan.termId))
     .orderBy(asc(sections.name));
@@ -124,7 +136,7 @@ export async function getPlan(db: DB, programId: number, planId: number) {
       .filter((s) => s.courseId === course.id)
       .map((s) => {
         const row = secRows.find((r) => r.sourceId === source.id && r.sectionId === s.id);
-        return { ...s, included: row?.included ?? true, excludedReason: row?.excludedReason ?? "" };
+        return { ...s, submitted: !!s.submitted, included: row?.included ?? true, excludedReason: row?.excludedReason ?? "" };
       }),
     pis: piRows.filter((p) => p.sourceId === source.id).sort((a, b) => a.sort - b.sort),
   }));
