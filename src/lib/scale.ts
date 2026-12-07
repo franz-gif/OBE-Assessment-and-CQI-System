@@ -2,8 +2,8 @@
 export const SCALE_LABELS = ["Very Poor", "Poor", "Unsatisfactory", "Satisfactory", "Good", "Excellent"] as const;
 export const SCALE_MAX = 6;
 export const SATISFACTORY = 4;
-// The Step 0 reports contain ratings like 4.5, so one decimal place is allowed. Set to 0 for whole numbers only.
-export const RATING_DECIMALS = 1;
+// The reference reports contain ratings like 4.3 and 4.65, so up to two decimals are allowed. 0 = whole numbers only.
+export const RATING_DECIMALS: number = 2;
 
 /** A typed or imported rating: "" is "not rated" (null); otherwise 1-6 with at most RATING_DECIMALS decimals. */
 export function parseRating(raw: string): { value: number | null } | { error: string } {
@@ -12,7 +12,7 @@ export function parseRating(raw: string): { value: number | null } | { error: st
   const v = Number(s);
   const decimals = s.includes(".") ? s.split(".")[1].replace(/0+$/, "").length : 0;
   if (!/^\d+(\.\d+)?$/.test(s) || v < 1 || v > SCALE_MAX || decimals > RATING_DECIMALS)
-    return { error: `"${raw.trim()}" is not a rating from 1 to ${SCALE_MAX}${RATING_DECIMALS ? ` (at most ${RATING_DECIMALS} decimal)` : ""}.` };
+    return { error: `"${raw.trim()}" is not a rating from 1 to ${SCALE_MAX}${RATING_DECIMALS ? ` (at most ${RATING_DECIMALS} decimal${RATING_DECIMALS === 1 ? "" : "s"})` : ""}.` };
   return { value: v };
 }
 

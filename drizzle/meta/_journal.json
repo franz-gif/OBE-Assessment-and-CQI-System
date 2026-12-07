@@ -36,6 +36,13 @@
       "when": 1796648956218,
       "tag": "0004_ratings",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796650292114,
+      "tag": "0005_so_snapshots",
+      "breakpoints": true
     }
   ]
 }

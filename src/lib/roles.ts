@@ -25,6 +25,8 @@ const PERMISSIONS = {
   "plan.manage": ["so_chair", "program_chair", "dean", "admin"],
   // Student ratings: never admin (RA 10173, MASTER_PROMPT Section 9). Faculty are limited to their own sections from Step 4.
   "ratings.view": ["faculty", "so_chair", "program_chair", "dean"],
+  // SO results pool every section's ratings: the program's SO Chair and Program Chair, and the Dean (canSeeProgramResults).
+  "results.view": ["so_chair", "program_chair", "dean"],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof PERMISSIONS;
@@ -57,3 +59,7 @@ export function canSeeStudents(
   if (u.roles.includes("dean")) return true;
   return u.roles.some((r) => (r === "so_chair" || r === "program_chair") && u.programIds.includes(section.programId));
 }
+
+/** SO results and snapshots (all sections of a program pooled): canSeeStudents for the program as a whole. */
+export const canSeeProgramResults = (u: { id: string; roles: readonly Role[]; programIds: readonly number[] }, programId: number) =>
+  canSeeStudents(u, { programId, facultyId: null });

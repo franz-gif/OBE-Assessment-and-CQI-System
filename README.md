@@ -3,7 +3,7 @@
 Student Outcome (SO) assessment, course outcome (CO) assessment and Continuous Quality Improvement (CQI) for the programs of a college (BSIT, BSCS, BSEMC, ...).
 Institution, college, logo and document codes are settings; programs are added by the Admin, each with its own SOs, PIs and curriculum map.
 
-Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 4 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit).
+Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 5 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit. Step 5: computation engine, SO results, snapshots).
 
 ## Stack
 
@@ -40,8 +40,8 @@ PGlite allows one process at a time: stop `npm run dev` before running `db:migra
 | Role | Can do now | Later steps |
 |---|---|---|
 | Faculty (teacher) | View SOs, PIs, the map, sections and SO plans; class lists and ratings of their own sections (enter, download/upload sheet, submit) | CO scores, CQI drafts |
-| SO Committee Chair | SO assessment plans; class lists and ratings of their programs | Reports, CQI forms |
-| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists and ratings | Reviews reports and CQI |
+| SO Committee Chair | SO assessment plans; class lists, ratings and SO results of their programs | Reports, CQI forms |
+| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists, ratings and SO results | Reviews reports and CQI |
 | Dean | Everything a Program Chair can do, for every program; terms; audit log | Views and approves everything in the college |
 | Admin | Programs, terms, users, institution settings, audit log; SOs, PIs, map, sections and SO plans of every program. **No class lists or ratings** | Templates |
 
@@ -85,10 +85,19 @@ A new program can start by importing its curriculum map DOCX: the SO columns in 
 ## Ratings (Step 4)
 
 - A section is rated on the PIs of every SO plan source of its course in its term that does not exclude it (Sections → a section → Ratings).
-- Ratings are 1-6 with **at most one decimal** (the Step 0 reports contain values like 4.5; `RATING_DECIMALS` in `src/lib/scale.ts`). A blank cell means "not rated". One invalid value and nothing is saved; what was typed stays on screen.
+- Ratings are 1-6 with **at most two decimals** (the reference reports contain 4.3 and 4.65; `RATING_DECIMALS` in `src/lib/scale.ts`). A blank cell means "not rated". One invalid value and nothing is saved; what was typed stays on screen.
 - **Offline**: download the rating sheet (.xlsx with the class list, one column per PI and 1-6 data validation), fill it, upload it. Columns are matched to PIs automatically and can be changed; rows are matched by student number. Every problem is listed by row before anything is imported; blank cells leave ratings unchanged. The file is read and not kept.
 - **Submit** locks the section's ratings until it is reopened. SO plans show "ratings submitted k/n sections" and a Submitted mark per section.
 - Same visibility as class lists: the Admin gets 404. Audit entries hold counts only, never values.
+
+## Computation and SO results (Step 5)
+
+- `src/lib/attainment.ts`: pure functions for MASTER_PROMPT Section 7, in exact fractions (the references round half-up on the exact value, and print 1/3 as 0.33).
+  Per PI: n, P, % satisfactory, mean, mean %, below 4, at 4. Per source: N, n, n·X, course attainment (Σ W·P/n), course mean (Σ W·mean %). Per SO: Degree of Attainment, combined mean, verdict, sources below the expected mean, and the worked Solution lines.
+- Rules the references needed: students with no rating are left out of n; "at 4" counts 4 ≤ rating < 4.5 (the 2nd Sem SO 6 report counts a 4.3 there); n of a source = students with at least one rating.
+- **Acceptance tests** (`src/lib/attainment.test.ts`): all 10 reference reports, every printed number (summary rows, per-PI paragraphs, Table 1, weight tables, each Solution line, combined mean, comparison table, verdict), including the two required: SO 1 1st Sem = 100.00%, 5.22 (86.99%); SO 2 2nd Sem = 98.01%, 4.87 (81.23%), CBS 404A 96.37% / 78.09%. Fixtures in `src/lib/__fixtures__/so-reports/` come from `tools/step0/extract_so.py`: ratings only, students renamed Student 001… and shuffled within their section.
+- **SO results** (SO Chair, Program Chair, Dean; not the Admin or faculty): live Degree of Attainment per SO, with drill-down per source, section and PI, the Solution, excluded sections and students not rated.
+- **Snapshots** freeze the data (including names and ratings) and the numbers. When ratings, class lists or the plan change later, the snapshot is marked "out of date" and keeps its numbers. Resubmitting unchanged ratings does not mark it out of date.
 
 ## Known limits
 

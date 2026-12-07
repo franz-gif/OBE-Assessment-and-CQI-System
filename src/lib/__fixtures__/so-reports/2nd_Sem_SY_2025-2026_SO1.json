@@ -1,0 +1,1469 @@
+{
+ "term": "2nd Sem SY 2025-2026",
+ "so": 1,
+ "threshold": 4,
+ "max": 6,
+ "sources": [
+  {
+   "label": "System Integration and Architecture 2 (CIT 403)",
+   "X": "0.5",
+   "weights": [
+    "0.50",
+    "0.50"
+   ]
+  },
+  {
+   "label": "Application Development and Emerging Technologies (CITE 006)",
+   "X": "0.5",
+   "weights": [
+    "0.50",
+    "0.50"
+   ]
+  }
+ ],
+ "courses": [
+  {
+   "source": "CIT 403 \u2013 System Integration and Architecture 2 (S1, S2, S3)",
+   "pis": [
+    "Analyze a complex computing problem",
+    "Apply principles of computing and other relevant disciplines to identify solutions"
+   ],
+   "students": [
+    {
+     "id": "Student 001",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 002",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 003",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 004",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 005",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 006",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 007",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 008",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 009",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 010",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 011",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 012",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 013",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 014",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 015",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 016",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 017",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 018",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 019",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 020",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 021",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 022",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 023",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 024",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 025",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 026",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 027",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 028",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 029",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 030",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 031",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 032",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 033",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 034",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 035",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 036",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 037",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 038",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 039",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 040",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 041",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 042",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 043",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "3",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 044",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "3",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 045",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 046",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 047",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 048",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 049",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 050",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 051",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 052",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 053",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 054",
+     "group": "CIT 403 \u2013 S2 (40 students)",
+     "ratings": [
+      "3",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 055",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 056",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 057",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 058",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 059",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 060",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 061",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 062",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 063",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 064",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 065",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 066",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 067",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 068",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 069",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 070",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 071",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 072",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 073",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 074",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 075",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 076",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 077",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 078",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 079",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 080",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 081",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 082",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 083",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 084",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    }
+   ]
+  },
+  {
+   "source": "CITE 006 \u2013 Application Development and Emerging Technologies (Section 1, Section 2)",
+   "pis": [
+    "Analyze a complex computing problem",
+    "Apply principles of computing and other relevant disciplines to identify solutions"
+   ],
+   "students": [
+    {
+     "id": "Student 001",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 002",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 003",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 004",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 005",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 006",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 007",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 008",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 009",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 010",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 011",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 012",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 013",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 014",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 015",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 016",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 017",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 018",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 019",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 020",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 021",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 022",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 023",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "4",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 024",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 025",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 026",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 027",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 028",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 029",
+     "group": "CITE 006 \u2013 Section 1 (29 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 030",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 031",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 032",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 033",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 034",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 035",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 036",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 037",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 038",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 039",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 040",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 041",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 042",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 043",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 044",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 045",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 046",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 047",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 048",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "6",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 049",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 050",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "4",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 051",
+     "group": "CITE 006 \u2013 Section 2 (22 students)",
+     "ratings": [
+      "6",
+      "6"
+     ]
+    }
+   ]
+  }
+ ],
+ "expected": {
+  "degree_of_attainment": "98.89%",
+  "combined_mean": "5.13",
+  "combined_mean_pct": "85.49%"
+ },
+ "reported": {
+  "blocks": [
+   {
+    "level": "Demonstrative (D)",
+    "time": "2nd Semester, SY 2025-2026",
+    "groups": [
+     "CIT 403 \u2013 S1 (14 students)",
+     "CIT 403 \u2013 S2 (40 students)",
+     "CIT 403 \u2013 S3 (30 students)"
+    ],
+    "summary": [
+     [
+      "84",
+      "84"
+     ],
+     [
+      "81",
+      "84"
+     ],
+     [
+      "96.43%",
+      "100.00%"
+     ],
+     [
+      "5.13",
+      "5.12"
+     ],
+     [
+      "85.52%",
+      "85.32%"
+     ]
+    ],
+    "paras": {
+     "1": {
+      "pct": "96.43%",
+      "P": 81,
+      "n": 84,
+      "mean": "5.13",
+      "mean_pct": "85.52%",
+      "unsat": 3,
+      "at4": 0,
+      "at4_pct": null
+     },
+     "2": {
+      "pct": "100.00%",
+      "P": 84,
+      "n": 84,
+      "mean": "5.12",
+      "mean_pct": "85.32%",
+      "unsat": 0,
+      "at4": 3,
+      "at4_pct": "3.57%"
+     }
+    }
+   },
+   {
+    "level": "Demonstrative (D)",
+    "time": "2nd Semester, SY 2025-2026",
+    "groups": [
+     "CITE 006 \u2013 Section 1 (29 students)",
+     "CITE 006 \u2013 Section 2 (22 students)"
+    ],
+    "summary": [
+     [
+      "51",
+      "51"
+     ],
+     [
+      "51",
+      "51"
+     ],
+     [
+      "100.00%",
+      "100.00%"
+     ],
+     [
+      "5.24",
+      "5.04"
+     ],
+     [
+      "87.25%",
+      "83.99%"
+     ]
+    ],
+    "paras": {
+     "1": {
+      "pct": "100.00%",
+      "P": 51,
+      "n": 51,
+      "mean": "5.24",
+      "mean_pct": "87.25%",
+      "unsat": 0,
+      "at4": 2,
+      "at4_pct": "3.92%"
+     },
+     "2": {
+      "pct": "100.00%",
+      "P": 51,
+      "n": 51,
+      "mean": "5.04",
+      "mean_pct": "83.99%",
+      "unsat": 0,
+      "at4": 8,
+      "at4_pct": "15.69%"
+     }
+    }
+   }
+  ],
+  "table1": [
+   {
+    "label": "System Integration and Architecture 2 (CIT 403)",
+    "N": 84,
+    "X": "0.5",
+    "n": 84,
+    "nX": "42.00",
+    "block": 0,
+    "students": [
+     "Student 014",
+     "Student 009",
+     "Student 001",
+     "Student 013",
+     "Student 005",
+     "Student 008",
+     "Student 010",
+     "Student 007",
+     "Student 004",
+     "Student 012",
+     "Student 011",
+     "Student 003",
+     "Student 002",
+     "Student 006",
+     "Student 028",
+     "Student 031",
+     "Student 043",
+     "Student 018",
+     "Student 016",
+     "Student 030",
+     "Student 046",
+     "Student 032",
+     "Student 024",
+     "Student 026",
+     "Student 033",
+     "Student 034",
+     "Student 015",
+     "Student 019",
+     "Student 052",
+     "Student 053",
+     "Student 040",
+     "Student 029",
+     "Student 044",
+     "Student 049",
+     "Student 051",
+     "Student 038",
+     "Student 037",
+     "Student 045",
+     "Student 035",
+     "Student 042",
+     "Student 023",
+     "Student 050",
+     "Student 039",
+     "Student 036",
+     "Student 054",
+     "Student 022",
+     "Student 048",
+     "Student 020",
+     "Student 041",
+     "Student 025",
+     "Student 027",
+     "Student 017",
+     "Student 047",
+     "Student 021",
+     "Student 078",
+     "Student 076",
+     "Student 055",
+     "Student 057",
+     "Student 073",
+     "Student 083",
+     "Student 081",
+     "Student 069",
+     "Student 075",
+     "Student 068",
+     "Student 080",
+     "Student 066",
+     "Student 079",
+     "Student 064",
+     "Student 067",
+     "Student 084",
+     "Student 063",
+     "Student 056",
+     "Student 061",
+     "Student 058",
+     "Student 060",
+     "Student 077",
+     "Student 074",
+     "Student 072",
+     "Student 059",
+     "Student 082",
+     "Student 065",
+     "Student 071",
+     "Student 062",
+     "Student 070"
+    ]
+   },
+   {
+    "label": "Application Development and Emerging Technologies (CITE 006)",
+    "N": 51,
+    "X": "0.5",
+    "n": 51,
+    "nX": "25.50",
+    "block": 1,
+    "students": [
+     "Student 027",
+     "Student 013",
+     "Student 022",
+     "Student 029",
+     "Student 026",
+     "Student 021",
+     "Student 004",
+     "Student 003",
+     "Student 024",
+     "Student 005",
+     "Student 025",
+     "Student 015",
+     "Student 006",
+     "Student 012",
+     "Student 009",
+     "Student 019",
+     "Student 017",
+     "Student 002",
+     "Student 023",
+     "Student 014",
+     "Student 011",
+     "Student 028",
+     "Student 008",
+     "Student 001",
+     "Student 018",
+     "Student 020",
+     "Student 007",
+     "Student 010",
+     "Student 016",
+     "Student 050",
+     "Student 042",
+     "Student 031",
+     "Student 043",
+     "Student 051",
+     "Student 039",
+     "Student 040",
+     "Student 046",
+     "Student 038",
+     "Student 044",
+     "Student 034",
+     "Student 041",
+     "Student 048",
+     "Student 030",
+     "Student 049",
+     "Student 037",
+     "Student 036",
+     "Student 033",
+     "Student 047",
+     "Student 032",
+     "Student 035",
+     "Student 045"
+    ]
+   }
+  ],
+  "sum_nx": "67.50",
+  "pi_tables": [
+   [
+    {
+     "W": "0.50",
+     "n": 84,
+     "P": 81
+    },
+    {
+     "W": "0.50",
+     "n": 84,
+     "P": 84
+    }
+   ],
+   [
+    {
+     "W": "0.50",
+     "n": 51,
+     "P": 51
+    },
+    {
+     "W": "0.50",
+     "n": 51,
+     "P": 51
+    }
+   ]
+  ],
+  "solution": [
+   "Degree of Attainment = [ \u03a3 X\u1d62 ( \u03a3 W\u1d62\u2c7c \u00b7 P\u1d62\u2c7c ) ] \u00f7 [ \u03a3 X\u1d62 \u00b7 n\u1d62 ] \u00d7 100",
+   "Degree of Attainment = [ 0.5{ 0.50(81) + 0.50(84) } + 0.5{ 0.50(51) + 0.50(51) } ] \u00f7 [ 0.5(84) + 0.5(51) ] \u00d7 100",
+   "= ( 41.25 + 25.50 ) \u00f7 67.50 \u00d7 100",
+   "= 66.75 \u00f7 67.50 \u00d7 100 = 98.89%"
+  ],
+  "combined_mean": [
+   "5.13",
+   "85.49%"
+  ],
+  "comparison": [
+   [
+    "Comparison Item",
+    "System Integration and Architecture 2 (CIT 403)",
+    "Application Development and Emerging Technologies (CITE 006)"
+   ],
+   [
+    "",
+    "% Satisfactory",
+    "Mean (%)",
+    "% Satisfactory",
+    "Mean (%)"
+   ],
+   [
+    "PI 1",
+    "96.43%",
+    "5.13 (85.52%)",
+    "100.00%",
+    "5.24 (87.25%)"
+   ],
+   [
+    "PI 2",
+    "100.00%",
+    "5.12 (85.32%)",
+    "100.00%",
+    "5.04 (83.99%)"
+   ],
+   [
+    "Course attainment",
+    "98.21%",
+    "85.42%",
+    "100.00%",
+    "85.62%"
+   ]
+  ],
+  "target": 80,
+  "verdict": "ATTAINED"
+ }
+}

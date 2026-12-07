@@ -44,7 +44,7 @@ export default async function RatingsPage({ params }: PageProps<"/sections/[id]/
         <div className="space-y-6">
           <Card
             title="Indicators"
-            description={`Scale 1–${SCALE_MAX}: ${SCALE_LABELS.map((l, i) => `${i + 1} ${l}`).join(", ")}. One decimal allowed. Leave a cell blank if the student was not rated.`}
+            description={`Scale 1–${SCALE_MAX}: ${SCALE_LABELS.map((l, i) => `${i + 1} ${l}`).join(", ")}. Decimals such as 4.5 or 4.65 are allowed. Leave a cell blank if the student was not rated.`}
           >
             <ul className="space-y-1 text-sm">
               {pis.map((p) => (

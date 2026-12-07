@@ -232,7 +232,7 @@ export const planSourcePis = pgTable(
 
 // ---- Step 4: ratings ----
 
-// One rating per student per PI per section, 1-6 with at most one decimal. A missing row = not rated (excluded from n).
+// One rating per student per PI per section, 1-6 with at most two decimals (RATING_DECIMALS). A missing row = not rated (excluded from n).
 // Removing a student from the section (the enrollment) removes their ratings in that section.
 export const ratings = pgTable(
   "ratings",
@@ -249,3 +249,17 @@ export const ratings = pgTable(
     foreignKey({ columns: [t.sectionId, t.studentId], foreignColumns: [enrollments.sectionId, enrollments.studentId] }).onDelete("cascade"),
   ],
 );
+
+// ---- Step 5: result snapshots ----
+
+// A frozen copy of everything one SO result is computed from (sources, X, W, PIs and each student's number, name
+// and ratings), so a report can be reproduced exactly later. Later changes never alter it; when the live data
+// no longer hashes the same, the snapshot is shown as "out of date". data: SoData in src/server/results.ts.
+export const soSnapshots = pgTable("so_snapshots", {
+  id: serial("id").primaryKey(),
+  planId: integer("plan_id").notNull().references(() => soPlans.id, { onDelete: "restrict" }),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  createdBy: uuid("created_by").references(() => users.id, { onDelete: "set null" }),
+  hash: text("hash").notNull(),
+  data: jsonb("data").notNull(),
+});

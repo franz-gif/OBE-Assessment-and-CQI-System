@@ -161,7 +161,7 @@ export async function buildRatingSheet(
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet("Ratings");
   ws.addRow([title]).font = { bold: true };
-  ws.addRow([`Ratings ${1}-${SCALE_MAX}${RATING_DECIMALS ? `, at most ${RATING_DECIMALS} decimal` : ""}. Leave a cell blank if the student was not rated. Do not change the Student No. column.`]);
+  ws.addRow([`Ratings ${1}-${SCALE_MAX}${RATING_DECIMALS ? `, at most ${RATING_DECIMALS} decimal${RATING_DECIMALS === 1 ? "" : "s"}` : ""}. Leave a cell blank if the student was not rated. Do not change the Student No. column.`]);
   ws.addRow([]);
   const head = ws.addRow(["No.", "Student No.", "Name", ...pis.map(headerText)]);
   head.font = { bold: true };

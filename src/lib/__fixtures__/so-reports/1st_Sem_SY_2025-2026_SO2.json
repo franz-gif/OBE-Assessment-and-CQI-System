@@ -1,0 +1,2153 @@
+{
+ "term": "1st Sem SY 2025-2026",
+ "so": 2,
+ "threshold": 4,
+ "max": 6,
+ "sources": [
+  {
+   "label": "Application Development and Emerging Technologies (CITE 006)",
+   "X": "0.5",
+   "weights": [
+    "0.25",
+    "0.25",
+    "0.25",
+    "0.25"
+   ]
+  },
+  {
+   "label": "System Integration and Architecture 2 (CIT 403)",
+   "X": "0.5",
+   "weights": [
+    "0.25",
+    "0.25",
+    "0.25",
+    "0.25"
+   ]
+  }
+ ],
+ "courses": [
+  {
+   "source": "CITE 006 \u2013 Application Development and Emerging Technologies",
+   "pis": [
+    "2.1.a Perform problem definition, data gathering, and systems analysis",
+    "2.1.b Design system models and its components",
+    "2.2 Develop and implement a computing-based solution",
+    "2.3 Evaluate a computing-based solution"
+   ],
+   "students": [
+    {
+     "id": "Student 001",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 002",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 003",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 004",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 005",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 006",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 007",
+     "group": null,
+     "ratings": [
+      "6",
+      "4",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 008",
+     "group": null,
+     "ratings": [
+      "4",
+      "5",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 009",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 010",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 011",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 012",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 013",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 014",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 015",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 016",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 017",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 018",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 019",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 020",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 021",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 022",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 023",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 024",
+     "group": null,
+     "ratings": [
+      "4",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 025",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 026",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 027",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 028",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 029",
+     "group": null,
+     "ratings": [
+      "4",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 030",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 031",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 032",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 033",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 034",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 035",
+     "group": null,
+     "ratings": [
+      "6",
+      "4",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 036",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 037",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 038",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 039",
+     "group": null,
+     "ratings": [
+      "6",
+      "4",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 040",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 041",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 042",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 043",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 044",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 045",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "4",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 046",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 047",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 048",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 049",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 050",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 051",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 052",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 053",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 054",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 055",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 056",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 057",
+     "group": null,
+     "ratings": [
+      "4",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 058",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 059",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 060",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 061",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 062",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 063",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 064",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 065",
+     "group": null,
+     "ratings": [
+      "6",
+      "4",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 066",
+     "group": null,
+     "ratings": [
+      "4",
+      "6",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 067",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 068",
+     "group": null,
+     "ratings": [
+      "4",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 069",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 070",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 071",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 072",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 073",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 074",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 075",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 076",
+     "group": null,
+     "ratings": [
+      "4",
+      "5",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 077",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 078",
+     "group": null,
+     "ratings": [
+      "4",
+      "6",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 079",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 080",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    }
+   ]
+  },
+  {
+   "source": "CIT 403 \u2013 System Integration and Architecture 2",
+   "pis": [
+    "2.1.a Perform problem definition, data gathering, and systems analysis",
+    "2.1.b Design system models and its components",
+    "2.2 Develop and implement a computing-based solution",
+    "2.3 Evaluate a computing-based solution"
+   ],
+   "students": [
+    {
+     "id": "Student 001",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 002",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 003",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 004",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 005",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 006",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 007",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 008",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 009",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 010",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 011",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 012",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 013",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 014",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 015",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 016",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 017",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 018",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 019",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 020",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 021",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 022",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 023",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 024",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 025",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 026",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 027",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 028",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 029",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 030",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 031",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 032",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 033",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 034",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 035",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 036",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 037",
+     "group": null,
+     "ratings": [
+      "6",
+      "4",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 038",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 039",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 040",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 041",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 042",
+     "group": null,
+     "ratings": [
+      "6",
+      "4",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 043",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 044",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 045",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 046",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 047",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 048",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 049",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 050",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 051",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 052",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 053",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 054",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 055",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 056",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 057",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 058",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 059",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 060",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 061",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 062",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 063",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 064",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 065",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 066",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 067",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 068",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 069",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 070",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 071",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 072",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 073",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 074",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 075",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 076",
+     "group": null,
+     "ratings": [
+      "5",
+      "4",
+      "4",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 077",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 078",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 079",
+     "group": null,
+     "ratings": [
+      "6",
+      "5",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 080",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 081",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 082",
+     "group": null,
+     "ratings": [
+      "6",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 083",
+     "group": null,
+     "ratings": [
+      "5",
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 084",
+     "group": null,
+     "ratings": [
+      "5",
+      "5",
+      "4",
+      "5"
+     ]
+    }
+   ]
+  }
+ ],
+ "expected": {
+  "degree_of_attainment": "100.00%",
+  "combined_mean": "5.19",
+  "combined_mean_pct": "86.43%"
+ },
+ "reported": {
+  "blocks": [
+   {
+    "level": null,
+    "time": "SY 2025-2026",
+    "groups": [],
+    "summary": [
+     [
+      "80",
+      "80",
+      "80",
+      "80"
+     ],
+     [
+      "80",
+      "80",
+      "80",
+      "80"
+     ],
+     [
+      "100.00%",
+      "100.00%",
+      "100.00%",
+      "100.00%"
+     ],
+     [
+      "5.13",
+      "5.09",
+      "4.93",
+      "5.11"
+     ],
+     [
+      "85.42%",
+      "84.79%",
+      "82.08%",
+      "85.21%"
+     ]
+    ],
+    "paras": {
+     "1": {
+      "pct": "100.00%",
+      "P": 80,
+      "n": 80,
+      "mean": "5.13",
+      "mean_pct": "85.42%",
+      "unsat": 0,
+      "at4": 8,
+      "at4_pct": "10.00%"
+     },
+     "2": {
+      "pct": "100.00%",
+      "P": 80,
+      "n": 80,
+      "mean": "5.09",
+      "mean_pct": "84.79%",
+      "unsat": 0,
+      "at4": 12,
+      "at4_pct": "15.00%"
+     },
+     "3": {
+      "pct": "100.00%",
+      "P": 80,
+      "n": 80,
+      "mean": "4.93",
+      "mean_pct": "82.08%",
+      "unsat": 0,
+      "at4": 17,
+      "at4_pct": "21.25%"
+     },
+     "4": {
+      "pct": "100.00%",
+      "P": 80,
+      "n": 80,
+      "mean": "5.11",
+      "mean_pct": "85.21%",
+      "unsat": 0,
+      "at4": 8,
+      "at4_pct": "10.00%"
+     }
+    }
+   },
+   {
+    "level": null,
+    "time": "SY 2025-2026",
+    "groups": [],
+    "summary": [
+     [
+      "84",
+      "84",
+      "84",
+      "84"
+     ],
+     [
+      "84",
+      "84",
+      "84",
+      "84"
+     ],
+     [
+      "100.00%",
+      "100.00%",
+      "100.00%",
+      "100.00%"
+     ],
+     [
+      "5.37",
+      "5.27",
+      "5.23",
+      "5.35"
+     ],
+     [
+      "89.48%",
+      "87.90%",
+      "87.10%",
+      "89.09%"
+     ]
+    ],
+    "paras": {
+     "1": {
+      "pct": "100.00%",
+      "P": 84,
+      "n": 84,
+      "mean": "5.37",
+      "mean_pct": "89.48%",
+      "unsat": 0,
+      "at4": 0,
+      "at4_pct": null
+     },
+     "2": {
+      "pct": "100.00%",
+      "P": 84,
+      "n": 84,
+      "mean": "5.27",
+      "mean_pct": "87.90%",
+      "unsat": 0,
+      "at4": 6,
+      "at4_pct": "7.14%"
+     },
+     "3": {
+      "pct": "100.00%",
+      "P": 84,
+      "n": 84,
+      "mean": "5.23",
+      "mean_pct": "87.10%",
+      "unsat": 0,
+      "at4": 6,
+      "at4_pct": "7.14%"
+     },
+     "4": {
+      "pct": "100.00%",
+      "P": 84,
+      "n": 84,
+      "mean": "5.35",
+      "mean_pct": "89.09%",
+      "unsat": 0,
+      "at4": 0,
+      "at4_pct": null
+     }
+    }
+   }
+  ],
+  "table1": [
+   {
+    "label": "Application Development and Emerging Technologies (CITE 006)",
+    "N": 80,
+    "X": "0.5",
+    "n": 80,
+    "nX": "40.00",
+    "block": 0,
+    "students": [
+     "Student 042",
+     "Student 040",
+     "Student 048",
+     "Student 011",
+     "Student 077",
+     "Student 059",
+     "Student 016",
+     "Student 035",
+     "Student 069",
+     "Student 033",
+     "Student 009",
+     "Student 032",
+     "Student 039",
+     "Student 025",
+     "Student 012",
+     "Student 030",
+     "Student 076",
+     "Student 056",
+     "Student 079",
+     "Student 066",
+     "Student 020",
+     "Student 013",
+     "Student 024",
+     "Student 029",
+     "Student 037",
+     "Student 004",
+     "Student 010",
+     "Student 027",
+     "Student 028",
+     "Student 071",
+     "Student 063",
+     "Student 049",
+     "Student 034",
+     "Student 001",
+     "Student 026",
+     "Student 002",
+     "Student 065",
+     "Student 038",
+     "Student 080",
+     "Student 018",
+     "Student 003",
+     "Student 007",
+     "Student 023",
+     "Student 073",
+     "Student 015",
+     "Student 008",
+     "Student 072",
+     "Student 045",
+     "Student 078",
+     "Student 017",
+     "Student 075",
+     "Student 057",
+     "Student 068",
+     "Student 043",
+     "Student 022",
+     "Student 052",
+     "Student 021",
+     "Student 051",
+     "Student 005",
+     "Student 054",
+     "Student 047",
+     "Student 014",
+     "Student 031",
+     "Student 060",
+     "Student 061",
+     "Student 062",
+     "Student 064",
+     "Student 050",
+     "Student 044",
+     "Student 019",
+     "Student 053",
+     "Student 070",
+     "Student 041",
+     "Student 058",
+     "Student 055",
+     "Student 006",
+     "Student 074",
+     "Student 067",
+     "Student 036",
+     "Student 046"
+    ]
+   },
+   {
+    "label": "System Integration and Architecture 2 (CIT 403)",
+    "N": 84,
+    "X": "0.5",
+    "n": 84,
+    "nX": "42.00",
+    "block": 1,
+    "students": [
+     "Student 076",
+     "Student 049",
+     "Student 008",
+     "Student 033",
+     "Student 051",
+     "Student 036",
+     "Student 003",
+     "Student 037",
+     "Student 060",
+     "Student 043",
+     "Student 027",
+     "Student 059",
+     "Student 042",
+     "Student 084",
+     "Student 068",
+     "Student 007",
+     "Student 046",
+     "Student 012",
+     "Student 005",
+     "Student 081",
+     "Student 014",
+     "Student 074",
+     "Student 023",
+     "Student 026",
+     "Student 022",
+     "Student 017",
+     "Student 061",
+     "Student 050",
+     "Student 072",
+     "Student 019",
+     "Student 034",
+     "Student 052",
+     "Student 069",
+     "Student 039",
+     "Student 013",
+     "Student 073",
+     "Student 041",
+     "Student 082",
+     "Student 025",
+     "Student 032",
+     "Student 030",
+     "Student 021",
+     "Student 062",
+     "Student 040",
+     "Student 083",
+     "Student 011",
+     "Student 038",
+     "Student 054",
+     "Student 029",
+     "Student 056",
+     "Student 047",
+     "Student 048",
+     "Student 016",
+     "Student 070",
+     "Student 035",
+     "Student 015",
+     "Student 044",
+     "Student 063",
+     "Student 031",
+     "Student 080",
+     "Student 004",
+     "Student 009",
+     "Student 002",
+     "Student 001",
+     "Student 067",
+     "Student 075",
+     "Student 066",
+     "Student 078",
+     "Student 055",
+     "Student 018",
+     "Student 079",
+     "Student 053",
+     "Student 064",
+     "Student 077",
+     "Student 020",
+     "Student 045",
+     "Student 057",
+     "Student 071",
+     "Student 028",
+     "Student 006",
+     "Student 024",
+     "Student 058",
+     "Student 010",
+     "Student 065"
+    ]
+   }
+  ],
+  "sum_nx": "82.00",
+  "pi_tables": [
+   [
+    {
+     "W": "0.25",
+     "n": 80,
+     "P": 80
+    },
+    {
+     "W": "0.25",
+     "n": 80,
+     "P": 80
+    },
+    {
+     "W": "0.25",
+     "n": 80,
+     "P": 80
+    },
+    {
+     "W": "0.25",
+     "n": 80,
+     "P": 80
+    }
+   ],
+   [
+    {
+     "W": "0.25",
+     "n": 84,
+     "P": 84
+    },
+    {
+     "W": "0.25",
+     "n": 84,
+     "P": 84
+    },
+    {
+     "W": "0.25",
+     "n": 84,
+     "P": 84
+    },
+    {
+     "W": "0.25",
+     "n": 84,
+     "P": 84
+    }
+   ]
+  ],
+  "solution": [
+   "Degree of Attainment = [ \u03a3 X\u1d62 ( \u03a3 W\u1d62\u2c7c \u00b7 P\u1d62\u2c7c ) ] \u00f7 [ \u03a3 X\u1d62 \u00b7 n\u1d62 ] \u00d7 100",
+   "Degree of Attainment = [ 0.5{ 0.25(80) + 0.25(80) + 0.25(80) + 0.25(80) } + 0.5{ 0.25(84) + 0.25(84) + 0.25(84) + 0.25(84) } ] \u00f7 [ 0.5(80) + 0.5(84) ] \u00d7 100",
+   "= ( 40.00 + 42.00 ) \u00f7 82.00 \u00d7 100",
+   "= 82.00 \u00f7 82.00 \u00d7 100 = 100.00%"
+  ],
+  "combined_mean": [
+   "5.19",
+   "86.43%"
+  ],
+  "comparison": [
+   [
+    "Comparison Item",
+    "Application Development and Emerging Technologies (CITE 006)",
+    "System Integration and Architecture 2 (CIT 403)"
+   ],
+   [
+    "",
+    "% Satisfactory",
+    "Mean (%)",
+    "% Satisfactory",
+    "Mean (%)"
+   ],
+   [
+    "PI 1",
+    "100.00%",
+    "5.13 (85.42%)",
+    "100.00%",
+    "5.37 (89.48%)"
+   ],
+   [
+    "PI 2",
+    "100.00%",
+    "5.09 (84.79%)",
+    "100.00%",
+    "5.27 (87.90%)"
+   ],
+   [
+    "PI 3",
+    "100.00%",
+    "4.93 (82.08%)",
+    "100.00%",
+    "5.23 (87.10%)"
+   ],
+   [
+    "PI 4",
+    "100.00%",
+    "5.11 (85.21%)",
+    "100.00%",
+    "5.35 (89.09%)"
+   ],
+   [
+    "Course attainment",
+    "100.00%",
+    "84.38%",
+    "100.00%",
+    "88.39%"
+   ]
+  ],
+  "target": 80,
+  "verdict": "ATTAINED"
+ }
+}

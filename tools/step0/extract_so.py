@@ -6,7 +6,7 @@ Writes (no student names anywhere):
 Prints a check report. Names are used in memory only, to count roster overlaps between reports.
 Usage: python tools/step0/extract_so.py reference_forms/so_reports
 """
-import json, re, sys
+import json, random, re, sys
 from decimal import Decimal, ROUND_HALF_UP
 from fractions import Fraction as F
 from itertools import combinations
@@ -208,8 +208,10 @@ def check(rep, log):
 
     num_sum, den_sum, cm_num = F(0), F(0), F(0)
     course_rows = []
+    rep["source_students"] = []
     for src, pt in zip(rep["sources"], rep["pi_tables"]):
         b, studs = students_for(src["label"])
+        rep["source_students"].append((rep["blocks"].index(b), studs))
         X = F(src["X"])
         W = weights([r["W"] for r in pt["rows"]])
         st = stats(studs, len(b["pis"]))
@@ -251,6 +253,32 @@ def check(rep, log):
     return bad
 
 
+def anonymized(rep, seed):
+    """Course blocks with Student 001... ids, students shuffled within their section group (so the order says
+    nothing about the alphabetical class list), and each source's student ids."""
+    rng = random.Random(seed)
+    out, new_id = [], {}
+    for b in rep["blocks"]:
+        groups = {}
+        for s in b["students"]:
+            groups.setdefault(s["group"], []).append(s)
+        studs = []
+        for g in groups.values():
+            g = g[:]
+            rng.shuffle(g)
+            studs += g
+        rows = []
+        for i, s in enumerate(studs):
+            new_id[id(s)] = f"Student {i + 1:03d}"
+            rows.append({"id": new_id[id(s)], "group": s["group"], "ratings": s["raw"]})
+        out.append({"source": b["source"], "pis": b["pis"], "students": rows})
+    for k, (bi, studs) in enumerate(rep["source_students"]):
+        out_src = rep["sources"][k]
+        out_src_ids = [new_id[id(s)] for s in studs]
+        out_src["block"], out_src["students"] = bi, out_src_ids
+    return out
+
+
 def main(root):
     root = Path(root)
     OUT.mkdir(exist_ok=True); (OUT / "fixtures").mkdir(exist_ok=True)
@@ -281,11 +309,17 @@ def main(root):
         fx = {"term": term, "so": rep["so_number"], "threshold": THRESH, "max": MAX,
               "sources": [{"label": s["label"], "X": s["X"], "weights": [r["W"] for r in pt["rows"]]}
                           for s, pt in zip(rep["sources"], rep["pi_tables"])],
-              "courses": [{"source": b["source"], "pis": b["pis"],
-                           "students": [{"id": f"Student {i + 1:03d}", "group": s["group"], "ratings": s["raw"]}
-                                        for i, s in enumerate(b["students"])]} for b in rep["blocks"]],
+              "courses": anonymized(rep, f"{term} SO{rep['so_number']}"),
               "expected": {"degree_of_attainment": fmt(c["doa"], True), "combined_mean": fmt(c["combined_mean_pct"] * 6 / 100),
-                           "combined_mean_pct": fmt(c["combined_mean_pct"], True)}}
+                           "combined_mean_pct": fmt(c["combined_mean_pct"], True)},
+              # Every number as printed in the report, for the app's acceptance tests.
+              "reported": {
+                  "blocks": [{"level": b["level"], "time": b["time"], "groups": b["groups"],
+                              "summary": [v for v in b["reported"].values()], "paras": b["reported_paras"]} for b in rep["blocks"]],
+                  "table1": rep["sources"], "sum_nx": rep.get("sum_nx"),
+                  "pi_tables": [[{"W": r["W"], "n": r["n"], "P": r["P"]} for r in pt["rows"]] for pt in rep["pi_tables"]],
+                  "solution": rep["solution"], "combined_mean": rep.get("combined_mean"),
+                  "comparison": rep["comparison"], "target": rep.get("target"), "verdict": rep.get("verdict")}}
         (OUT / "fixtures" / f"{term.replace(' ', '_')}_SO{rep['so_number']}.json").write_text(json.dumps(fx, indent=1), encoding="utf-8")
     (OUT / "so_summary.json").write_text(json.dumps(summary, indent=1, ensure_ascii=False), encoding="utf-8")
 

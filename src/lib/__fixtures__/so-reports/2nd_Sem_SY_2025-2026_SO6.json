@@ -1,0 +1,1280 @@
+{
+ "term": "2nd Sem SY 2025-2026",
+ "so": 6,
+ "threshold": 4,
+ "max": 6,
+ "sources": [
+  {
+   "label": "Cyber Threat Analysis and Modelling (CBS 404A)",
+   "X": "0.5",
+   "weights": [
+    "0.50",
+    "0.50"
+   ]
+  },
+  {
+   "label": "System Integration and Architecture 2 (CIT 403)",
+   "X": "0.5",
+   "weights": [
+    "0.33",
+    "0.33",
+    "0.33"
+   ]
+  }
+ ],
+ "courses": [
+  {
+   "source": "CBS 404A \u2013 Cyber Threat Analysis and Modelling",
+   "pis": [
+    "6.1 Identify systematic approaches to determine user needs and requirements",
+    "6.2 Select, develop, apply, integrate, and administer secure computing technologies"
+   ],
+   "students": [
+    {
+     "id": "Student 001",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 002",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 003",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 004",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 005",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 006",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 007",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 008",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "3.65",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 009",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 010",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 011",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "3.65",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 012",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "5.65",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 013",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "5.65",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 014",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 015",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "3.65",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 016",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 017",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "5.65",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 018",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 019",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 020",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 021",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "3.65",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 022",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "5.65",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 023",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4.65",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 024",
+     "group": "CBS 404A \u2013 Section 1 (24 students)",
+     "ratings": [
+      "4",
+      "4"
+     ]
+    },
+    {
+     "id": "Student 025",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 026",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 027",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 028",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 029",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 030",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.3",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 031",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 032",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 033",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.3",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 034",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 035",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 036",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 037",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5.3",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 038",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 039",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 040",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5.3",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 041",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5.3",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 042",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 043",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5.3",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 044",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5.3",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 045",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 046",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 047",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 048",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5.3",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 049",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.3",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 050",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 051",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 052",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5.3",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 053",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 054",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 055",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5.3",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 056",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 057",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 058",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 059",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 060",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 061",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "5.3",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 062",
+     "group": "CBS 404A \u2013 Section 2 (38 students)",
+     "ratings": [
+      "4.7",
+      "5"
+     ]
+    }
+   ]
+  },
+  {
+   "source": "CIT 403 \u2013 System Integration and Architecture 2",
+   "pis": [
+    "Communicate effectively with the user in order to obtain requirements",
+    "Analyze the user\u2019s requirements to ensure completeness and appropriateness",
+    "Convert user requirements into technical specifications"
+   ],
+   "students": [
+    {
+     "id": "Student 001",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 002",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 003",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "6",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 004",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 005",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 006",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 007",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 008",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 009",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 010",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "6",
+      "4",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 011",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 012",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 013",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 014",
+     "group": "CIT 403 \u2013 S1 (14 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 015",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 016",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 017",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 018",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 019",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 020",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 021",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 022",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 023",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "5",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 024",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 025",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 026",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 027",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 028",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 029",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 030",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 031",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "6",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 032",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 033",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 034",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 035",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 036",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 037",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 038",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 039",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 040",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 041",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 042",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "5",
+      "5"
+     ]
+    },
+    {
+     "id": "Student 043",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "6",
+      "6",
+      "6"
+     ]
+    },
+    {
+     "id": "Student 044",
+     "group": "CIT 403 \u2013 S3 (30 students)",
+     "ratings": [
+      "5",
+      "6",
+      "6"
+     ]
+    }
+   ]
+  }
+ ],
+ "expected": {
+  "degree_of_attainment": "98.11%",
+  "combined_mean": "5.11",
+  "combined_mean_pct": "85.22%"
+ },
+ "reported": {
+  "blocks": [
+   {
+    "level": "Demonstrative (D)",
+    "time": "2nd Semester, SY 2025-2026",
+    "groups": [
+     "CBS 404A \u2013 Section 1 (24 students)",
+     "CBS 404A \u2013 Section 2 (38 students)"
+    ],
+    "summary": [
+     [
+      "62",
+      "62"
+     ],
+     [
+      "58",
+      "62"
+     ],
+     [
+      "93.55%",
+      "100.00%"
+     ],
+     [
+      "4.72",
+      "5.18"
+     ],
+     [
+      "78.59%",
+      "86.29%"
+     ]
+    ],
+    "paras": {
+     "1": {
+      "pct": "93.55%",
+      "P": 58,
+      "n": 62,
+      "mean": "4.72",
+      "mean_pct": "78.59%",
+      "unsat": 4,
+      "at4": 8,
+      "at4_pct": "12.90%"
+     },
+     "2": {
+      "pct": "100.00%",
+      "P": 62,
+      "n": 62,
+      "mean": "5.18",
+      "mean_pct": "86.29%",
+      "unsat": 0,
+      "at4": 9,
+      "at4_pct": "14.52%"
+     }
+    }
+   },
+   {
+    "level": "Demonstrative (D)",
+    "time": "2nd Semester, SY 2025-2026",
+    "groups": [
+     "CIT 403 \u2013 S1 (14 students)",
+     "CIT 403 \u2013 S3 (30 students)"
+    ],
+    "summary": [
+     [
+      "44",
+      "44",
+      "44"
+     ],
+     [
+      "44",
+      "44",
+      "44"
+     ],
+     [
+      "100.00%",
+      "100.00%",
+      "100.00%"
+     ],
+     [
+      "5.36",
+      "5.32",
+      "5.36"
+     ],
+     [
+      "89.39%",
+      "88.64%",
+      "89.39%"
+     ]
+    ],
+    "paras": {
+     "1": {
+      "pct": "100.00%",
+      "P": 44,
+      "n": 44,
+      "mean": "5.36",
+      "mean_pct": "89.39%",
+      "unsat": 0,
+      "at4": 0,
+      "at4_pct": null
+     },
+     "2": {
+      "pct": "100.00%",
+      "P": 44,
+      "n": 44,
+      "mean": "5.32",
+      "mean_pct": "88.64%",
+      "unsat": 0,
+      "at4": 2,
+      "at4_pct": "4.55%"
+     },
+     "3": {
+      "pct": "100.00%",
+      "P": 44,
+      "n": 44,
+      "mean": "5.36",
+      "mean_pct": "89.39%",
+      "unsat": 0,
+      "at4": 0,
+      "at4_pct": null
+     }
+    }
+   }
+  ],
+  "table1": [
+   {
+    "label": "Cyber Threat Analysis and Modelling (CBS 404A)",
+    "N": 62,
+    "X": "0.5",
+    "n": 62,
+    "nX": "31.00",
+    "block": 0,
+    "students": [
+     "Student 019",
+     "Student 002",
+     "Student 024",
+     "Student 014",
+     "Student 020",
+     "Student 001",
+     "Student 007",
+     "Student 004",
+     "Student 013",
+     "Student 023",
+     "Student 021",
+     "Student 015",
+     "Student 005",
+     "Student 018",
+     "Student 022",
+     "Student 010",
+     "Student 017",
+     "Student 006",
+     "Student 016",
+     "Student 003",
+     "Student 008",
+     "Student 011",
+     "Student 012",
+     "Student 009",
+     "Student 037",
+     "Student 043",
+     "Student 041",
+     "Student 029",
+     "Student 049",
+     "Student 045",
+     "Student 060",
+     "Student 053",
+     "Student 058",
+     "Student 033",
+     "Student 039",
+     "Student 047",
+     "Student 032",
+     "Student 027",
+     "Student 050",
+     "Student 040",
+     "Student 061",
+     "Student 042",
+     "Student 062",
+     "Student 051",
+     "Student 055",
+     "Student 035",
+     "Student 030",
+     "Student 031",
+     "Student 038",
+     "Student 046",
+     "Student 044",
+     "Student 052",
+     "Student 034",
+     "Student 025",
+     "Student 026",
+     "Student 028",
+     "Student 054",
+     "Student 056",
+     "Student 036",
+     "Student 059",
+     "Student 048",
+     "Student 057"
+    ]
+   },
+   {
+    "label": "System Integration and Architecture 2 (CIT 403)",
+    "N": 44,
+    "X": "0.5",
+    "n": 44,
+    "nX": "22.00",
+    "block": 1,
+    "students": [
+     "Student 012",
+     "Student 010",
+     "Student 001",
+     "Student 005",
+     "Student 006",
+     "Student 009",
+     "Student 014",
+     "Student 011",
+     "Student 004",
+     "Student 008",
+     "Student 007",
+     "Student 002",
+     "Student 003",
+     "Student 013",
+     "Student 018",
+     "Student 019",
+     "Student 021",
+     "Student 044",
+     "Student 037",
+     "Student 025",
+     "Student 043",
+     "Student 039",
+     "Student 035",
+     "Student 031",
+     "Student 020",
+     "Student 023",
+     "Student 036",
+     "Student 042",
+     "Student 028",
+     "Student 016",
+     "Student 040",
+     "Student 029",
+     "Student 034",
+     "Student 027",
+     "Student 022",
+     "Student 041",
+     "Student 030",
+     "Student 032",
+     "Student 033",
+     "Student 017",
+     "Student 038",
+     "Student 015",
+     "Student 024",
+     "Student 026"
+    ]
+   }
+  ],
+  "sum_nx": "53.00",
+  "pi_tables": [
+   [
+    {
+     "W": "0.50",
+     "n": 62,
+     "P": 58
+    },
+    {
+     "W": "0.50",
+     "n": 62,
+     "P": 62
+    }
+   ],
+   [
+    {
+     "W": "0.33",
+     "n": 44,
+     "P": 44
+    },
+    {
+     "W": "0.33",
+     "n": 44,
+     "P": 44
+    },
+    {
+     "W": "0.33",
+     "n": 44,
+     "P": 44
+    }
+   ]
+  ],
+  "solution": [
+   "Degree of Attainment = [ \u03a3 X\u1d62 ( \u03a3 W\u1d62\u2c7c \u00b7 P\u1d62\u2c7c ) ] \u00f7 [ \u03a3 X\u1d62 \u00b7 n\u1d62 ] \u00d7 100",
+   "Degree of Attainment = [ 0.5{ 0.50(58) + 0.50(62) } + 0.5{ 0.33(44) + 0.33(44) + 0.33(44) } ] \u00f7 [ 0.5(62) + 0.5(44) ] \u00d7 100",
+   "= ( 30.00 + 22.00 ) \u00f7 53.00 \u00d7 100",
+   "= 52.00 \u00f7 53.00 \u00d7 100 = 98.11%"
+  ],
+  "combined_mean": [
+   "5.11",
+   "85.22%"
+  ],
+  "comparison": [
+   [
+    "Comparison Item",
+    "Cyber Threat Analysis and Modelling (CBS 404A)",
+    "System Integration and Architecture 2 (CIT 403)"
+   ],
+   [
+    "",
+    "% Satisfactory",
+    "Mean (%)",
+    "% Satisfactory",
+    "Mean (%)"
+   ],
+   [
+    "PI 1",
+    "93.55%",
+    "4.72 (78.59%)",
+    "100.00%",
+    "5.36 (89.39%)"
+   ],
+   [
+    "PI 2",
+    "100.00%",
+    "5.18 (86.29%)",
+    "100.00%",
+    "5.32 (88.64%)"
+   ],
+   [
+    "PI 3",
+    "\u2014",
+    "\u2014",
+    "100.00%",
+    "5.36 (89.39%)"
+   ],
+   [
+    "Course attainment",
+    "96.77%",
+    "82.44%",
+    "100.00%",
+    "89.14%"
+   ]
+  ],
+  "target": 80,
+  "verdict": "ATTAINED"
+ }
+}

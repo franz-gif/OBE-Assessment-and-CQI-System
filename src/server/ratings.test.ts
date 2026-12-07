@@ -119,7 +119,7 @@ describe("ratings", () => {
     const noCol = studentNoColumn(t.value[h]);
     const rows = [
       ["1", roster[0].studentNo, "x", "4", "5.5", "", "3", "6", "1"],
-      ["2", roster[1].studentNo, "x", "7", "4.25", "abc", "", "", ""],
+      ["2", roster[1].studentNo, "x", "7", "4.255", "abc", "", "", ""],
       ["3", "UNKNOWN-9", "x", "4"],
       ["4", roster[0].studentNo, "x", "4"],
     ];
@@ -127,9 +127,9 @@ describe("ratings", () => {
     expect(r.cells).toHaveLength(5);
     expect(r.blanks).toBe(4);
     expect(r.errors).toEqual([
-      "Row 6, SO 1 · P1: \"7\" is not a rating from 1 to 6 (at most 1 decimal).",
-      "Row 6, SO 1 · P2: \"4.25\" is not a rating from 1 to 6 (at most 1 decimal).",
-      "Row 6, SO 2 · 2.1.a: \"abc\" is not a rating from 1 to 6 (at most 1 decimal).",
+      "Row 6, SO 1 · P1: \"7\" is not a rating from 1 to 6 (at most 2 decimals).",
+      "Row 6, SO 1 · P2: \"4.255\" is not a rating from 1 to 6 (at most 2 decimals).",
+      "Row 6, SO 2 · 2.1.a: \"abc\" is not a rating from 1 to 6 (at most 2 decimals).",
       "Row 7: student number UNKNOWN-9 is not in this section's class list.",
       `Row 8: student number ${roster[0].studentNo} appears twice; the second row was skipped.`,
     ]);

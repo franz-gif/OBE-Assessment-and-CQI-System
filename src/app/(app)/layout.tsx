@@ -12,6 +12,7 @@ const NAV: (NavItem & { permission?: Permission })[] = [
   { href: "/curriculum", label: "Curriculum map", permission: "curriculum.view" },
   { href: "/sections", label: "Sections", permission: "curriculum.view" },
   { href: "/plans", label: "SO plans", permission: "curriculum.view" },
+  { href: "/results", label: "SO results", permission: "results.view" },
   { href: "/admin/programs", label: "Programs", permission: "programs.manage" },
   { href: "/admin/terms", label: "Terms", permission: "terms.manage" },
   { href: "/admin/users", label: "Users", permission: "users.manage" },

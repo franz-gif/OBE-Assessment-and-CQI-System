@@ -2,15 +2,16 @@ import { describe, expect, it } from "vitest";
 import { formatFraction, parseFraction, parseRating, sumsToOne } from "./scale";
 
 describe("ratings", () => {
-  it("accepts 1-6 with one decimal and blank as not rated", () => {
+  it("accepts 1-6 with up to two decimals and blank as not rated", () => {
     expect(parseRating("4")).toEqual({ value: 4 });
     expect(parseRating(" 4.5 ")).toEqual({ value: 4.5 });
     expect(parseRating("4,5")).toEqual({ value: 4.5 });
     expect(parseRating("5.0")).toEqual({ value: 5 });
+    expect(parseRating("4.65")).toEqual({ value: 4.65 });
     expect(parseRating("")).toEqual({ value: null });
   });
-  it("refuses values outside 1-6, two decimals and text", () => {
-    for (const s of ["0", "7", "6.5", "4.25", "-4", "A", "4a", "1e1"]) expect(parseRating(s)).toHaveProperty("error");
+  it("refuses values outside 1-6, three decimals and text", () => {
+    for (const s of ["0", "7", "6.5", "4.255", "-4", "A", "4a", "1e1"]) expect(parseRating(s)).toHaveProperty("error");
   });
 });
 

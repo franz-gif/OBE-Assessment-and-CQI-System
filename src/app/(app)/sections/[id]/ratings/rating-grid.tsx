@@ -85,7 +85,7 @@ export function RatingGrid({ students, pis, values, readOnly }: Props & { readOn
                         defaultValue={v ?? ""}
                         inputMode="decimal"
                         autoComplete="off"
-                        pattern={RATING_DECIMALS ? `[1-${SCALE_MAX}](\\.[0-9])?` : `[1-${SCALE_MAX}]`}
+                        pattern={RATING_DECIMALS ? `[1-${SCALE_MAX}]([.,][0-9]{0,${RATING_DECIMALS}})?` : `[1-${SCALE_MAX}]`}
                         aria-label={`${s.name}, ${p.label}`}
                         data-row={r}
                         data-col={c}
