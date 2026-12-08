@@ -86,7 +86,10 @@ export default async function ReportPage({ params }: PageProps<"/results/[id]/re
               <Field label="Analysis" hint="One bullet per line.">
                 <Textarea name="analysis" defaultValue={n.analysis.join("\n")} rows={6} />
               </Field>
-              <Field label="CQI actions" hint={`One action per line.${v.report.exclusions.length ? " Excluded sections are added at the end automatically." : ""}`}>
+              <Field
+                label="CQI actions"
+                hint={`One action per line.${v.cqiItemActions.length ? ` The ${v.cqiItemActions.length} saved CQI item(s) of this SO are added after these.` : ""}${v.report.exclusions.length ? " Excluded sections are added at the end automatically." : ""}`}
+              >
                 <Textarea name="cqiActions" defaultValue={n.cqiActions.join("\n")} rows={6} />
               </Field>
             </ActionForm>
@@ -105,7 +108,7 @@ export default async function ReportPage({ params }: PageProps<"/results/[id]/re
               <div>
                 <h3 className="font-medium">CQI actions</h3>
                 <ul className="list-disc pl-5 text-neutral-700">
-                  {[...n.cqiActions, ...v.report.exclusions].map((t, i) => <li key={i}>{t}</li>)}
+                  {[...n.cqiActions, ...v.cqiItemActions, ...v.report.exclusions].map((t, i) => <li key={i}>{t}</li>)}
                 </ul>
               </div>
               {v.status !== "draft" && <p className="text-xs text-neutral-500">To change the text, return the report to Draft.</p>}

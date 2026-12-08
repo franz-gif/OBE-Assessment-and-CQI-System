@@ -32,13 +32,14 @@ export function so2Data(): SoData {
       const secs = [...new Set(studs.map((s) => s.section))];
       return {
         label: t.label,
+        courseId: k + 1,
         courseCode: code,
         courseTitle: t.label.replace(/ \([^)]+\)$/, ""),
         level: "D" as const,
         x: Number(t.X),
-        pis: block.pis.map((h) => {
+        pis: block.pis.map((h, j) => {
           const m = /^(\d+(?:\.\d+)*(?:\.[a-z])?) (.+)$/.exec(h)!;
-          return { code: m[1], statement: m[2], weight: 1 / fx.reported.pi_tables[k].length };
+          return { id: 10 * (k + 1) + j, code: m[1], statement: m[2], weight: 1 / fx.reported.pi_tables[k].length };
         }),
         sections: secs.map((name) => ({ name, faculty: null, submitted: true, size: studs.filter((s) => s.section === name).length })),
         excluded: [],

@@ -65,7 +65,7 @@ describe("SO report workflow", () => {
     const other = await f.user("other@example.edu", ["program_chair"], [f.pid + 999]);
     expect(nextSteps(other, f.pid, "draft")).toEqual([]);
     await addComment(db, chair.id, f.planId, "Please check PI 2.");
-    expect((await listComments(db, f.planId)).map((c) => [c.by, c.body])).toEqual([["pc", "Please check PI 2."]]);
+    expect((await listComments(db, f.planId)).map((c) => [c.by, c.body])).toEqual([["Sample pc", "Please check PI 2."]]);
     const audit = (await listAudit(db)).find((a) => a.action === "report.comment")!;
     expect(JSON.stringify(audit)).not.toContain("Please check");
   });

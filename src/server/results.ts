@@ -18,11 +18,12 @@ export type SoData = {
   signatories: Signatory[];
   sources: {
     label: string; // "Application Development and Emerging Technologies (CITE 006)", as in the references
+    courseId: number;
     courseCode: string;
     courseTitle: string;
     level: "D" | "E" | "I" | null;
     x: number;
-    pis: { code: string | null; statement: string; weight: number }[];
+    pis: { id: number; code: string | null; statement: string; weight: number }[];
     sections: { name: string; faculty: string | null; submitted: boolean; size: number }[];
     excluded: { name: string; reason: string }[];
     students: { studentNo: string; name: string; section: string; ratings: (number | null)[] }[];
@@ -61,11 +62,12 @@ export async function loadSoData(db: DB, programId: number, planId: number): Pro
       const inc = s.sections.filter((x) => x.included);
       return {
         label: s.label || `${s.course.title} (${s.course.code})`,
+        courseId: s.course.id,
         courseCode: s.course.code,
         courseTitle: s.course.title,
         level: s.level,
         x: s.x,
-        pis: s.pis.map((sp) => ({ code: piById.get(sp.piId)?.code ?? null, statement: piById.get(sp.piId)?.statement ?? "", weight: sp.weight })),
+        pis: s.pis.map((sp) => ({ id: sp.piId, code: piById.get(sp.piId)?.code ?? null, statement: piById.get(sp.piId)?.statement ?? "", weight: sp.weight })),
         sections: inc.map((x) => ({
           name: x.name,
           faculty: faculty.find((f) => f.id === x.id)?.name ?? null,

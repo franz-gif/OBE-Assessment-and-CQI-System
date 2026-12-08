@@ -3,7 +3,7 @@
 Student Outcome (SO) assessment, course outcome (CO) assessment and Continuous Quality Improvement (CQI) for the programs of a college (BSIT, BSCS, BSEMC, ...).
 Institution, college, logo and document codes are settings; programs are added by the Admin, each with its own SOs, PIs and curriculum map.
 
-Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 6 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit. Step 5: computation engine, SO results, snapshots. Step 6: SO Assessment Report generation).
+Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 7 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit. Step 5: computation engine, SO results, snapshots. Step 6: SO Assessment Report generation. Step 7: CQI).
 
 ## Stack
 
@@ -40,10 +40,10 @@ PGlite allows one process at a time: stop `npm run dev` before running `db:migra
 | Role | Can do now | Later steps |
 |---|---|---|
 | Faculty (teacher) | View SOs, PIs, the map, sections and SO plans; class lists and ratings of their own sections (enter, download/upload sheet, submit) | CO scores, CQI drafts |
-| SO Committee Chair | SO assessment plans; class lists, ratings, SO results and SO reports (draft the text) of their programs | CQI forms |
-| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists, ratings, SO results; marks SO reports Reviewed | Reviews reports and CQI |
-| Dean | Everything a Program Chair can do, for every program; terms; audit log | Views and approves everything in the college |
-| Admin | Programs, terms, users, institution settings, audit log; SOs, PIs, map, sections and SO plans of every program. **No class lists or ratings** | Templates |
+| SO Committee Chair | SO assessment plans; class lists, ratings, SO results and SO reports (draft the text) of their programs; CQI items (create, edit) | |
+| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists, ratings, SO results; marks SO reports Reviewed; endorses and evaluates CQI items | |
+| Dean | Everything a Program Chair can do, for every program; terms; audit log; recommends and approves CQI items | |
+| Admin | Programs, terms, users, institution settings, audit log; SOs, PIs, map, sections and SO plans of every program; CQI rules in Settings. **No class lists, ratings, results, reports or CQI items** | Templates |
 
 A user can have several roles (for example Program Chair + Faculty) and work in several programs.
 Program Chairs edit only the programs assigned to them under Users; the Dean and the Admin edit every program. Everyone can view every program's SOs and map.
@@ -107,6 +107,15 @@ A new program can start by importing its curriculum map DOCX: the SO columns in 
 - Workflow: Draft → Reviewed (Program Chair or Dean; not while the text is an unedited draft) → Approved (Dean), with comments. Approving freezes a snapshot; the approved report is always generated from it and is flagged when the live data changes later. The Dean can reopen it.
 - Same visibility as SO results (SO Chair, Program Chair, Dean). Comment text and report contents stay out of the audit log.
 - Compared with the reference 2nd Sem SO 2 report (`tools/step6/compare_so2.py`, run locally against `reference_forms/`): 93 of 105 text lines are identical, including every number, the per-PI paragraphs, tables, Solution, page setup and footer. The rest are the narratives written by people, the signatory names, "which barely meets the target" in the conclusion, and the CIT 403 S2 exclusion (that course is not a source in the fixture).
+
+## CQI (Step 7)
+
+- **CQI → Create items from the SO results** (SO Chair, Program Chair, Dean) makes one item per finding: an SO not attained, a source course below the expected mean, and a PI with Unsatisfactory ratings or a high share at the threshold. The PI rules are set in Admin → Settings → "Automatic CQI items" (default: any Unsatisfactory rating; 40% or more exactly at the threshold). Each finding has a fixed key, so running it again never duplicates an item.
+- Generated items come with a demo draft of every form field, built from the computed numbers only and labelled "Demo draft – review required". A draft must be read and saved before it can be endorsed. **New CQI item** adds items from other sources (Competition/Contest, Accreditation/Certification, Advisory Board, Benchmarking Visit, Linkage, Others).
+- Workflow: Prepared → Endorsed (Program Chair or Dean) → Recommended For Approval / Disapproval / Revision / Deferment (Dean; For Revision returns the item to Prepared) → Approved (Dean) → Implemented (needs at least one evidence file) → Evaluated (Program Chair or Dean).
+- Closing the loop: when the same SO is assessed in a later term, the item page proposes Effective or Not effective from the course's and PI's new results. Not effective offers a follow-up item for the next term.
+- Downloads: the CQI Form (TIP-QA-016 layout) as Word and as a print view (save as PDF), and a summary list per term. Saved CQI items flow into the SO report's "CQI Actions" (disapproved items and unsaved drafts are left out; approved reports keep the list frozen at approval).
+- Faculty see and edit only the items of courses they teach in that term. The Admin gets 404. Evidence is checked by its real file type (PDF, PNG, JPEG, DOCX, XLSX; macros refused; 10 MB), always downloaded as an attachment, and stored in the database (`shortcut:` in `src/db/schema.ts`: move it to object storage if it grows large). Don't upload class lists or ratings as evidence.
 
 ## Known limits
 

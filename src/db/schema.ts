@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { boolean, doublePrecision, integer, jsonb, pgEnum, pgTable, text, timestamp, uuid, bigserial, index, serial, primaryKey, unique, foreignKey } from "drizzle-orm/pg-core";
+import { boolean, customType, doublePrecision, integer, jsonb, pgEnum, pgTable, text, timestamp, uuid, bigserial, index, serial, primaryKey, unique, foreignKey } from "drizzle-orm/pg-core";
 import { ROLES } from "../lib/roles";
 
 export const roleEnum = pgEnum("role", ROLES);
@@ -23,6 +23,11 @@ export type DocumentCodes = {
   curriculumMap?: string;
 };
 
+// When results create CQI items automatically (MASTER_PROMPT Step 7): a PI with Unsatisfactory ratings, and/or a
+// PI where at least atThresholdPct % of the students were rated exactly at the threshold.
+export type CqiRules = { unsatisfactory: boolean; atThresholdPct: number };
+export const DEFAULT_CQI_RULES: CqiRules = { unsatisfactory: true, atThresholdPct: 40 };
+
 // One row (id = 1). Names, codes and logo are settings so other campuses can reuse the system.
 export const institutionSettings = pgTable("institution_settings", {
   id: integer("id").primaryKey().default(1),
@@ -31,6 +36,7 @@ export const institutionSettings = pgTable("institution_settings", {
   college: text("college").notNull(),
   logo: text("logo"), // data URL (PNG/JPEG, size-limited); Vercel has no persistent disk
   documentCodes: jsonb("document_codes").$type<DocumentCodes>().notNull().default({}),
+  cqiRules: jsonb("cqi_rules").$type<CqiRules>().notNull().default(DEFAULT_CQI_RULES),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   updatedBy: uuid("updated_by").references(() => users.id),
 });
@@ -283,6 +289,7 @@ export const soReports = pgTable("so_reports", {
   reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
   approvedBy: uuid("approved_by").references(() => users.id, { onDelete: "set null" }),
   approvedAt: timestamp("approved_at", { withTimezone: true }),
+  approvedCqiActions: jsonb("approved_cqi_actions").$type<string[]>(), // CQI items' particulars, frozen at approval
 });
 
 export const soReportComments = pgTable("so_report_comments", {
@@ -291,4 +298,75 @@ export const soReportComments = pgTable("so_report_comments", {
   userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
   body: text("body").notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// ---- Step 7: CQI ----
+
+export const CQI_SOURCES = ["student_outcome", "competition", "accreditation", "advisory_board", "benchmarking", "linkage", "others"] as const;
+export type CqiSource = (typeof CQI_SOURCES)[number];
+export const cqiStatusEnum = pgEnum("cqi_status", ["prepared", "endorsed", "recommended", "approved", "implemented", "evaluated"]);
+export const cqiActionEnum = pgEnum("cqi_action", ["approval", "disapproval", "revision", "deferment"]);
+
+/** The result that triggered an automatic item: display strings for the form, numbers for "closing the loop". */
+export type CqiBaseline = {
+  kind: "so" | "course" | "pi";
+  term: string;
+  so: { number: number; statement: string };
+  course?: { id: number; code: string; title: string; label: string };
+  pi?: { id: number; ref: string; statement: string };
+  shown: Record<string, string>; // e.g. { doa: "75.00%", target: "80%" }
+  values: Record<string, number>; // the same, as numbers (doa, meanPct, pct, unsat, atPct)
+};
+
+// One CQI form (TIP-QA-016). Automatic items carry ruleKey (unique: recomputing never duplicates them).
+export const cqiItems = pgTable("cqi_items", {
+  id: serial("id").primaryKey(),
+  programId: integer("program_id").notNull().references(() => programs.id, { onDelete: "restrict" }),
+  termId: integer("term_id").notNull().references(() => terms.id, { onDelete: "restrict" }),
+  planId: integer("plan_id").references(() => soPlans.id, { onDelete: "set null" }),
+  courseId: integer("course_id").references(() => courses.id, { onDelete: "set null" }),
+  ruleKey: text("rule_key").unique(),
+  title: text("title").notNull(),
+  baseline: jsonb("baseline").$type<CqiBaseline>(),
+  sources: text("sources").array().$type<CqiSource[]>().notNull().default(sql`'{}'::text[]`),
+  othersSpecify: text("others_specify").notNull().default(""),
+  currentState: text("current_state").notNull().default(""),
+  particulars: text("particulars").notNull().default(""),
+  neededResources: text("needed_resources").notNull().default(""),
+  targetDate: text("target_date").notNull().default(""),
+  responsible: text("responsible").notNull().default(""),
+  expectedOutcome: text("expected_outcome").notNull().default(""),
+  draftedBy: text("drafted_by").notNull().default(""), // "demo" until a person saves the fields
+  status: cqiStatusEnum("status").notNull().default("prepared"),
+  recommendedAction: cqiActionEnum("recommended_action"),
+  preparedBy: uuid("prepared_by").references(() => users.id, { onDelete: "set null" }),
+  preparedAt: timestamp("prepared_at", { withTimezone: true }).notNull().defaultNow(),
+  endorsedBy: uuid("endorsed_by").references(() => users.id, { onDelete: "set null" }),
+  endorsedAt: timestamp("endorsed_at", { withTimezone: true }),
+  recommendedBy: uuid("recommended_by").references(() => users.id, { onDelete: "set null" }),
+  recommendedAt: timestamp("recommended_at", { withTimezone: true }),
+  approvedBy: uuid("approved_by").references(() => users.id, { onDelete: "set null" }),
+  approvedAt: timestamp("approved_at", { withTimezone: true }),
+  implementedAt: timestamp("implemented_at", { withTimezone: true }),
+  evaluatedBy: uuid("evaluated_by").references(() => users.id, { onDelete: "set null" }),
+  evaluatedAt: timestamp("evaluated_at", { withTimezone: true }),
+  effective: boolean("effective"),
+  evaluationNote: text("evaluation_note").notNull().default(""),
+  followUpOf: integer("follow_up_of"), // the earlier item that was not effective
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+const bytea = customType<{ data: Uint8Array; driverData: Uint8Array }>({ dataType: () => "bytea" });
+
+// Evidence of implementation. shortcut: files live in the database (Vercel has no disk); move them to object
+// storage if they grow past a few hundred MB in total.
+export const cqiEvidence = pgTable("cqi_evidence", {
+  id: serial("id").primaryKey(),
+  itemId: integer("item_id").notNull().references(() => cqiItems.id, { onDelete: "cascade" }),
+  fileName: text("file_name").notNull(),
+  mime: text("mime").notNull(),
+  size: integer("size").notNull(),
+  data: bytea("data").notNull(),
+  uploadedBy: uuid("uploaded_by").references(() => users.id, { onDelete: "set null" }),
+  uploadedAt: timestamp("uploaded_at", { withTimezone: true }).notNull().defaultNow(),
 });

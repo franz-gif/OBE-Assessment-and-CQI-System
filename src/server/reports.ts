@@ -6,6 +6,7 @@ import { demoProvider, draftNarratives, narrativeInput, type DraftProvider } fro
 import { buildReport, EMPTY_NARRATIVES, type Narratives } from "@/lib/so-report";
 import type { Role } from "@/lib/roles";
 import { writeAudit } from "./audit";
+import { planCqiActions } from "./cqi";
 import { computeSo, getSnapshot, hashSoData, loadSoData, saveSnapshot } from "./results";
 import type { Result } from "./users";
 
@@ -42,11 +43,16 @@ export async function reportView(db: DB, programId: number, planId: number) {
   const result = computeSo(data);
   const report = buildReport(data, result);
   const narratives = { ...EMPTY_NARRATIVES, ...((row?.narratives as Partial<Narratives>) ?? {}) };
+  // CQI items of this SO (Step 7) follow the written CQI actions; an approved report keeps those it was approved with.
+  const cqiItemActions = snap ? (row?.approvedCqiActions ?? []) : await planCqiActions(db, planId);
   return {
     data,
     result,
     report,
     narratives,
+    cqiItemActions,
+    /** What the DOCX and the print view print. */
+    exportNarratives: { ...narratives, cqiActions: [...narratives.cqiActions, ...cqiItemActions] },
     status: (row?.status ?? "draft") as ReportStatus,
     draftedBy: row?.draftedBy ?? "",
     row,
@@ -98,9 +104,9 @@ export async function setReportStatus(db: DB, actor: Actor, programId: number, p
   if (to === "approved") {
     const snapshotId = await saveSnapshot(db, actor.id, programId, planId);
     if (!snapshotId) return { ok: false, error: "Plan not found." };
-    Object.assign(set, { approvedBy: actor.id, approvedAt: now, snapshotId });
+    Object.assign(set, { approvedBy: actor.id, approvedAt: now, snapshotId, approvedCqiActions: await planCqiActions(db, planId) });
   }
-  if (to === "draft") Object.assign(set, { reviewedBy: null, reviewedAt: null, approvedBy: null, approvedAt: null, snapshotId: null });
+  if (to === "draft") Object.assign(set, { reviewedBy: null, reviewedAt: null, approvedBy: null, approvedAt: null, snapshotId: null, approvedCqiActions: null });
   await db.update(soReports).set(set).where(eq(soReports.id, row.id));
   await writeAudit(db, { actorId: actor.id, action: `report.${to === "draft" ? (row.status === "approved" ? "reopen" : "return") : to}`, entity: "so_report", entityId: String(row.id) });
   return { ok: true, value: undefined };

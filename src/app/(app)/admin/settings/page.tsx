@@ -46,6 +46,16 @@ export default async function SettingsPage() {
               </Field>
             </div>
           </Card>
+          <Card title="Automatic CQI items" description="Besides an SO that is not attained and a course below the expected mean rating, SO results create a CQI item for a performance indicator when:">
+            <div className="space-y-4">
+              <label className="flex items-center gap-2 text-sm">
+                <input type="checkbox" name="cqiUnsat" defaultChecked={s.cqiRules.unsatisfactory} className="accent-neutral-900" /> any student was rated Unsatisfactory or lower
+              </label>
+              <Field label="or this share of students (%) was rated exactly at the Satisfactory threshold">
+                <Input name="cqiAtPct" type="number" min={1} max={100} step="any" defaultValue={s.cqiRules.atThresholdPct} required className="w-32" />
+              </Field>
+            </div>
+          </Card>
           <Card title="Logo" description="PNG or JPEG, up to 512 KB.">
             <div className="space-y-4">
               {s.logo ? (

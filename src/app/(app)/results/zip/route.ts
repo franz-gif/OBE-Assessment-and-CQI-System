@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
     if (!plan) continue;
     const v = (await reportView(db, program.id, plan.id))!;
     if (!v.data.sources.length) continue;
-    zip.file(reportFileName(program.code, v.data.so.number, v.data.term), await buildSoReportDocx(settings, v.report, v.narratives, { draft: v.status !== "approved" }));
+    zip.file(reportFileName(program.code, v.data.so.number, v.data.term), await buildSoReportDocx(settings, v.report, v.exportNarratives, { draft: v.status !== "approved" }));
     count++;
   }
   if (!count) return new Response("No SO plan with sources in this term.", { status: 404 });

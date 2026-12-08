@@ -28,7 +28,7 @@ export default async function PrintReport({ params }: PageProps<"/print/so-repor
   const v = (await reportView(db, programId, planId))!;
   const s = await getSettings(db);
   const rep = v.report;
-  const n = v.narratives;
+  const n = v.exportNarratives;
   const cqi = [...n.cqiActions, ...rep.exclusions];
 
   return (

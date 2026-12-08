@@ -3,10 +3,10 @@ import { can, canInProgram, canSeeStudents, PERMISSION_NAMES, ROLES, type Permis
 
 // The full matrix, written out so any policy change has to change this test too.
 const EXPECTED: Record<Role, Permission[]> = {
-  faculty: ["ratings.view", "curriculum.view"],
-  so_chair: ["ratings.view", "results.view", "curriculum.view", "plan.manage"],
-  program_chair: ["ratings.view", "results.view", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage"],
-  dean: ["audit.view", "terms.manage", "ratings.view", "results.view", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage"],
+  faculty: ["ratings.view", "curriculum.view", "cqi.view"],
+  so_chair: ["ratings.view", "results.view", "cqi.view", "curriculum.view", "plan.manage"],
+  program_chair: ["ratings.view", "results.view", "cqi.view", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage"],
+  dean: ["audit.view", "terms.manage", "ratings.view", "results.view", "cqi.view", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage"],
   admin: ["users.manage", "settings.manage", "programs.manage", "audit.view", "terms.manage", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage"],
 };
 
@@ -21,6 +21,7 @@ describe("access policy", () => {
   it("admin can never see student ratings (RA 10173)", () => {
     expect(can(["admin"], "ratings.view")).toBe(false);
     expect(can(["admin"], "results.view")).toBe(false);
+    expect(can(["admin"], "cqi.view")).toBe(false);
   });
 
   it("multiple roles combine", () => {

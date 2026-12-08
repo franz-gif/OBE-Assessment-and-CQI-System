@@ -30,6 +30,7 @@ export async function saveSettingsAction(_: FormState, data: FormData): Promise<
         cqiRevision: str(data, "cqiRevision"),
         curriculumMap: str(data, "curriculumMap"),
       },
+      cqiRules: { unsatisfactory: data.get("cqiUnsat") === "on", atThresholdPct: str(data, "cqiAtPct") },
     },
     logo,
   );

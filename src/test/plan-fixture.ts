@@ -53,7 +53,7 @@ export async function planFixture() {
   await rate(s2, [["6", "6"], ["", ""]]);
 
   const user = async (email: string, roles: string[], programIds: number[] = [pid]) => {
-    const u = await createUser(db, admin, { email, name: email.split("@")[0], roles, programIds, password: "long-enough-1" });
+    const u = await createUser(db, admin, { email, name: `Sample ${email.split("@")[0]}`, roles, programIds, password: "long-enough-1" });
     if (!u.ok) throw new Error(u.error);
     return { id: u.value.id, roles: roles as never, programIds };
   };

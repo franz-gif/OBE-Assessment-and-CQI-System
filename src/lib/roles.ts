@@ -27,6 +27,8 @@ const PERMISSIONS = {
   "ratings.view": ["faculty", "so_chair", "program_chair", "dean"],
   // SO results pool every section's ratings: the program's SO Chair and Program Chair, and the Dean (canSeeProgramResults).
   "results.view": ["so_chair", "program_chair", "dean"],
+  // CQI items: faculty see those of the courses they teach (cqiAccess); the rest as results.view.
+  "cqi.view": ["faculty", "so_chair", "program_chair", "dean"],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof PERMISSIONS;

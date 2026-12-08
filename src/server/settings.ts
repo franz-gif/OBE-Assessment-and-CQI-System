@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import type { DB } from "@/db";
-import { institutionSettings, type DocumentCodes } from "@/db/schema";
+import { DEFAULT_CQI_RULES, institutionSettings, type DocumentCodes } from "@/db/schema";
 import { writeAudit } from "./audit";
 import type { Result } from "./users";
 
@@ -11,6 +11,7 @@ export const DEFAULT_SETTINGS = {
   college: "College of Computer Studies",
   logo: null as string | null,
   documentCodes: { cqiForm: "TIP-QA-016", cqiRevision: "1 / 2023 Jan 23" } as DocumentCodes,
+  cqiRules: DEFAULT_CQI_RULES,
 };
 
 export type Settings = typeof DEFAULT_SETTINGS;
@@ -31,6 +32,10 @@ export const settingsInput = z.object({
     cqiForm: text(60).optional(),
     cqiRevision: text(60).optional(),
     curriculumMap: text(60).optional(),
+  }),
+  cqiRules: z.object({
+    unsatisfactory: z.boolean(),
+    atThresholdPct: z.coerce.number().min(1, "The threshold share must be 1-100%.").max(100, "The threshold share must be 1-100%."),
   }),
 });
 
