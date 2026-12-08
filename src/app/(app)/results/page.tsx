@@ -9,7 +9,7 @@ import { requirePermission } from "@/lib/session";
 import { canSeeProgramResults } from "@/lib/roles";
 import { fmt2, fmtX, pct } from "@/lib/attainment";
 import { NoTerms, ProgramTabs, TermPicker } from "@/components/program-tabs";
-import { Badge, Card, PageHeader } from "@/components/ui";
+import { Badge, buttonClass, Card, PageHeader } from "@/components/ui";
 
 export const metadata: Metadata = { title: "SO results" };
 
@@ -40,6 +40,11 @@ export default async function ResultsPage({ searchParams }: PageProps<"/results"
         title={`${program.code} SO results`}
         description={`${termLabel(term)}. Computed from the ratings entered so far, live. Save a snapshot on an SO's page to freeze it for the report.`}
       />
+      {rows.some((x) => x.plan) && (
+        <a href={`/results/zip?program=${encodeURIComponent(program.code)}&term=${term.id}`} className={buttonClass("secondary", "mb-4")}>
+          Download all SO reports (.zip)
+        </a>
+      )}
       <div className="space-y-3">
         {rows.map(({ so, plan, sections, submitted }, i) => {
           const r = results[i];

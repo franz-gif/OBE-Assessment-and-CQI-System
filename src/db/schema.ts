@@ -263,3 +263,32 @@ export const soSnapshots = pgTable("so_snapshots", {
   hash: text("hash").notNull(),
   data: jsonb("data").notNull(),
 });
+
+// ---- Step 6: SO Assessment Reports ----
+
+export const reportStatusEnum = pgEnum("report_status", ["draft", "reviewed", "approved"]);
+
+// One report per SO plan. Draft and Reviewed reports show the live data; approving freezes a snapshot, and the
+// approved report is always generated from it. narratives: Narratives (src/lib/so-report.ts).
+export const soReports = pgTable("so_reports", {
+  id: serial("id").primaryKey(),
+  planId: integer("plan_id").notNull().unique().references(() => soPlans.id, { onDelete: "restrict" }),
+  status: reportStatusEnum("status").notNull().default("draft"),
+  narratives: jsonb("narratives").notNull().default({}),
+  draftedBy: text("drafted_by").notNull().default(""), // "demo" or "ai" while nobody has edited the draft; "" after
+  snapshotId: integer("snapshot_id").references(() => soSnapshots.id, { onDelete: "restrict" }),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  updatedBy: uuid("updated_by").references(() => users.id, { onDelete: "set null" }),
+  reviewedBy: uuid("reviewed_by").references(() => users.id, { onDelete: "set null" }),
+  reviewedAt: timestamp("reviewed_at", { withTimezone: true }),
+  approvedBy: uuid("approved_by").references(() => users.id, { onDelete: "set null" }),
+  approvedAt: timestamp("approved_at", { withTimezone: true }),
+});
+
+export const soReportComments = pgTable("so_report_comments", {
+  id: serial("id").primaryKey(),
+  reportId: integer("report_id").notNull().references(() => soReports.id, { onDelete: "cascade" }),
+  userId: uuid("user_id").references(() => users.id, { onDelete: "set null" }),
+  body: text("body").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});

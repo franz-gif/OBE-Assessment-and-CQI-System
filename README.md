@@ -3,7 +3,7 @@
 Student Outcome (SO) assessment, course outcome (CO) assessment and Continuous Quality Improvement (CQI) for the programs of a college (BSIT, BSCS, BSEMC, ...).
 Institution, college, logo and document codes are settings; programs are added by the Admin, each with its own SOs, PIs and curriculum map.
 
-Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 5 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit. Step 5: computation engine, SO results, snapshots).
+Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 6 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit. Step 5: computation engine, SO results, snapshots. Step 6: SO Assessment Report generation).
 
 ## Stack
 
@@ -40,8 +40,8 @@ PGlite allows one process at a time: stop `npm run dev` before running `db:migra
 | Role | Can do now | Later steps |
 |---|---|---|
 | Faculty (teacher) | View SOs, PIs, the map, sections and SO plans; class lists and ratings of their own sections (enter, download/upload sheet, submit) | CO scores, CQI drafts |
-| SO Committee Chair | SO assessment plans; class lists, ratings and SO results of their programs | Reports, CQI forms |
-| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists, ratings and SO results | Reviews reports and CQI |
+| SO Committee Chair | SO assessment plans; class lists, ratings, SO results and SO reports (draft the text) of their programs | CQI forms |
+| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists, ratings, SO results; marks SO reports Reviewed | Reviews reports and CQI |
 | Dean | Everything a Program Chair can do, for every program; terms; audit log | Views and approves everything in the college |
 | Admin | Programs, terms, users, institution settings, audit log; SOs, PIs, map, sections and SO plans of every program. **No class lists or ratings** | Templates |
 
@@ -99,9 +99,20 @@ A new program can start by importing its curriculum map DOCX: the SO columns in 
 - **SO results** (SO Chair, Program Chair, Dean; not the Admin or faculty): live Degree of Attainment per SO, with drill-down per source, section and PI, the Solution, excluded sections and students not rated.
 - **Snapshots** freeze the data (including names and ratings) and the numbers. When ratings, class lists or the plan change later, the snapshot is marked "out of date" and keeps its numbers. Resubmitting unchanged ratings does not mark it out of date.
 
+## SO Assessment Report (Step 6)
+
+- SO results → an SO → **SO Assessment Report**. The layout and wording follow the reference reports (MASTER_PROMPT 3.1, Step 0): course blocks with the student table and the five summary rows, the "Summary and Analysis" with code-generated per-PI paragraphs, the Degree of Attainment section with the worked Solution, the supporting measure, the comparison table, target, conclusion, Analysis, CQI actions (excluded sections are added automatically), signatories and footer.
+- Downloads: Word (.docx, default template), a print view (the browser's "Save as PDF" gives the PDF), and all SO reports of a term in one ZIP.
+- Course conclusions, Analysis and CQI actions are text fields. **Draft the text** fills them in demo mode: rule-based text from the computed aggregates, labelled "Demo draft – review required" until someone saves it. Drafts see aggregates only (`narrativeInput`), must match a schema, and are refused if they contain a number that was not computed. These rules are tested, including that no student name or number reaches the prompt. No AI provider is connected yet.
+- Workflow: Draft → Reviewed (Program Chair or Dean; not while the text is an unedited draft) → Approved (Dean), with comments. Approving freezes a snapshot; the approved report is always generated from it and is flagged when the live data changes later. The Dean can reopen it.
+- Same visibility as SO results (SO Chair, Program Chair, Dean). Comment text and report contents stay out of the audit log.
+- Compared with the reference 2nd Sem SO 2 report (`tools/step6/compare_so2.py`, run locally against `reference_forms/`): 93 of 105 text lines are identical, including every number, the per-PI paragraphs, tables, Solution, page setup and footer. The rest are the narratives written by people, the signatory names, "which barely meets the target" in the conclusion, and the CIT 403 S2 exclusion (that course is not a source in the fixture).
+
 ## Known limits
 
 - No lockout or rate limit after failed sign-ins yet (`shortcut:` comment in `src/server/users.ts`).
 - Google sign-in (optional in the plan) is not set up.
+- Uploaded report templates (placeholders, preview, versions) come in Step 8; reports use the built-in template.
+- PDF is the browser's print-to-PDF of the print view, not a server-generated file.
 - Playwright end-to-end tests are not set up yet; Steps 1 to 4 were checked by hand in the browser.
 - Course order inside a year group follows the imported file; new courses go to the end of their group (no drag to reorder).

@@ -1,61 +1,17 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { testDb } from "@/test/db";
 import type { DB } from "@/db";
-import { OUTCOMES } from "@/db/seed-data/outcomes";
+import { planFixture } from "@/test/plan-fixture";
 import { fmt2, pct } from "@/lib/attainment";
 import { listAudit } from "./audit";
-import { applyCurriculumImport, getCurriculum } from "./curriculum";
-import { seedOutcomes } from "./outcomes";
-import { addSource, createPlan, getPlan, saveSource } from "./plans";
-import { saveProgram } from "./programs";
-import { saveRatings, sectionPis } from "./ratings";
+import { getPlan, saveSource } from "./plans";
 import { computeSo, getSnapshot, hashSoData, listSnapshots, loadSoData, saveSnapshot } from "./results";
-import { applyRoster, getRoster, getSection, saveSection } from "./sections";
-import { saveTerm } from "./terms";
-import { createUser } from "./users";
 
-let db: DB, admin: string, pid: number, planId: number, s1: number, s2: number;
+let db: DB, admin: string, pid: number, planId: number, s1: number;
+let rate: (sectionId: number, rows: string[][]) => Promise<void>;
 
 beforeEach(async () => {
-  db = await testDb();
-  const a = await createUser(db, null, { email: "a@example.edu", name: "Admin", roles: ["admin"], password: "long-enough-1" });
-  if (!a.ok) throw new Error(a.error);
-  admin = a.value.id;
-  const p = await saveProgram(db, admin, null, { code: "BSIT", name: "BSIT program", department: "", active: true });
-  if (!p.ok) throw new Error(p.error);
-  pid = p.value.id;
-  await seedOutcomes(db, pid, OUTCOMES);
-  await applyCurriculumImport(db, admin, pid, {
-    courses: [{ yearGroup: "4th Year", code: "CIT 403", title: "System Integration", levels: { "1": "D" }, syllabusUrl: null, wlapUrl: null, labManualUrl: null }],
-    names: [],
-  });
-  const cur = await getCurriculum(db, pid);
-  const t = await saveTerm(db, admin, null, { semester: "2nd Semester", schoolYear: "2025-2026", isCurrent: true });
-  if (!t.ok) throw new Error(t.error);
-  const sec = async (name: string) => {
-    const r = await saveSection(db, admin, pid, null, { termId: t.value.id, courseId: cur.courses[0].id, name, facultyId: "" });
-    if (!r.ok) throw new Error(r.error);
-    await applyRoster(db, admin, r.value.id, [{ studentNo: `${name}-1`, name: "SAMPLE, ONE" }, { studentNo: `${name}-2`, name: "SAMPLE, TWO" }], false);
-    return r.value.id;
-  };
-  s1 = await sec("Section 1");
-  s2 = await sec("Section 2");
-  const plan = await createPlan(db, admin, pid, t.value.id, cur.sos.find((s) => s.number === 1)!.id);
-  if (!plan.ok) throw new Error(plan.error);
-  planId = plan.value.id;
-  await addSource(db, admin, pid, planId, cur.courses[0].id);
-  // Section 1: ONE 5/4, TWO 3/-. Section 2: ONE 6/6, TWO not rated at all.
-  await rate(s1, [["5", "4"], ["3", ""]]);
-  await rate(s2, [["6", "6"], ["", ""]]);
+  ({ db, admin, pid, planId, s1, rate } = await planFixture());
 });
-
-async function rate(sectionId: number, rows: string[][]) {
-  const section = (await getSection(db, sectionId))!;
-  const roster = await getRoster(db, sectionId);
-  const pis = await sectionPis(db, section);
-  const r = await saveRatings(db, admin, section, roster.map((x) => x.id), roster.flatMap((s, i) => pis.map((p, j) => ({ studentId: s.id, piId: p.id, raw: rows[i][j] }))));
-  if (!r.ok) throw new Error(r.error);
-}
 
 describe("SO results", () => {
   it("pools the included sections of each source; unrated students are excluded from n", async () => {

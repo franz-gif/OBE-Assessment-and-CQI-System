@@ -43,6 +43,13 @@
       "when": 1796650292114,
       "tag": "0005_so_snapshots",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796653988274,
+      "tag": "0006_so_reports",
+      "breakpoints": true
     }
   ]
 }

@@ -8,7 +8,7 @@ import { computeSo, getSnapshot, hashSoData, listSnapshots, loadSoData, type SoD
 import { requirePermission } from "@/lib/session";
 import { canInProgram, canSeeProgramResults } from "@/lib/roles";
 import { fmt2, fmtX, pct, piStats, type PiStats } from "@/lib/attainment";
-import { Badge, Button, Card, PageHeader } from "@/components/ui";
+import { Badge, Button, buttonClass, Card, PageHeader } from "@/components/ui";
 import { saveSnapshotAction } from "../actions";
 
 export const metadata: Metadata = { title: "SO result" };
@@ -50,6 +50,7 @@ export default async function ResultPage({ params, searchParams }: PageProps<"/r
         }
       />
       <div className="space-y-6">
+        <Link href={`/results/${planId}/report`} className={buttonClass()}>SO Assessment Report</Link>
         {snap && snap.hash !== liveHash && (
           <p role="status" className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
             Ratings, class lists or the plan changed after this snapshot. It still shows the numbers as they were. <Link href={`/results/${planId}`} className="underline">See the live result</Link>.
