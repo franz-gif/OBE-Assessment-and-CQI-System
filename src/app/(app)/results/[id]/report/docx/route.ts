@@ -4,7 +4,7 @@ import { writeAudit } from "@/server/audit";
 import { planProgramId } from "@/server/plans";
 import { reportView } from "@/server/reports";
 import { getSettings } from "@/server/settings";
-import { buildSoReportDocx, reportFileName } from "@/server/so-report-docx";
+import { renderSoReport, reportFileName } from "@/server/so-report-docx";
 import { requireUser } from "@/lib/session";
 import { canSeeProgramResults } from "@/lib/roles";
 
@@ -15,8 +15,8 @@ export async function GET(_: Request, { params }: RouteContext<"/results/[id]/re
   const programId = await planProgramId(db, planId);
   if (programId === null || !canSeeProgramResults(user, programId)) notFound();
   const v = (await reportView(db, programId, planId))!;
-  const buf = await buildSoReportDocx(await getSettings(db), v.report, v.exportNarratives, { draft: v.status !== "approved" });
-  await writeAudit(db, { actorId: user.id, action: "report.download", entity: "so_plan", entityId: String(planId), meta: { status: v.status } });
+  const { buf, templateId, templateError } = await renderSoReport(db, await getSettings(db), programId, v);
+  await writeAudit(db, { actorId: user.id, action: "report.download", entity: "so_plan", entityId: String(planId), meta: { status: v.status, template: templateId, templateError: !!templateError } });
   return new Response(new Uint8Array(buf), {
     headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",

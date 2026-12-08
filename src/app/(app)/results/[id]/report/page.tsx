@@ -48,7 +48,9 @@ export default async function ReportPage({ params }: PageProps<"/results/[id]/re
             <Link href={`/print/so-report/${planId}`} target="_blank" className={buttonClass("secondary")}>Print view (save as PDF)</Link>
           </div>
           <p className="mt-2 text-xs text-neutral-500">
-            {v.status === "approved" ? `Approved ${who(v.row?.approvedBy, v.row?.approvedAt)}; generated from the data frozen at approval.` : "Drafts are marked \"DRAFT – not yet approved\" and use the live data."}
+            {v.status === "approved"
+              ? `Approved ${who(v.row?.approvedBy, v.row?.approvedAt)}; generated from the data and the template (${v.row?.approvedTemplateId ? "an uploaded one" : "the built-in layout"}) in use at approval. To use a newer template, the Dean reopens the report.`
+              : "Drafts are marked \"DRAFT – not yet approved\", use the live data and the template active now (see Templates)."}
           </p>
         </Card>
 

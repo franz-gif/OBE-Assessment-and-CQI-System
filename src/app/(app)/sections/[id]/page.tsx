@@ -44,6 +44,7 @@ export default async function SectionPage({ params }: PageProps<"/sections/[id]"
           >
             <div className="mb-4 flex flex-wrap gap-2">
               <Link href={`/sections/${s.id}/ratings`} className={buttonClass()}>Ratings{s.submittedAt ? " (submitted)" : ""}</Link>
+              <Link href={`/sections/${s.id}/co`} className={buttonClass("secondary")}>CO assessment</Link>
               <Link href={`/sections/${s.id}/import`} className={buttonClass("secondary")}>Import class list</Link>
             </div>
             {roster.length > 0 && (

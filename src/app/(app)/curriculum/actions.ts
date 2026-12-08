@@ -3,7 +3,8 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { getDb } from "@/db";
-import { applyCurriculumImport, deleteCourse, saveCourse, saveMapLevels, saveMapNames } from "@/server/curriculum";
+import { deleteCo, saveCo } from "@/server/co";
+import { applyCurriculumImport, deleteCourse, getCourse, saveCourse, saveMapLevels, saveMapNames } from "@/server/curriculum";
 import { parseCurriculumMapDocx, type ParsedMap } from "@/server/curriculum-import";
 import { DOCX_MAX_BYTES } from "@/server/docx-read";
 import { requireProgramPermission } from "@/lib/session";
@@ -96,4 +97,30 @@ export async function importAction(programId: number, _: ImportState, data: Form
   const r = await parseCurriculumMapDocx(new Uint8Array(await file.arrayBuffer()));
   if (!r.ok) return { error: r.error };
   return { preview: r.value };
+}
+
+// ---- Course outcomes (Step 8): the course's program is looked up on the server ----
+
+async function courseAccess(courseId: number) {
+  const c = await getCourse(getDb(), courseId);
+  if (!c) return null;
+  return { user: await manage(c.programId), course: c };
+}
+
+export async function saveCoAction(courseId: number, coId: number | null, _: FormState, data: FormData): Promise<FormState> {
+  const a = await courseAccess(courseId);
+  if (!a) return { error: "Course not found." };
+  const r = await saveCo(getDb(), a.user.id, courseId, coId, { code: String(data.get("code") ?? ""), statement: String(data.get("statement") ?? "") });
+  if (!r.ok) return { error: r.error };
+  revalidatePath(`/curriculum/courses/${courseId}`);
+  return { message: "Saved." };
+}
+
+export async function deleteCoAction(courseId: number, coId: number): Promise<FormState> {
+  const a = await courseAccess(courseId);
+  if (!a) return { error: "Course not found." };
+  const r = await deleteCo(getDb(), a.user.id, courseId, coId);
+  if (!r.ok) return { error: r.error };
+  revalidatePath(`/curriculum/courses/${courseId}`);
+  return { message: "Deleted." };
 }

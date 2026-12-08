@@ -3,7 +3,7 @@
 Student Outcome (SO) assessment, course outcome (CO) assessment and Continuous Quality Improvement (CQI) for the programs of a college (BSIT, BSCS, BSEMC, ...).
 Institution, college, logo and document codes are settings; programs are added by the Admin, each with its own SOs, PIs and curriculum map.
 
-Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 7 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit. Step 5: computation engine, SO results, snapshots. Step 6: SO Assessment Report generation. Step 7: CQI).
+Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 8 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit. Step 5: computation engine, SO results, snapshots. Step 6: SO Assessment Report generation. Step 7: CQI. Step 8: report templates and CO assessment).
 
 ## Stack
 
@@ -39,11 +39,11 @@ PGlite allows one process at a time: stop `npm run dev` before running `db:migra
 
 | Role | Can do now | Later steps |
 |---|---|---|
-| Faculty (teacher) | View SOs, PIs, the map, sections and SO plans; class lists and ratings of their own sections (enter, download/upload sheet, submit) | CO scores, CQI drafts |
+| Faculty (teacher) | View SOs, PIs, the map, sections and SO plans; class lists, ratings and CO assessment of their own sections (enter, download/upload sheet, submit); CQI items of the courses they teach (edit, upload evidence) | |
 | SO Committee Chair | SO assessment plans; class lists, ratings, SO results and SO reports (draft the text) of their programs; CQI items (create, edit) | |
-| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists, ratings, SO results; marks SO reports Reviewed; endorses and evaluates CQI items | |
+| Program Chair | For their own programs: SOs, PIs, rubrics, curriculum map, sections and faculty, SO plans, class lists, ratings, SO results; marks SO reports Reviewed; endorses and evaluates CQI items; course outcomes; report templates of their programs | |
 | Dean | Everything a Program Chair can do, for every program; terms; audit log; recommends and approves CQI items | |
-| Admin | Programs, terms, users, institution settings, audit log; SOs, PIs, map, sections and SO plans of every program; CQI rules in Settings. **No class lists, ratings, results, reports or CQI items** | Templates |
+| Admin | Programs, terms, users, institution settings, audit log; SOs, PIs, map, sections and SO plans of every program; CQI rules in Settings; report templates (all programs and college-wide). **No class lists, ratings, CO scores, results, reports or CQI items** | |
 
 A user can have several roles (for example Program Chair + Faculty) and work in several programs.
 Program Chairs edit only the programs assigned to them under Users; the Dean and the Admin edit every program. Everyone can view every program's SOs and map.
@@ -117,11 +117,28 @@ A new program can start by importing its curriculum map DOCX: the SO columns in 
 - Downloads: the CQI Form (TIP-QA-016 layout) as Word and as a print view (save as PDF), and a summary list per term. Saved CQI items flow into the SO report's "CQI Actions" (disapproved items and unsaved drafts are left out; approved reports keep the list frozen at approval).
 - Faculty see and edit only the items of courses they teach in that term. The Admin gets 404. Evidence is checked by its real file type (PDF, PNG, JPEG, DOCX, XLSX; macros refused; 10 MB), always downloaded as an attachment, and stored in the database (`shortcut:` in `src/db/schema.ts`: move it to object storage if it grows large). Don't upload class lists or ratings as evidence.
 
+## Report templates (Step 8)
+
+- **Templates** (Admin, Dean, Program Chair): every report type (SO Assessment Report, CQI Form, Curriculum Map, CO Assessment Report) uses its built-in layout until a Word template is uploaded and activated. Tab **ALL** holds college-wide templates (Admin, Dean); a program's own active template wins over them.
+- Placeholders in double braces: `{{so.number}}`, loops `{{#courses}} … {{/courses}}`, and table-row loops (both loop tags in one table row repeat the row, e.g. one row per student). The page lists every placeholder per type, and **Sample template** downloads a .docx that uses all of them, as a starting point.
+- Uploads are checked like every DOCX (real ZIP/DOCX, 10 MB, no macros, zip-bomb limit) and parsed: a broken loop is refused with the reason; missing required placeholders are shown as a warning and the template can still be used. New versions start inactive: **Preview with sample data** (anonymized) first, then **Activate**. **Use the built-in layout** switches back. Versions are kept.
+- Each download records the template version in the audit log. An approved SO report keeps the template version (or built-in) it was approved with, like its data; reopening it picks up the current one.
+- Rendering uses [docxtemplater](https://docxtemplater.com) (MIT). If a template fails to render, the built-in layout is used and the audit entry says so.
+
+## CO assessment (Step 8)
+
+- Course outcomes are kept per course (Curriculum map → course → **Course outcomes**).
+- Section → **CO assessment**: add assessments or rubric criteria, each tagged to one CO with its maximum points; enter points in the grid or with the score sheet (.xlsx download/upload, all or nothing, the file is not kept).
+- Student CO score = points earned ÷ maximum points × 100 over the CO's assessments the student was scored on (a blank cell leaves that assessment out; enter 0 for work not submitted). A student meets the CO at ≥ the passing % (default 70); the CO is met when ≥ the target % of students meet it (default 70). Both are set per section.
+- **CO Assessment Report (.docx)**: the proposed format (labelled "Proposed format – upload your template to replace it") or the uploaded CO template. The Analysis defaults to one computed sentence per CO.
+- Same visibility as ratings: the section's faculty, the program's SO Chair and Program Chair, and the Dean. The Admin gets 404. Audit entries hold counts only.
+
 ## Known limits
 
 - No lockout or rate limit after failed sign-ins yet (`shortcut:` comment in `src/server/users.ts`).
 - Google sign-in (optional in the plan) is not set up.
-- Uploaded report templates (placeholders, preview, versions) come in Step 8; reports use the built-in template.
+- Templates: no image placeholder (the logo stays as typed in the template) and no column loops (one column per PI or SO); those are joined into one cell (`pi_headers`, `levels`, `values`) or written as `{{so1}}`…`{{so9}}`.
+- The CO report has no print view (Word only).
 - PDF is the browser's print-to-PDF of the print view, not a server-generated file.
 - Playwright end-to-end tests are not set up yet; Steps 1 to 4 were checked by hand in the browser.
 - Course order inside a year group follows the imported file; new courses go to the end of their group (no drag to reorder).

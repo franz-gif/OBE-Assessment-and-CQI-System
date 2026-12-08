@@ -8,6 +8,7 @@ import type { Role } from "@/lib/roles";
 import { writeAudit } from "./audit";
 import { planCqiActions } from "./cqi";
 import { computeSo, getSnapshot, hashSoData, loadSoData, saveSnapshot } from "./results";
+import { activeTemplate } from "./templates";
 import type { Result } from "./users";
 
 export type ReportStatus = "draft" | "reviewed" | "approved";
@@ -104,9 +105,9 @@ export async function setReportStatus(db: DB, actor: Actor, programId: number, p
   if (to === "approved") {
     const snapshotId = await saveSnapshot(db, actor.id, programId, planId);
     if (!snapshotId) return { ok: false, error: "Plan not found." };
-    Object.assign(set, { approvedBy: actor.id, approvedAt: now, snapshotId, approvedCqiActions: await planCqiActions(db, planId) });
+    Object.assign(set, { approvedBy: actor.id, approvedAt: now, snapshotId, approvedCqiActions: await planCqiActions(db, planId), approvedTemplateId: (await activeTemplate(db, "so_report", programId))?.id ?? null });
   }
-  if (to === "draft") Object.assign(set, { reviewedBy: null, reviewedAt: null, approvedBy: null, approvedAt: null, snapshotId: null, approvedCqiActions: null });
+  if (to === "draft") Object.assign(set, { reviewedBy: null, reviewedAt: null, approvedBy: null, approvedAt: null, snapshotId: null, approvedCqiActions: null, approvedTemplateId: null });
   await db.update(soReports).set(set).where(eq(soReports.id, row.id));
   await writeAudit(db, { actorId: actor.id, action: `report.${to === "draft" ? (row.status === "approved" ? "reopen" : "return") : to}`, entity: "so_report", entityId: String(row.id) });
   return { ok: true, value: undefined };

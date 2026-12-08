@@ -1,6 +1,6 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import type { SoData } from "@/server/results";
+// Imported, not read from disk: the app bundles it as the template preview's sample data (anonymized, 28 KB).
+import so2 from "./so-reports/2nd_Sem_SY_2025-2026_SO2.json";
 
 // A reference report's anonymized fixture (see attainment.test.ts) turned into the app's SoData.
 type Fx = {
@@ -11,7 +11,7 @@ export const SO2_STATEMENT = "Design, implement, and evaluate a computing-based 
 
 /** 2nd Sem SY 2025-2026 SO 2, with the reference's target source and the default signatory labels. */
 export function so2Data(): SoData {
-  const fx: Fx = JSON.parse(readFileSync(join(__dirname, "so-reports", "2nd_Sem_SY_2025-2026_SO2.json"), "utf8"));
+  const fx = so2 as unknown as Fx;
   return {
     program: { code: "BSIT", name: "Bachelor of Science in Information Technology", department: "Information Technology" },
     term: "2nd Semester, SY 2025-2026",

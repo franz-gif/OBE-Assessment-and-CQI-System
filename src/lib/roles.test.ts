@@ -5,9 +5,9 @@ import { can, canInProgram, canSeeStudents, PERMISSION_NAMES, ROLES, type Permis
 const EXPECTED: Record<Role, Permission[]> = {
   faculty: ["ratings.view", "curriculum.view", "cqi.view"],
   so_chair: ["ratings.view", "results.view", "cqi.view", "curriculum.view", "plan.manage"],
-  program_chair: ["ratings.view", "results.view", "cqi.view", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage"],
-  dean: ["audit.view", "terms.manage", "ratings.view", "results.view", "cqi.view", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage"],
-  admin: ["users.manage", "settings.manage", "programs.manage", "audit.view", "terms.manage", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage"],
+  program_chair: ["ratings.view", "results.view", "cqi.view", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage", "templates.manage"],
+  dean: ["audit.view", "terms.manage", "ratings.view", "results.view", "cqi.view", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage", "templates.manage"],
+  admin: ["users.manage", "settings.manage", "programs.manage", "audit.view", "terms.manage", "curriculum.view", "curriculum.manage", "sections.manage", "plan.manage", "templates.manage"],
 };
 
 describe("access policy", () => {

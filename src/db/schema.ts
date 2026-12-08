@@ -165,6 +165,11 @@ export const sections = pgTable(
     // Set when the faculty submits the ratings; ratings are then read-only until reopened.
     submittedAt: timestamp("submitted_at", { withTimezone: true }),
     submittedBy: uuid("submitted_by").references(() => users.id, { onDelete: "set null" }),
+    // Step 8, CO assessment: a student meets a CO at >= coPassing %; the CO is met when >= coTarget % of students do.
+    coPassing: integer("co_passing").notNull().default(70),
+    coTarget: integer("co_target").notNull().default(70),
+    coAnalysis: text("co_analysis").notNull().default(""),
+    coActions: text("co_actions").notNull().default(""),
   },
   (t) => [unique("sections_term_course_name").on(t.termId, t.courseId, t.name), index("sections_faculty_idx").on(t.facultyId)],
 );
@@ -290,6 +295,8 @@ export const soReports = pgTable("so_reports", {
   approvedBy: uuid("approved_by").references(() => users.id, { onDelete: "set null" }),
   approvedAt: timestamp("approved_at", { withTimezone: true }),
   approvedCqiActions: jsonb("approved_cqi_actions").$type<string[]>(), // CQI items' particulars, frozen at approval
+  // The uploaded template version in use at approval (null: built-in); approved reports are always generated with it.
+  approvedTemplateId: integer("approved_template_id"),
 });
 
 export const soReportComments = pgTable("so_report_comments", {
@@ -370,3 +377,65 @@ export const cqiEvidence = pgTable("cqi_evidence", {
   uploadedBy: uuid("uploaded_by").references(() => users.id, { onDelete: "set null" }),
   uploadedAt: timestamp("uploaded_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// ---- Step 8: report templates and CO assessment ----
+
+export const TEMPLATE_TYPES = ["so_report", "cqi_form", "curriculum_map", "co_report"] as const;
+export const templateTypeEnum = pgEnum("template_type", TEMPLATE_TYPES);
+export type TemplateType = (typeof TEMPLATE_TYPES)[number];
+
+// Uploaded DOCX templates with {{placeholders}}. programId null = every program; a program's own active
+// template wins over the college-wide one, which wins over the built-in layout. Versions are never edited.
+export const reportTemplates = pgTable(
+  "report_templates",
+  {
+    id: serial("id").primaryKey(),
+    type: templateTypeEnum("type").notNull(),
+    programId: integer("program_id").references(() => programs.id, { onDelete: "cascade" }),
+    version: integer("version").notNull(),
+    fileName: text("file_name").notNull(),
+    data: bytea("data").notNull(),
+    tags: text("tags").array().notNull().default(sql`'{}'::text[]`),
+    missing: text("missing").array().notNull().default(sql`'{}'::text[]`),
+    active: boolean("active").notNull().default(false),
+    uploadedBy: uuid("uploaded_by").references(() => users.id, { onDelete: "set null" }),
+    uploadedAt: timestamp("uploaded_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("report_templates_type_idx").on(t.type, t.programId)],
+);
+
+export const courseOutcomes = pgTable(
+  "course_outcomes",
+  {
+    id: serial("id").primaryKey(),
+    courseId: integer("course_id").notNull().references(() => courses.id, { onDelete: "cascade" }),
+    code: text("code").notNull(), // "CO1"
+    statement: text("statement").notNull(),
+  },
+  (t) => [unique("course_outcomes_course_code").on(t.courseId, t.code)],
+);
+
+// An assessment (or rubric criterion) of one section, tagged to one CO. A task that covers two COs is entered
+// as two criteria with their own points.
+export const coAssessments = pgTable("co_assessments", {
+  id: serial("id").primaryKey(),
+  sectionId: integer("section_id").notNull().references(() => sections.id, { onDelete: "cascade" }),
+  coId: integer("co_id").notNull().references(() => courseOutcomes.id, { onDelete: "restrict" }),
+  name: text("name").notNull(),
+  maxPoints: doublePrecision("max_points").notNull(),
+});
+
+// A missing row = not scored (that assessment is left out of the student's CO score).
+export const coScores = pgTable(
+  "co_scores",
+  {
+    sectionId: integer("section_id").notNull(),
+    studentId: integer("student_id").notNull(),
+    assessmentId: integer("assessment_id").notNull().references(() => coAssessments.id, { onDelete: "cascade" }),
+    points: doublePrecision("points").notNull(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.assessmentId, t.studentId] }),
+    foreignKey({ columns: [t.sectionId, t.studentId], foreignColumns: [enrollments.sectionId, enrollments.studentId] }).onDelete("cascade"),
+  ],
+);

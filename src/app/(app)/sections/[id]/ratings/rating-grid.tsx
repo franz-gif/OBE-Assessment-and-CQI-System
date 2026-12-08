@@ -8,13 +8,14 @@ import { Button } from "@/components/ui";
 type Pi = { id: number; label: string; statement: string };
 type Student = { id: number; studentNo: string; name: string };
 
-type Props = { students: Student[]; pis: Pi[]; values: Record<string, number> };
+// pattern: the allowed cell text (default: a rating); reused for CO scores.
+type Props = { students: Student[]; pis: Pi[]; values: Record<string, number>; pattern?: string };
 
 /**
  * The editable grid. Submitted by hand rather than with <form action>, because React resets a form after its
  * action runs: one wrong value would wipe everything typed since the last save.
  */
-export function RatingForm({ action, ...grid }: Props & { action: (s: FormState, d: FormData) => Promise<FormState> }) {
+export function RatingForm({ action, submitLabel = "Save ratings", ...grid }: Props & { action: (s: FormState, d: FormData) => Promise<FormState>; submitLabel?: string }) {
   const [state, formAction, pending] = useActionState(action, undefined);
   return (
     <form
@@ -36,13 +37,13 @@ export function RatingForm({ action, ...grid }: Props & { action: (s: FormState,
           {state.message}
         </p>
       )}
-      <Button type="submit" disabled={pending}>{pending ? "Saving…" : "Save ratings"}</Button>
+      <Button type="submit" disabled={pending}>{pending ? "Saving…" : submitLabel}</Button>
     </form>
   );
 }
 
 /** One input per student and PI. Enter and the up/down arrows move down/up the same column. */
-export function RatingGrid({ students, pis, values, readOnly }: Props & { readOnly: boolean }) {
+export function RatingGrid({ students, pis, values, readOnly, pattern }: Props & { readOnly: boolean }) {
   function move(e: KeyboardEvent<HTMLInputElement>) {
     const step = e.key === "ArrowUp" ? -1 : e.key === "ArrowDown" || e.key === "Enter" ? 1 : 0;
     if (!step) return;
@@ -85,7 +86,7 @@ export function RatingGrid({ students, pis, values, readOnly }: Props & { readOn
                         defaultValue={v ?? ""}
                         inputMode="decimal"
                         autoComplete="off"
-                        pattern={RATING_DECIMALS ? `[1-${SCALE_MAX}]([.,][0-9]{0,${RATING_DECIMALS}})?` : `[1-${SCALE_MAX}]`}
+                        pattern={pattern ?? (RATING_DECIMALS ? `[1-${SCALE_MAX}]([.,][0-9]{0,${RATING_DECIMALS}})?` : `[1-${SCALE_MAX}]`)}
                         aria-label={`${s.name}, ${p.label}`}
                         data-row={r}
                         data-col={c}

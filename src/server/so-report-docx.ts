@@ -17,7 +17,11 @@ import {
   WidthType,
 } from "docx";
 import type { Narratives, SoReport } from "@/lib/so-report";
+import type { DB } from "@/db";
+import { soReportData } from "@/lib/template-fields";
+import type { reportView } from "./reports";
 import type { Settings } from "./settings";
+import { commonOf, renderReport, soFigures } from "./templates";
 
 // Default template, from the 2nd Sem references (Step 0): Letter, 0.75 in margins, Arial; header 12/10/11 pt;
 // body 10 pt justified; tables 8 pt with fills D9E2F3 (header), EDEDED (section rows), F2F2F2 (summary rows)
@@ -229,3 +233,16 @@ export async function buildSoReportDocx(settings: Settings, rep: SoReport, narr:
 }
 
 export const reportFileName = (program: string, so: number, term: string) => `${program} SO${so} Assessment Report ${term}.docx`.replace(/[^\w .-]/g, "");
+
+/** The report with the program's uploaded template if there is one (approved reports: the version they were approved with). */
+export async function renderSoReport(db: DB, settings: Settings, programId: number, v: NonNullable<Awaited<ReturnType<typeof reportView>>>) {
+  const approved = v.status === "approved";
+  return renderReport(
+    db,
+    "so_report",
+    programId,
+    () => soReportData(commonOf(settings, v.data.program, v.data.term, settings.documentCodes.soReport), v.report, v.exportNarratives, { draft: !approved, figures: soFigures(v.result) }),
+    () => buildSoReportDocx(settings, v.report, v.exportNarratives, { draft: !approved }),
+    approved ? (v.row?.approvedTemplateId ?? null) : undefined,
+  );
+}

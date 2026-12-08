@@ -7,7 +7,7 @@ import { planOverview } from "@/server/plans";
 import { pickProgram } from "@/server/programs";
 import { reportView } from "@/server/reports";
 import { getSettings } from "@/server/settings";
-import { buildSoReportDocx, reportFileName } from "@/server/so-report-docx";
+import { renderSoReport, reportFileName } from "@/server/so-report-docx";
 import { pickTerm, termLabel } from "@/server/terms";
 import { requireUser } from "@/lib/session";
 import { canSeeProgramResults } from "@/lib/roles";
@@ -27,7 +27,7 @@ export async function GET(req: NextRequest) {
     if (!plan) continue;
     const v = (await reportView(db, program.id, plan.id))!;
     if (!v.data.sources.length) continue;
-    zip.file(reportFileName(program.code, v.data.so.number, v.data.term), await buildSoReportDocx(settings, v.report, v.exportNarratives, { draft: v.status !== "approved" }));
+    zip.file(reportFileName(program.code, v.data.so.number, v.data.term), (await renderSoReport(db, settings, program.id, v)).buf);
     count++;
   }
   if (!count) return new Response("No SO plan with sources in this term.", { status: 404 });

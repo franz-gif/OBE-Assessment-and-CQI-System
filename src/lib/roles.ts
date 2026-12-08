@@ -29,6 +29,8 @@ const PERMISSIONS = {
   "results.view": ["so_chair", "program_chair", "dean"],
   // CQI items: faculty see those of the courses they teach (cqiAccess); the rest as results.view.
   "cqi.view": ["faculty", "so_chair", "program_chair", "dean"],
+  // Report templates hold no student data. Program Chairs: their programs; Admin and Dean: all, and college-wide.
+  "templates.manage": ["program_chair", "dean", "admin"],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof PERMISSIONS;
@@ -40,7 +42,7 @@ export function can(roles: readonly Role[], permission: Permission): boolean {
 }
 
 // Per-program permissions: Program Chairs act only in the programs they are assigned to; Admin and Dean cover all programs.
-const PROGRAM_SCOPED: ReadonlySet<Permission> = new Set<Permission>(["curriculum.manage", "sections.manage", "plan.manage"]);
+const PROGRAM_SCOPED: ReadonlySet<Permission> = new Set<Permission>(["curriculum.manage", "sections.manage", "plan.manage", "templates.manage"]);
 const COLLEGE_WIDE: readonly Role[] = ["admin", "dean"];
 
 export function canInProgram(u: { roles: readonly Role[]; programIds: readonly number[] }, permission: Permission, programId: number): boolean {

@@ -57,6 +57,13 @@
       "when": 1796734222753,
       "tag": "0007_cqi",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796736879763,
+      "tag": "0008_step8",
+      "breakpoints": true
     }
   ]
 }
