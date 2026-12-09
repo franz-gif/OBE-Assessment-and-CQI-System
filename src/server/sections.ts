@@ -37,7 +37,7 @@ async function classSizes(db: DB, ids: number[]) {
 /** A user's own sections in a term, across programs. */
 export async function mySections(db: DB, userId: string, termId: number) {
   const rows = await db
-    .select({ id: sections.id, name: sections.name, courseCode: courses.code, courseTitle: courses.title, programId: courses.programId })
+    .select({ id: sections.id, name: sections.name, courseCode: courses.code, courseTitle: courses.title, programId: courses.programId, submittedAt: sections.submittedAt })
     .from(sections)
     .innerJoin(courses, eq(courses.id, sections.courseId))
     .where(and(eq(sections.facultyId, userId), eq(sections.termId, termId)))

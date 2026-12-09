@@ -3,7 +3,7 @@
 Student Outcome (SO) assessment, course outcome (CO) assessment and Continuous Quality Improvement (CQI) for the programs of a college (BSIT, BSCS, BSEMC, ...).
 Institution, college, logo and document codes are settings; programs are added by the Admin, each with its own SOs, PIs and curriculum map.
 
-Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 8 done** (Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit. Step 5: computation engine, SO results, snapshots. Step 6: SO Assessment Report generation. Step 7: CQI. Step 8: report templates and CO assessment).
+Build plan: [MASTER_PROMPT.md](MASTER_PROMPT.md). Status: **Step 9 done, preview not deployed yet** (Step 9: dashboard, pilot re-run of SY 2025-2026, this README, faculty quick guide in [docs/](docs/). Step 1: setup, sign-in, roles, users, settings, audit log. Step 2: Student Outcomes, performance indicators, curriculum map; several programs. Step 3: terms, sections, class lists, SO assessment plans, PI rubrics. Step 4: rating entry, offline sheet, upload, submit. Step 5: computation engine, SO results, snapshots. Step 6: SO Assessment Report generation. Step 7: CQI. Step 8: report templates and CO assessment).
 
 ## Stack
 
@@ -21,6 +21,26 @@ npm run db:seed                 # creates tables, settings, the CCS programs (BS
 npm run dev                     # http://localhost:3000
 ```
 
+### Environment variables
+
+| Variable | Needed | What it is |
+|---|---|---|
+| `AUTH_SECRET` | always | Signs the session cookie. Generate with `npx auth secret` or `openssl rand -base64 32`. A new value signs everyone out. |
+| `DATABASE_URL` | on Vercel | Postgres connection string (Neon: the **pooled** one). Leave empty locally to use PGlite in `.data/`. |
+| `PGLITE_DIR` | no | Another PGlite folder, e.g. `.data/pilot-db` for the pilot database. |
+| `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` | for `db:seed` | The first Admin account. |
+| `SEED_SAMPLE_PASSWORD` | no | Also creates fake sample users (faculty1@, sochair@, programchair@, dean@example.edu). Never on a real deployment. |
+| `ANTHROPIC_API_KEY` | no | Not used yet: narratives are drafted in demo mode with no AI call. |
+
+Secrets go in `.env.local` (gitignored) or the Vercel project settings, never in the repository.
+
+### Database
+
+- **Local**: nothing to install. `npm run db:seed` creates `.data/pglite` with the tables (migrations in `drizzle/`), settings, the CCS programs, the Admin, SOs and PIs.
+- **Postgres / Neon**: set `DATABASE_URL`, then `npm run db:seed` once (it is safe to run again: existing rows are kept).
+- After changing `src/db/schema.ts`: `npm run db:generate`, check the new SQL file, `npm run db:migrate`.
+- Back up a local database by copying its `.data/…` folder while the app is stopped; on Neon use its branches or point-in-time restore.
+
 Every new account must change its password at the first sign-in.
 PGlite allows one process at a time: stop `npm run dev` before running `db:migrate` or `db:seed`.
 
@@ -34,6 +54,11 @@ PGlite allows one process at a time: stop `npm run dev` before running `db:migra
 | `npm run db:generate` | New SQL migration in `drizzle/` after changing `src/db/schema.ts` |
 | `npm run db:migrate` | Apply migrations |
 | `npm run db:seed` | Migrate, then create settings, the first admin, SOs and PIs, and import the curriculum map if a copy is in `reference_forms/curriculum_map/` |
+| `npx tsx tools/pilot/run.ts` | Pilot: re-runs SY 2025-2026 into a separate database (see Pilot below) |
+
+### Testing
+
+`npm test` runs every unit and database test on an in-memory Postgres (no setup); `node scripts/test.mjs run src/lib/attainment.test.ts` runs one file. The acceptance tests check every printed number of the 10 reference SO reports against anonymized fixtures. Before a release also run `npm run typecheck`, `npm run lint` and `npm run build`.
 
 ## Roles
 
@@ -50,18 +75,58 @@ Program Chairs edit only the programs assigned to them under Users; the Dean and
 **The Admin never sees student ratings** (RA 10173; MASTER_PROMPT Section 9). The rule is in `src/lib/roles.ts` and tested in `src/lib/roles.test.ts`.
 Every page and server action checks access on the server (`src/lib/session.ts`); pages a user may not open return 404.
 
+## The term workflow
+
+1. **Before the term** (Admin / Dean): add the term and make it current. Program Chair: sections with their faculty, and check the curriculum map and PIs.
+2. **Plan** (SO Chair): one SO assessment plan per SO assessed this term: source courses, X, sections, PIs and weights W, targets, signatories.
+3. **Class lists and rating sheets** (faculty): import the class list, then rate in the grid or download the rating sheet, fill it offline and upload it.
+4. **Submission** (faculty): Submit locks the section. The dashboard shows which sections are still open.
+5. **Compute** (SO Chair): SO results update live; take a snapshot once every source is submitted.
+6. **Reports** (SO Chair drafts the text → Program Chair marks Reviewed → Dean approves): Word, print/PDF, or every SO report of the term as a ZIP.
+7. **CQI** (SO Chair): create items from the results, complete the form, then Endorsed → Recommended → Approved → Implemented (with evidence) → Evaluated, closed against the next term's results.
+
+## Dashboard (Step 9)
+
+- SO Chair, Program Chair, Dean (per program tab): SOs attained this term, sections submitted, overdue CQI items; a heatmap of the Degree of Attainment per SO over the last six terms (darker is higher; a cell below target says "▼ below target"; each cell opens the SO result); PI trends (% Satisfactory or higher per PI, sources pooled, with a table view); submission status per section; overdue CQI items (target term passed, not yet implemented).
+- Faculty: their sections with the rated and submitted state, and overdue CQI items of their own courses. Admin: users and the audit log only.
+
+## Pilot (Step 9)
+
+`npx tsx tools/pilot/run.ts` re-runs 1st and 2nd Sem SY 2025-2026 through the app's own services from the anonymized fixtures (students "STUDENT 001…", pilot accounts `@pilot.local` with random passwords printed once). It writes to `.data/pilot-db` and `.data/pilot/` (gitignored), refuses to run when `DATABASE_URL` is set, and compares each generated report with its reference in `reference_forms/` using `tools/pilot/compare.py` (needs Python 3 and the references, which stay local). Open it in the app with `PGLITE_DIR=.data/pilot-db npm run dev`.
+
+Result (2026-12-09): all 10 reports have the reference Degree of Attainment and combined mean exactly (1st Sem SO 1–6, 2nd Sem SO 1, 2, 4, 6). 59–93 text lines per report are identical; the rest are the human-written narratives (the pilot uses demo drafts), signatory names (not in the fixtures), the DRAFT mark, and layout differences in the older 1st Sem reports (no section list, no Level line, no footer). 27 CQI items were created from the results (20 and 7).
+
 ## Deploy (Vercel + Neon)
 
-1. Create a Neon project and copy the **pooled** connection string.
+Not deployed yet. Deploy a **preview** first; production only after the Program Chair, the Dean and the DPO approve.
+
+1. Create a Neon project (region close to the users, e.g. Singapore) and copy the **pooled** connection string.
 2. Run the migrations and the seed once against Neon from your computer: put `DATABASE_URL`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env.local`, then run `npm run db:seed`.
-3. In Vercel, import the repository and set `DATABASE_URL` and `AUTH_SECRET`.
+3. In Vercel, import the repository and set `DATABASE_URL` and `AUTH_SECRET` (a different secret per environment). Deploy a preview (`vercel` without `--prod`).
+4. Sign in as the Admin, change the password, and add the users.
 
 ## Privacy (RA 10173, Data Privacy Act of 2012)
 
-- The school's Data Protection Officer should approve hosting student data on Vercel and Neon before real data is entered.
-- `reference_forms/`, exports, spreadsheets and Step 0 outputs are in `.gitignore`. Seeds and tests use fake names only.
+- The school's Data Protection Officer should approve hosting student data on Vercel and Neon before real data is entered. Until then use only the pilot or fake data on a preview.
+- Student names, numbers, ratings and CO scores are visible only to the section's faculty, the program's SO Chair and Program Chair, and the Dean; the Admin and everyone else get 404 (`src/lib/roles.ts`, tested per role).
+- Uploaded class lists, rating and score sheets are read and not kept. Uploads are checked by real file type, 10 MB, no macros; values are read, not formulas.
+- `reference_forms/`, `.data/`, exports, spreadsheets and Step 0 outputs are in `.gitignore`. Seeds, tests and the pilot use fake names only. The repository is public: check what you commit.
 - Google Drive folders that contain real student names should not be shared by public link.
-- The audit log records sign-ins and account and setting changes, never passwords or ratings.
+- The audit log records who did what and when (sign-ins, account and setting changes, counts of ratings saved), never passwords, names, rating values or comment text.
+- No AI provider is called. If one is added later, only aggregates may be sent (tested: no student name or number reaches the prompt).
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| `db:migrate` / `db:seed` / `build` hangs or says the database is locked | PGlite allows one process: stop `npm run dev` first. |
+| Signed out after a restart, or "JWTSessionError" | `AUTH_SECRET` changed or is missing in `.env.local`. |
+| A page returns 404 | Your role or program does not allow it (e.g. the Admin opening ratings). Ask the Admin to check your roles and programs under Users. |
+| Upload refused | The message names the reason: not a real .xlsx/.docx, over 10 MB, macros, or invalid values (listed by row; nothing was saved). |
+| A section is missing from Ratings | Its course is not a source of an SO plan this term, or the plan excludes it. |
+| SO result shows "out of date" | Ratings or the plan changed after the snapshot: take a new snapshot (an approved report keeps its own). |
+| Template download looks like the built-in layout | The template failed to render (the audit entry says why) or the report was approved before the template was activated. |
+| Forgot password | The Admin resets it under Users; the user must change it at the next sign-in. |
 
 ## Programs
 
@@ -106,7 +171,7 @@ A new program can start by importing its curriculum map DOCX: the SO columns in 
 - Course conclusions, Analysis and CQI actions are text fields. **Draft the text** fills them in demo mode: rule-based text from the computed aggregates, labelled "Demo draft – review required" until someone saves it. Drafts see aggregates only (`narrativeInput`), must match a schema, and are refused if they contain a number that was not computed. These rules are tested, including that no student name or number reaches the prompt. No AI provider is connected yet.
 - Workflow: Draft → Reviewed (Program Chair or Dean; not while the text is an unedited draft) → Approved (Dean), with comments. Approving freezes a snapshot; the approved report is always generated from it and is flagged when the live data changes later. The Dean can reopen it.
 - Same visibility as SO results (SO Chair, Program Chair, Dean). Comment text and report contents stay out of the audit log.
-- Compared with the reference 2nd Sem SO 2 report (`tools/step6/compare_so2.py`, run locally against `reference_forms/`): 93 of 105 text lines are identical, including every number, the per-PI paragraphs, tables, Solution, page setup and footer. The rest are the narratives written by people, the signatory names, "which barely meets the target" in the conclusion, and the CIT 403 S2 exclusion (that course is not a source in the fixture).
+- Compared with the reference 2nd Sem SO 2 report (`tools/pilot/compare.py`, run locally against `reference_forms/`): 93 of 105 text lines are identical, including every number, the per-PI paragraphs, tables, Solution, page setup and footer. The rest are the narratives written by people, the signatory names, "which barely meets the target" in the conclusion, and the CIT 403 S2 exclusion (that course is not a source in the fixture).
 
 ## CQI (Step 7)
 

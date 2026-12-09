@@ -1,7 +1,7 @@
-"""Step 6: compare the generated 2nd Sem SO 2 report with the reference, text and layout.
+"""Compare a generated SO report with its reference, text and layout (Step 6; used by tools/pilot/run.ts).
 Student names are masked in both (the generated one uses Student 001...; the fixture is shuffled within each
 section, so rows are compared as sorted sets of ratings per section). Prints differences only, no names.
-Usage: python tools/step6/compare_so2.py <reference.docx> <generated.docx>
+Usage: python tools/pilot/compare.py <reference.docx> <generated.docx>
 """
 import difflib, re, sys
 from docx import Document
